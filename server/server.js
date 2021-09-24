@@ -35,38 +35,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use(helmet());
 app.use(compression());
 
-//socket config
-const httpServer = require("http").createServer(app);
-const io = require("socket.io")(httpServer, {
-  cors: {
-    origin: "*",
-  },
-});
-
-io.on("connection", (socket) => {
-  app.set("socketio", socket);
-  console.log("Socket Connected");
-  socket.on("disconnect", () => {
-    console.log("Socket Disconnected");
-  });
-});
-
 mongoose
   .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
-    useCreateIndex: true,
-    useFindAndModify: false,
     useUnifiedTopology: true,
   })
   .then(() => console.log("DB Connected!"));
 
 app.use(require("./routes/auth.js"));
-app.use(require("./routes/cell.js"));
 app.use(require("./routes/pay.js"));
 app.use(require("./routes/settings.js"));
-app.use(require("./routes/webhook.js"));
-app.use("/habits", require("./routes/habit.js"));
-app.use("/notes", require("./routes/note.js"));
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "../dist/index.html"));
@@ -76,8 +54,6 @@ app.get("*", (req, res) => {
   res.sendFile(path.join(__dirname, "../dist/index.html"));
 });
 
-// app.listen(port, () => {
-//   console.log("Listening at " + port);
-// });
-
-httpServer.listen(port);
+app.listen(port, () => {
+  console.log("Listening at " + port);
+});
