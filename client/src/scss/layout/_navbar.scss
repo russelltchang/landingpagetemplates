@@ -1,5 +1,5 @@
 .appBar {
-  background-color: $landing-bg-white;
+  background: white;
   a {
     text-decoration: none;
     color: black;
@@ -9,7 +9,7 @@
       width: 90%;
     }
     @extend %space-between;
-    width: 95%;
+    width: 90%;
     margin: 0 auto;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
@@ -28,7 +28,7 @@
         -moz-outline-style: none;
       }
     }
-    .logoImg {
+    .logo {
       width: 30px;
       height: 30px;
       margin-right: 0.5rem;
@@ -41,7 +41,7 @@
         display: inline-block;
         margin-left: 1.5rem;
       }
-      #buyLink {
+      #signUpLink {
         color: white;
         background-color: $primary_1;
         padding: 0.5rem;

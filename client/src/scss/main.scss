@@ -5,9 +5,11 @@
 
 @import "base/base";
 
+//layout
 @import "layout/navbar";
-@import "layout/landing";
+@import "layout/themeFire";
 
+//components
 @import "components/login";
 @import "components/loading";
 @import "components/errormsg";

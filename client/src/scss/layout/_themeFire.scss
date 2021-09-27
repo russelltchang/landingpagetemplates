@@ -1,0 +1,295 @@
+#themeFire {
+  #themeNavbar {
+    background: white;
+    a {
+      text-decoration: none;
+      color: black;
+    }
+    #navContainer {
+      @include mobile {
+        width: 90%;
+      }
+      @extend %space-between;
+      width: 100%;
+      margin: 0 auto;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      a {
+        @extend %flex;
+        &:focus {
+          outline: 0;
+          border: none;
+          outline-style: none;
+          -moz-outline-style: none;
+        }
+        &:active {
+          outline: 0;
+          border: none;
+          outline-style: none;
+          -moz-outline-style: none;
+        }
+      }
+      .logo {
+        width: 30px;
+        height: 30px;
+        margin-right: 0.5rem;
+      }
+
+      #navItems {
+        margin-left: auto;
+        list-style: none;
+        li {
+          display: inline-block;
+          margin-left: 1.5rem;
+        }
+        #signUpLink {
+          color: white;
+          background-color: $primary_1;
+          padding: 0.5rem;
+          border-radius: 3px;
+        }
+        #loginLink {
+          padding: 0.5rem;
+        }
+      }
+    }
+  }
+
+  #hero {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    height: 500px;
+    @extend %flex;
+    #left {
+      width: 50%;
+      h2 {
+        margin-top: 20px;
+        margin-bottom: 30px;
+      }
+      #heroButton {
+        height: 60px;
+        width: 150px;
+        font-size: 20px;
+        border-radius: 10px;
+        color: white;
+        background-color: $primary_1;
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+    #right {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      #heroImage {
+        width: 500px;
+        height: 350px;
+        border-radius: 8px;
+        z-index: 1;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    #right::after {
+      content: "";
+      position: absolute;
+      background-image: url("../../../client/public/heroBackground.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      width: 600px;
+      height: 450px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin-left: 5px;
+      margin-top: 25px;
+    }
+  }
+
+  #logos {
+    margin: 0 auto;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+    #logosContainer {
+      width: 50%;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #betalist {
+      font: "Lato";
+    }
+    .featuredLogoContainer {
+      height: 100%;
+      @extend %flex;
+      .featuredLogo {
+        width: 200px;
+        -webkit-filter: grayscale(1);
+        filter: grayscale(1);
+      }
+    }
+  }
+
+  #features {
+    margin-top: 70px;
+    margin-bottom: 70px;
+    border-bottom: 1px solid lightgrey;
+    .featureRow {
+      @extend %flex;
+      margin-bottom: 70px;
+      .feature {
+        width: 80%;
+      }
+      .fa {
+        background-color: $primary_1;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .featureText {
+        margin: 0;
+        line-height: 150%;
+      }
+    }
+  }
+
+  #video {
+    #videoTextContainer {
+      width: 50%;
+      margin: 0 auto;
+      text-align: center;
+      margin-bottom: 70px;
+    }
+    #videoImageContainer {
+      @extend %flex;
+      border-bottom: 1px solid lightgrey;
+      #videoImage {
+        height: 400px;
+        width: 600px;
+        margin-bottom: 70px;
+      }
+    }
+  }
+
+  #featureImages {
+    border-bottom: 1px solid lightgrey;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    .feature {
+      @extend %flex;
+      overflow: auto;
+      #left,
+      #right {
+        width: 50%;
+      }
+      .featureImageContainer {
+        @extend %flex;
+      }
+      .featureImage {
+        height: auto;
+        width: 80%;
+      }
+    }
+  }
+
+  #testimonials {
+    margin-top: 70px;
+    margin-bottom: 70px;
+    #testimonialsHeader,
+    #testimonialsSubheader {
+      text-align: center;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #testimonialsSubheader {
+      color: $primary_1;
+    }
+    #testimonialsContainer {
+      @extend %space-between;
+      margin-top: 80px;
+      .testimonial {
+        background-color: white;
+        box-shadow: 0 3px 10px lightgrey;
+        padding: 20px;
+        height: 400px;
+        width: 350px;
+        .testimonialImage {
+          width: 60px;
+          height: 60px;
+          border-radius: 100px;
+        }
+        .testimonialText {
+          border-bottom: 1px solid lightgrey;
+          padding-bottom: 30px;
+        }
+        .testimonialName {
+          width: 90%;
+          padding-top: 5px;
+          padding-bottom: 5px;
+          .company {
+            color: $primary_1;
+          }
+        }
+      }
+    }
+  }
+
+  #CTA {
+    @extend %flex;
+    height: 200px;
+    background-color: $primary_1;
+    border-radius: 8px;
+    #ctaContainer {
+      @extend %space-between;
+      width: 80%;
+      margin: 0 auto;
+    }
+    #ctaText {
+      color: white;
+    }
+    #ctaButton {
+      height: 60px;
+      width: 150px;
+      font-size: 20px;
+      border-radius: 10px;
+      color: $primary_1;
+      background-color: white;
+      border-style: none;
+      cursor: pointer;
+    }
+  }
+
+  #footer {
+    height: 200px;
+    @extend %flex;
+    .footerRows {
+      width: 100%;
+    }
+    .footerRow {
+      @extend %space-between;
+      margin-bottom: 10px;
+      color: grey;
+      a {
+        margin-left: 20px;
+      }
+    }
+    .fa {
+      color: $primary_1;
+      margin-left: 20px;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      margin-right: 0.5rem;
+    }
+  }
+}
