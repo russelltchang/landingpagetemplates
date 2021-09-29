@@ -10,7 +10,7 @@ const App = () => {
       <Route exact path="/" component={Navbar} />
       <main id="container">
         <Route exact path="/themefire" render={() => <ThemeFire />} />
-        <Landing />
+        <Route exact path="/" component={Landing} />
       </main>
     </Router>
   );

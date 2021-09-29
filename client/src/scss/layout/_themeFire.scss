@@ -1,10 +1,6 @@
 #themeFire {
-  #themeNavbar {
+  .appBar {
     background: white;
-    a {
-      text-decoration: none;
-      color: black;
-    }
     #navContainer {
       @include mobile {
         width: 90%;
@@ -60,8 +56,26 @@
     margin-bottom: 50px;
     height: 500px;
     @extend %flex;
+    @include mobile {
+      display: block;
+      height: auto;
+    }
     #left {
       width: 50%;
+      @include mobile {
+        width: 100%;
+        position: static;
+      }
+      #heroText {
+        width: 90%;
+        @include mobile {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      h1 {
+        font-size: 250%;
+      }
       h2 {
         margin-top: 20px;
         margin-bottom: 30px;
@@ -78,63 +92,56 @@
       }
     }
     #right {
-      position: relative;
       width: 50%;
       height: 100%;
+      @extend %flex;
+      @include mobile {
+        margin-top: 40px;
+        width: 100%;
+      }
       #heroImage {
         width: 500px;
-        height: 350px;
-        border-radius: 8px;
-        z-index: 1;
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        height: auto;
+        @include mobile {
+          width: 100%;
+          height: auto;
+        }
       }
-    }
 
-    #right::after {
-      content: "";
-      position: absolute;
-      background-image: url("../../../client/public/heroBackground.png");
-      background-repeat: no-repeat;
-      background-size: contain;
-      width: 600px;
-      height: 450px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      margin-left: 5px;
-      margin-top: 25px;
+      #heroImage .visible {
+        opacity: 1;
+        width: 100px;
+        height: 100px;
+        transition: width 0.5s, height 0.5s, opacity 0.5s 0.5s;
+      }
+
+      #heroImage .invisible {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        transition: width 0.5s 0.5s, height 0.5s 0.5s, opacity 0.5s;
+      }
     }
   }
 
   #logos {
-    margin: 0 auto;
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    @extend %flex;
     #logosContainer {
-      width: 50%;
-      height: 100%;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    #betalist {
-      font: "Lato";
+      @extend %space-between;
+      width: 80%;
+      @include mobile {
+        width: 100%;
+        display: block;
+      }
     }
     .featuredLogoContainer {
-      height: 100%;
       @extend %flex;
       .featuredLogo {
-        width: 200px;
-        -webkit-filter: grayscale(1);
-        filter: grayscale(1);
+        width: 150px;
       }
     }
   }
@@ -146,8 +153,16 @@
     .featureRow {
       @extend %flex;
       margin-bottom: 70px;
+      @include mobile {
+        display: block;
+        margin-bottom: 0;
+      }
       .feature {
         width: 80%;
+        @include mobile {
+          margin-bottom: 50px;
+          width: 100%;
+        }
       }
       .fa {
         background-color: $primary_1;
@@ -167,14 +182,22 @@
       margin: 0 auto;
       text-align: center;
       margin-bottom: 70px;
+      @include mobile {
+        width: 100%;
+      }
     }
     #videoImageContainer {
       @extend %flex;
       border-bottom: 1px solid lightgrey;
+      width: 100%;
       #videoImage {
-        height: 400px;
-        width: 600px;
+        height: auto;
+        width: 50%;
         margin-bottom: 70px;
+        @include mobile {
+          width: 90%;
+          height: auto;
+        }
       }
     }
   }
@@ -186,16 +209,34 @@
     .feature {
       @extend %flex;
       overflow: auto;
+      @include mobile {
+        flex-direction: column;
+        margin-bottom: 50px;
+      }
       #left,
       #right {
         width: 50%;
+        @include mobile {
+          width: 100%;
+        }
       }
       .featureImageContainer {
         @extend %flex;
+        @include mobile {
+          order: 1;
+        }
       }
       .featureImage {
         height: auto;
         width: 80%;
+        @include mobile {
+          width: 100%;
+        }
+      }
+      .featureTextContainer {
+        @include mobile {
+          order: 2;
+        }
       }
     }
   }
@@ -209,6 +250,9 @@
       width: 50%;
       margin-left: auto;
       margin-right: auto;
+      @include mobile {
+        width: 100%;
+      }
     }
     #testimonialsSubheader {
       color: $primary_1;
@@ -216,12 +260,17 @@
     #testimonialsContainer {
       @extend %space-between;
       margin-top: 80px;
+      @include mobile {
+        display: block;
+      }
       .testimonial {
-        background-color: white;
         box-shadow: 0 3px 10px lightgrey;
         padding: 20px;
-        height: 400px;
         width: 350px;
+        @include mobile {
+          width: 100%;
+          margin-bottom: 20px;
+        }
         .testimonialImage {
           width: 60px;
           height: 60px;
@@ -252,6 +301,12 @@
       @extend %space-between;
       width: 80%;
       margin: 0 auto;
+      @include mobile {
+        width: 100%;
+        display: block;
+        text-align: center;
+        padding-bottom: 20px;
+      }
     }
     #ctaText {
       color: white;
@@ -279,7 +334,8 @@
       margin-bottom: 10px;
       color: grey;
       a {
-        margin-left: 20px;
+        margin-left: 40px;
+        cursor: pointer;
       }
     }
     .fa {
@@ -290,6 +346,11 @@
       width: 30px;
       height: 30px;
       margin-right: 0.5rem;
+    }
+    #footerRow2 {
+      @include mobile {
+        display: none;
+      }
     }
   }
 }

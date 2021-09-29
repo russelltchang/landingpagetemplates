@@ -1,0 +1,47 @@
+#landing {
+  #hero {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    height: 500px;
+    @extend %flex;
+    #left {
+      width: 50%;
+      #heroText {
+        width: 90%;
+      }
+      h1 {
+        font-size: 250%;
+      }
+      h2 {
+        margin-top: 20px;
+        margin-bottom: 30px;
+      }
+      #heroButton {
+        height: 60px;
+        width: 150px;
+        font-size: 20px;
+        border-radius: 10px;
+        color: white;
+        background-color: $primary_1;
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+    #right {
+      width: 50%;
+      height: 100%;
+      @extend %flex;
+      #heroImage {
+        width: 500px;
+        height: auto;
+      }
+    }
+  }
+
+  .theme {
+    width: 400px;
+    height: 400px;
+    border: 1px solid grey;
+    box-shadow: 0 3px 10px lightgrey;
+  }
+}

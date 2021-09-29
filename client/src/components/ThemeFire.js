@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Toolbar from "@material-ui/core/Toolbar";
 import AppBar from "@material-ui/core/AppBar";
@@ -12,16 +12,26 @@ import person3 from "/client/public/person3.png";
 import featuredLogo1 from "/client/public/featuredLogo1.png";
 import featuredLogo2 from "/client/public/featuredLogo2.png";
 import featuredLogo3 from "/client/public/featuredLogo3.png";
+import featuredLogo4 from "/client/public/featuredLogo4.png";
+import featuredLogo5 from "/client/public/featuredLogo5.png";
 
 const ThemeFire = (props) => {
+  let [visible, setVisible] = useState(false);
+  const hiddenRef = useRef();
+
+  useEffect(() => {
+    window.addEventListener("scroll", scrollHandler);
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, []);
+
+  const scrollHandler = () => {
+    if (window.pageYOffset + window.innerHeight >= hiddenRef.current.offsetTop)
+      setVisible(true);
+  };
+
   return (
     <div id="themeFire">
-      <AppBar
-        id="themeNavbar"
-        className="appBar"
-        position="static"
-        elevation={0}
-      >
+      <AppBar className="appBar" position="static" elevation={0}>
         <Toolbar disableGutters={true}>
           <div id="navContainer">
             <Link to="/">
@@ -54,7 +64,13 @@ const ThemeFire = (props) => {
           </div>
         </div>
         <div id="right">
-          <img id="heroImage" src={hero} loading="lazy"></img>
+          <img
+            id="heroImage"
+            ref={hiddenRef}
+            src={hero}
+            loading="lazy"
+            className={visible ? "visible" : "invisible"}
+          ></img>
         </div>
       </div>
       <div id="logos">
@@ -66,7 +82,7 @@ const ThemeFire = (props) => {
               loading="lazy"
             ></img>
           </div>
-          <div id="betalist" className="featuredLogoContainer">
+          <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
               src={featuredLogo2}
@@ -77,6 +93,20 @@ const ThemeFire = (props) => {
             <img
               className="featuredLogo"
               src={featuredLogo3}
+              loading="lazy"
+            ></img>
+          </div>
+          <div className="featuredLogoContainer">
+            <img
+              className="featuredLogo"
+              src={featuredLogo4}
+              loading="lazy"
+            ></img>
+          </div>
+          <div className="featuredLogoContainer">
+            <img
+              className="featuredLogo"
+              src={featuredLogo5}
               loading="lazy"
             ></img>
           </div>
@@ -170,7 +200,7 @@ const ThemeFire = (props) => {
 
       <div id="featureImages">
         <div className="feature">
-          <div id="left">
+          <div id="left" className="featureTextContainer">
             <h2>Landing page templates</h2>
             <h3>
               Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
@@ -186,7 +216,7 @@ const ThemeFire = (props) => {
           <div id="left" className="featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
-          <div id="right">
+          <div id="right" className="featureTextContainer">
             <h2>Landing page templates</h2>
             <h3>
               Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
@@ -196,7 +226,7 @@ const ThemeFire = (props) => {
           </div>
         </div>
         <div className="feature">
-          <div id="left">
+          <div id="left" className="featureTextContainer">
             <h2>Landing page templates</h2>
             <h3>
               Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
@@ -279,7 +309,7 @@ const ThemeFire = (props) => {
       </div>
       <div id="footer">
         <div className="footerRows">
-          <div className="footerRow">
+          <div className="footerRow" id="footerRow1">
             <div>
               <img className="logo" src={logo} loading="lazy"></img>
             </div>
@@ -292,12 +322,12 @@ const ThemeFire = (props) => {
               <i className="fa fa-instagram fa-lg" aria-hidden="true"></i>
             </div>
           </div>
-          <div className="footerRow">
-            <div>&copy; 2020 Fire, all rights reserved</div>
+          <div className="footerRow" id="footerRow2">
+            <div>&copy; 2021 Fire, all rights reserved</div>
             <div>
-              <a>Contact</a>
               <a>About</a>
               <a>FAQ</a>
+              <a>Contact</a>
             </div>
           </div>
         </div>
