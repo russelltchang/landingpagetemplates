@@ -144,7 +144,7 @@ const ThemeFire = (props) => {
             <div className="feature">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureText">
+              <h4 className="featureContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -155,7 +155,7 @@ const ThemeFire = (props) => {
             <div className="feature">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureText">
+              <h4 className="featureContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -166,7 +166,7 @@ const ThemeFire = (props) => {
             <div className="feature">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureText">
+              <h4 className="featureContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -179,7 +179,7 @@ const ThemeFire = (props) => {
             <div className="feature">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureText">
+              <h4 className="featureContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -190,7 +190,7 @@ const ThemeFire = (props) => {
             <div className="feature">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureText">
+              <h4 className="featureContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -201,7 +201,7 @@ const ThemeFire = (props) => {
             <div className="feature">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureText">
+              <h4 className="featureContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -231,8 +231,8 @@ const ThemeFire = (props) => {
 
       <div id="featureImages">
         <div className="feature">
-          <div id="left">
-            <div className="featureTextContainer left">
+          <div className="left featureTextContainer">
+            <div className="featureText">
               <h2>Landing page templates</h2>
               <h3>
                 Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
@@ -242,16 +242,16 @@ const ThemeFire = (props) => {
               <button className="ctaButton">Get Started</button>
             </div>
           </div>
-          <div id="right" className="featureImageContainer">
+          <div className="right featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
         <div className="feature">
-          <div id="left" className="featureImageContainer">
+          <div className="left featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
-          <div id="right">
-            <div className="featureTextContainer right">
+          <div className="right featureTextContainer">
+            <div className="featureText">
               <h2>Landing page templates</h2>
               <h3>
                 Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
@@ -263,8 +263,8 @@ const ThemeFire = (props) => {
           </div>
         </div>
         <div className="feature">
-          <div id="left">
-            <div className="featureTextContainer left">
+          <div className="left featureTextContainer">
+            <div className="featureText">
               <h2>Landing page templates</h2>
               <h3>
                 Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
@@ -274,7 +274,7 @@ const ThemeFire = (props) => {
               <button className="ctaButton">Get Started</button>
             </div>
           </div>
-          <div id="right" className="featureImageContainer">
+          <div className="right featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
