@@ -6,6 +6,7 @@ import logo from "/client/public/logo.png";
 import hero from "/client/public/hero.png";
 import feature from "/client/public/feature.png";
 import video from "/client/public/video.png";
+import circle from "/client/public/circle.png";
 import person1 from "/client/public/person1.png";
 import person2 from "/client/public/person2.png";
 import person3 from "/client/public/person3.png";
@@ -16,18 +17,35 @@ import featuredLogo4 from "/client/public/featuredLogo4.png";
 import featuredLogo5 from "/client/public/featuredLogo5.png";
 
 const ThemeFire = (props) => {
-  let [visible, setVisible] = useState(false);
-  const hiddenRef = useRef();
+  let useElementOnScreen = (options) => {
+    const hiddenRef = useRef(null);
+    let [visible, setVisible] = useState(false);
 
-  useEffect(() => {
-    window.addEventListener("scroll", scrollHandler);
-    return () => window.removeEventListener("scroll", scrollHandler);
-  }, []);
+    let onChange = (entries) => {
+      const [entry] = entries;
+      console.log(entry);
+      setVisible(entry.isIntersecting);
+    };
 
-  const scrollHandler = () => {
-    if (window.pageYOffset + window.innerHeight >= hiddenRef.current.offsetTop)
-      setVisible(true);
+    useEffect(() => {
+      let observer = new IntersectionObserver(onChange, options);
+      const allSections = document.querySelectorAll("section");
+      allSections.forEach((section) => {
+        observer.observe(section);
+      });
+      if (hiddenRef.current) observer.observe(hiddenRef.current);
+      return () => {
+        if (hiddenRef.current) observer.unobserve(hiddenRef.current);
+      };
+    }, [hiddenRef, options]);
+    return [hiddenRef, visible];
   };
+
+  const [hiddenRef, visible] = useElementOnScreen({
+    root: null, //  element used as viewport, defaults to viewport if null
+    rootMargin: "0px", // margin around root.
+    threshold: 0.4, // visible amount of item shown in relation to root
+  });
 
   return (
     <div id="themeFire">
@@ -40,40 +58,43 @@ const ThemeFire = (props) => {
             </Link>
             <ul id="navItems">
               <li>
-                <Link to="/" id="signUpLink">
-                  Sign up
-                </Link>
+                <Link id="signUpLink">Sign up</Link>
               </li>
               <li>
-                <Link to="/">Login</Link>
+                <Link>Login</Link>
               </li>
             </ul>
           </div>
         </Toolbar>
       </AppBar>
       <div id="hero">
-        <div id="left">
-          <div id="heroText">
-            <h1>Landing page templates for startups</h1>
-            <h2>
-              Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-              ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-              delorem
-            </h2>
-            <button id="heroButton">Get Started</button>
+        <div className="container">
+          <div id="left">
+            <div id="heroText">
+              <h1>Landing pages templates</h1>
+              <h2>
+                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
+                ipmsum
+              </h2>
+              <button id="heroButton">Get Started</button>
+            </div>
+          </div>
+          <div id="right">
+            <img
+              id="heroImage"
+              ref={hiddenRef}
+              className={"section " + visible ? "visible" : "invisible"}
+              src={hero}
+              loading="lazy"
+            ></img>
           </div>
         </div>
-        <div id="right">
-          <img
-            id="heroImage"
-            ref={hiddenRef}
-            src={hero}
-            loading="lazy"
-            className={visible ? "visible" : "invisible"}
-          ></img>
-        </div>
       </div>
-      <div id="logos">
+      <div
+        id="logos"
+        ref={hiddenRef}
+        className={"section " + visible ? "visible" : "invisible"}
+      >
         <div id="logosContainer">
           <div className="featuredLogoContainer">
             <img
@@ -113,7 +134,11 @@ const ThemeFire = (props) => {
         </div>
       </div>
 
-      <div id="features">
+      <div
+        id="features"
+        ref={hiddenRef}
+        className={"section " + visible ? "visible" : "invisible"}
+      >
         <div className="featureRow">
           <div className="featureContainer">
             <div className="feature">
@@ -186,27 +211,36 @@ const ThemeFire = (props) => {
         </div>
       </div>
 
-      <div id="video">
+      <div id="video-section">
+        <img id="backgroundCircle" src={circle} loading="lazy" />
         <div id="videoTextContainer">
           <h1>
             Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
             officia deserunt mollit
           </h1>
         </div>
-        <div id="videoImageContainer">
-          <img id="videoImage" src={video} loading="lazy"></img>
+        <div id="videoContainer">
+          <div id="video">
+            <img src={video} loading="lazy"></img>
+            <div id="circle">
+              <i className="fa fa-play fa-lg" aria-hidden="true"></i>
+            </div>
+          </div>
         </div>
       </div>
 
       <div id="featureImages">
         <div className="feature">
-          <div id="left" className="featureTextContainer">
-            <h2>Landing page templates</h2>
-            <h3>
-              Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-              ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-              delorem
-            </h3>
+          <div id="left">
+            <div className="featureTextContainer left">
+              <h2>Landing page templates</h2>
+              <h3>
+                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
+                ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
+                delorem
+              </h3>
+              <button className="ctaButton">Get Started</button>
+            </div>
           </div>
           <div id="right" className="featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
@@ -216,23 +250,29 @@ const ThemeFire = (props) => {
           <div id="left" className="featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
-          <div id="right" className="featureTextContainer">
-            <h2>Landing page templates</h2>
-            <h3>
-              Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-              ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-              delorem
-            </h3>
+          <div id="right">
+            <div className="featureTextContainer right">
+              <h2>Landing page templates</h2>
+              <h3>
+                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
+                ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
+                delorem
+              </h3>
+              <button className="ctaButton">Get Started</button>
+            </div>
           </div>
         </div>
         <div className="feature">
-          <div id="left" className="featureTextContainer">
-            <h2>Landing page templates</h2>
-            <h3>
-              Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-              ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-              delorem
-            </h3>
+          <div id="left">
+            <div className="featureTextContainer left">
+              <h2>Landing page templates</h2>
+              <h3>
+                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
+                ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
+                delorem
+              </h3>
+              <button className="ctaButton">Get Started</button>
+            </div>
           </div>
           <div id="right" className="featureImageContainer">
             <img className="featureImage" src={feature} loading="lazy"></img>
