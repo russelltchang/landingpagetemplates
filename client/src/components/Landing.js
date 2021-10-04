@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import themeFire from "/client/public/themeFire.png";
 import hero from "/client/public/hero.png";
+import PaypalButton from "./PaypalButton";
 
 const Landing = () => {
   return (
@@ -22,9 +23,40 @@ const Landing = () => {
           <img id="heroImage" src={hero} loading="lazy"></img>
         </div>
       </div>
-      <Link to="/themefire" target="_blank">
-        <img className="theme" src={themeFire} loading="lazy"></img>
-      </Link>
+      <div id="themes">
+        <div className="themeRow">
+          <div className="themeContainer">
+            <div className="themeLink">
+              <Link to="/themefire" target="_blank">
+                <img
+                  className="themeImage"
+                  src={themeFire}
+                  loading="lazy"
+                ></img>
+              </Link>
+            </div>
+
+            <div>
+              <PaypalButton />
+            </div>
+          </div>
+          <div className="themeContainer">
+            <div className="themeLink">
+              <Link to="/themefire" target="_blank">
+                <img
+                  className="themeImage"
+                  src={themeFire}
+                  loading="lazy"
+                ></img>
+              </Link>
+            </div>
+
+            <div>
+              <PaypalButton />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

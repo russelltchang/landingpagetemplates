@@ -214,10 +214,11 @@ const ThemeFire = (props) => {
       <div id="video-section">
         <img id="backgroundCircle" src={circle} loading="lazy" />
         <div id="videoTextContainer">
-          <h1>
-            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui
-            officia deserunt mollit
-          </h1>
+          <h1>See for yourself</h1>
+          <h2>
+            Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
+            ipmsum
+          </h2>
         </div>
         <div id="videoContainer">
           <div id="video">
@@ -280,59 +281,61 @@ const ThemeFire = (props) => {
         </div>
       </div>
 
-      <div id="testimonials">
-        <h1 id="testimonialsHeader">Testimonials</h1>
-        <h3 id="testimonialsSubheader">See what our users have to say</h3>
+      <div id="testimonials-section">
         <div id="testimonialsContainer">
-          <div className="testimonial">
-            <img
-              className="testimonialImage"
-              src={person1}
-              loading="lazy"
-            ></img>
-            <h3 className="testimonialText">
-              "Duis aute irure dolor in reprehenderit in voluptate velit esse
-              cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-              cupidatat non proident, sunt in culpa qui officia deserunt mollit
-              anim id est laborum cillum dolore eu fugiat culpa qui officia
-              deserunt mollit anim id est laborum."
-            </h3>
-            <div className="testimonialName">
-              Tarah Jordan / <span className="company">Company</span>
+          <h1 id="testimonialsHeader">Testimonials</h1>
+          <h3 id="testimonialsSubheader">See what our users have to say</h3>
+          <div id="testimonials">
+            <div className="testimonial">
+              <img
+                className="testimonialImage"
+                src={person1}
+                loading="lazy"
+              ></img>
+              <h3 className="testimonialText">
+                "Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+                cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum cillum dolore eu fugiat culpa qui
+                officia deserunt mollit anim id est laborum."
+              </h3>
+              <div className="testimonialName">
+                Tarah Jordan / <span className="company">Company</span>
+              </div>
             </div>
-          </div>
-          <div className="testimonial">
-            <img
-              className="testimonialImage"
-              src={person2}
-              loading="lazy"
-            ></img>
-            <h3 className="testimonialText">
-              "Duis aute irure dolor in reprehenderit in voluptate velit esse
-              cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-              cupidatat non proident, sunt in culpa qui officia deserunt mollit
-              anim id est laborum cillum dolore eu fugiat culpa qui officia
-              deserunt mollit anim id est laborum."
-            </h3>
-            <div className="testimonialName">
-              Kenneth Gliddon / <span className="company">Company</span>
+            <div className="testimonial">
+              <img
+                className="testimonialImage"
+                src={person2}
+                loading="lazy"
+              ></img>
+              <h3 className="testimonialText">
+                "Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+                cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum cillum dolore eu fugiat culpa qui
+                officia deserunt mollit anim id est laborum."
+              </h3>
+              <div className="testimonialName">
+                Kenneth Gliddon / <span className="company">Company</span>
+              </div>
             </div>
-          </div>
-          <div className="testimonial">
-            <img
-              className="testimonialImage"
-              src={person3}
-              loading="lazy"
-            ></img>
-            <h3 className="testimonialText">
-              "Duis aute irure dolor in reprehenderit in voluptate velit esse
-              cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-              cupidatat non proident, sunt in culpa qui officia deserunt mollit
-              anim id est laborum cillum dolore eu fugiat culpa qui officia
-              deserunt mollit anim id est laborum."
-            </h3>
-            <div className="testimonialName">
-              Joseph Eaton / <span className="company">Company</span>
+            <div className="testimonial">
+              <img
+                className="testimonialImage"
+                src={person3}
+                loading="lazy"
+              ></img>
+              <h3 className="testimonialText">
+                "Duis aute irure dolor in reprehenderit in voluptate velit esse
+                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+                cupidatat non proident, sunt in culpa qui officia deserunt
+                mollit anim id est laborum cillum dolore eu fugiat culpa qui
+                officia deserunt mollit anim id est laborum."
+              </h3>
+              <div className="testimonialName">
+                Joseph Eaton / <span className="company">Company</span>
+              </div>
             </div>
           </div>
         </div>
@@ -363,7 +366,7 @@ const ThemeFire = (props) => {
             </div>
           </div>
           <div className="footerRow" id="footerRow2">
-            <div>&copy; 2021 Fire, all rights reserved</div>
+            <div>&copy; 2021 Fire, All Rights Reserved</div>
             <div>
               <a>About</a>
               <a>FAQ</a>

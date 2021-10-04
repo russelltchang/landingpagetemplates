@@ -124,11 +124,11 @@ const PaypalButton = (props) => {
 
       {showButtons && (
         <div>
-          <div id="limitedOffer">
+          {/* <div id="limitedOffer">
             Hurry, get 20% off the annual plan for a limited time only!
-          </div>
+          </div> */}
 
-          <div id="options">
+          {/* <div id="options">
             <div
               id={price === "2.50" ? "monthlyOption-active" : "monthlyOption"}
               onClick={handleOptionClick}
@@ -167,8 +167,9 @@ const PaypalButton = (props) => {
             <div id="renewMsg">
               Your plan will automatically renew. Cancel anytime.
             </div>
-          </div>
+          </div> */}
           <PayPalButton
+            id="paypalButton"
             createSubscription={createSubscription}
             onApprove={onApprove}
             onError={onError}
