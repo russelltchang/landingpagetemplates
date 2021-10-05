@@ -35,7 +35,6 @@ const PaypalButton = (props) => {
   let [paid, setPaid] = useState(false);
   let [planID, setPlanID] = useState(PLAN_ID.annual);
   let [price, setPrice] = useState("20.00");
-  let [timeInterval, setTimeInterval] = useState("year");
   let [error, setError] = useState(false);
 
   useEffect(() => {
@@ -72,11 +71,9 @@ const PaypalButton = (props) => {
     ) {
       setPlanID(PLAN_ID.monthly);
       setPrice("2.50");
-      setTimeInterval("month");
     } else {
       setPlanID(PLAN_ID.annual);
       setPrice("20.00");
-      setTimeInterval("year");
     }
   };
 
@@ -119,57 +116,12 @@ const PaypalButton = (props) => {
   };
 
   return (
-    <div>
+    <div id="paypalButton">
       <div id="loading">{loading && <CircularProgress />}</div>
 
       {showButtons && (
         <div>
-          {/* <div id="limitedOffer">
-            Hurry, get 20% off the annual plan for a limited time only!
-          </div> */}
-
-          {/* <div id="options">
-            <div
-              id={price === "2.50" ? "monthlyOption-active" : "monthlyOption"}
-              onClick={handleOptionClick}
-            >
-              <div>
-                <div>
-                  <b>Monthly Plan</b>
-                </div>
-                <div className="desc">Unlimited habits and notes</div>
-                <div>
-                  <span className="price">$2.50</span>
-                </div>
-              </div>
-            </div>
-
-            <div
-              id={price === "20.00" ? "annualOption-active" : "annualOption"}
-              onClick={handleOptionClick}
-            >
-              <div>
-                <div>
-                  <b>Annual Plan</b>
-                </div>
-                <div className="desc">Unlimited habits and notes</div>
-                <div id="annualPricing">
-                  <span className="prevPrice">$25</span>
-                  <span className="price">$20</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div id="total">
-            <div>
-              <span className="price">${price}</span> per {timeInterval}
-            </div>
-            <div id="renewMsg">
-              Your plan will automatically renew. Cancel anytime.
-            </div>
-          </div> */}
           <PayPalButton
-            id="paypalButton"
             createSubscription={createSubscription}
             onApprove={onApprove}
             onError={onError}

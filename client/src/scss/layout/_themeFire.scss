@@ -4,8 +4,7 @@
       @extend %space-between;
       width: $section-width;
       margin: 0 auto;
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
+      height: 70px;
       a {
         @extend %flex;
         &:focus {
@@ -26,7 +25,6 @@
         height: 30px;
         margin-right: 0.5rem;
       }
-
       #navItems {
         margin-left: auto;
         list-style: none;
@@ -57,11 +55,10 @@
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-
     @include mobile {
       display: block;
       height: auto;
-      padding-top: 0;
+      padding-top: 70px;
     }
     .container {
       @extend %flex;
@@ -152,18 +149,18 @@
     }
   }
 
-  #features {
+  #benefits-section {
     width: $section-width;
     margin: 70px auto 70px auto;
     border-bottom: 1px solid lightgrey;
-    .featureRow {
+    .benefitRow {
       @extend %flex;
       margin-bottom: 70px;
       @include mobile {
         display: block;
         margin-bottom: 0;
       }
-      .feature {
+      .benefit {
         width: 80%;
         margin: 0 auto;
         @include mobile {
@@ -172,11 +169,11 @@
         }
       }
       .fa {
-        background-color: $primary_1;
+        background-color: rgba(221, 98, 129, 0.5);
         padding: 12px;
         border-radius: 8px;
       }
-      .featureContent {
+      .benefitContent {
         margin: 0;
         font-weight: normal;
         line-height: 150%;
@@ -206,10 +203,6 @@
       }
     }
     #videoContainer {
-      @include mobile {
-        width: 100%;
-        padding: 5px;
-      }
       @extend %flex;
       z-index: 1;
       border: 1px solid lightgrey;
@@ -220,10 +213,14 @@
       margin: 0 auto;
       margin-bottom: 70px;
       padding: 10px;
+      @include mobile {
+        width: 90%;
+        padding: 5px;
+      }
       #video {
         position: relative;
         border-radius: 20px;
-        height: auto;
+        height: 400px;
         width: 100%;
         img {
           width: 100%;
@@ -249,7 +246,7 @@
     }
   }
 
-  #featureImages {
+  #features-section {
     border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
     padding-top: 50px;
@@ -266,27 +263,45 @@
       .left,
       .right {
         width: 50%;
+        height: auto;
         @include mobile {
           width: 100%;
         }
       }
       .featureImageContainer {
-        @extend %flex;
-        height: 400px;
-        background-image: url("../../../client/public/featurebg.png");
-        background-repeat: no-repeat;
-        background-size: contain;
+        height: auto;
+        position: relative;
         @include mobile {
-          height: 300px;
           order: 1;
+        }
+        #featureBg1,
+        #featureBg2,
+        #featureBg3 {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(221, 98, 129, 0.5);
+          z-index: -1;
+        }
+        #featureBg1 {
+          top: -10px;
+          right: -10px;
+        }
+        #featureBg2 {
+          top: -10px;
+          left: -10px;
+        }
+        #featureBg3 {
+          top: 10px;
+          left: 10px;
         }
         .featureImage {
           height: auto;
-          width: 80%;
+          width: 100%;
           box-shadow: 0 3px 10px grey;
-          @include mobile {
-            width: 100%;
-          }
+          z-index: 1;
         }
       }
 
@@ -318,7 +333,12 @@
   }
 
   #testimonials-section {
-    background-image: linear-gradient($primary_1, white);
+    background-image: url("../../../client/public/testimonialbg.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
     padding-top: 70px;
     padding-bottom: 70px;
     #testimonialsContainer {
@@ -335,7 +355,7 @@
         }
       }
       #testimonialsSubheader {
-        color: $primary_1;
+        color: $primary_2;
       }
       #testimonials {
         @extend %space-between;
@@ -348,6 +368,8 @@
           box-shadow: 0 3px 10px lightgrey;
           padding: 20px;
           width: 350px;
+          text-align: center;
+          border-radius: 8px;
           @include mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -358,14 +380,21 @@
             border-radius: 100px;
             margin: 0 auto;
           }
+          .stars {
+            i {
+              color: gold;
+            }
+          }
           .testimonialText {
             border-bottom: 1px solid lightgrey;
             padding-bottom: 30px;
+            font-weight: lighter;
+            color: $primary_2;
           }
           .testimonialName {
-            width: $section-width;
-            padding-top: 5px;
-            padding-bottom: 5px;
+            p {
+              margin: 0;
+            }
             .company {
               color: $primary_1;
             }

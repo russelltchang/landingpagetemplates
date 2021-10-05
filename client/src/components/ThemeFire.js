@@ -135,38 +135,38 @@ const ThemeFire = (props) => {
       </div>
 
       <div
-        id="features"
+        id="benefits-section"
         ref={hiddenRef}
         className={"section " + visible ? "visible" : "invisible"}
       >
-        <div className="featureRow">
-          <div className="featureContainer">
-            <div className="feature">
+        <div className="benefitRow">
+          <div className="benefitContainer">
+            <div className="benefit">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
-              <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureContent">
+              <h2 className="benefitTitle">Increase conversion</h2>
+              <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
               </h4>
             </div>
           </div>
-          <div className="featureContainer">
-            <div className="feature">
+          <div className="benefitContainer">
+            <div className="benefit">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
-              <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureContent">
+              <h2 className="benefitTitle">Increase conversion</h2>
+              <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
               </h4>
             </div>
           </div>
-          <div className="featureContainer">
-            <div className="feature">
+          <div className="benefitContainer">
+            <div className="benefit">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
-              <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureContent">
+              <h2 className="benefitTitle">Increase conversion</h2>
+              <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -174,34 +174,34 @@ const ThemeFire = (props) => {
             </div>
           </div>
         </div>
-        <div className="featureRow">
-          <div className="featureContainer">
-            <div className="feature">
+        <div className="benefitRow">
+          <div className="benefitContainer">
+            <div className="benefit">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
-              <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureContent">
+              <h2 className="benefitTitle">Increase conversion</h2>
+              <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
               </h4>
             </div>
           </div>
-          <div className="featureContainer">
-            <div className="feature">
+          <div className="benefitContainer">
+            <div className="benefit">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
-              <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureContent">
+              <h2 className="benefitTitle">Increase conversion</h2>
+              <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
               </h4>
             </div>
           </div>
-          <div className="featureContainer">
-            <div className="feature">
+          <div className="benefitContainer">
+            <div className="benefit">
               <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
-              <h2 className="featureTitle">Increase conversion</h2>
-              <h4 className="featureContent">
+              <h2 className="benefitTitle">Increase conversion</h2>
+              <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
                 beautiful, pre-built template to drastically speed up the time
                 for your product to reach the market.
@@ -214,15 +214,15 @@ const ThemeFire = (props) => {
       <div id="video-section">
         <img id="backgroundCircle" src={circle} loading="lazy" />
         <div id="videoTextContainer">
-          <h1>See for yourself</h1>
+          <h1>A video is worth a thousand pictures</h1>
           <h2>
-            Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-            ipmsum
+            See for yourself how a well made landing page can help increase your
+            conversions
           </h2>
         </div>
         <div id="videoContainer">
           <div id="video">
-            <img src={video} loading="lazy"></img>
+            {/* <img src={video} loading="lazy"></img> */}
             <div id="circle">
               <i className="fa fa-play fa-lg" aria-hidden="true"></i>
             </div>
@@ -230,7 +230,7 @@ const ThemeFire = (props) => {
         </div>
       </div>
 
-      <div id="featureImages">
+      <div id="features-section">
         <div className="feature">
           <div className="left featureTextContainer">
             <div className="featureText">
@@ -244,11 +244,13 @@ const ThemeFire = (props) => {
             </div>
           </div>
           <div className="right featureImageContainer">
+            <div id="featureBg1"></div>
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
         <div className="feature">
           <div className="left featureImageContainer">
+            <div id="featureBg2"></div>
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
           <div className="right featureTextContainer">
@@ -276,6 +278,7 @@ const ThemeFire = (props) => {
             </div>
           </div>
           <div className="right featureImageContainer">
+            <div id="featureBg3"></div>
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
@@ -284,7 +287,7 @@ const ThemeFire = (props) => {
       <div id="testimonials-section">
         <div id="testimonialsContainer">
           <h1 id="testimonialsHeader">Testimonials</h1>
-          <h3 id="testimonialsSubheader">See what our users have to say</h3>
+          <h2 id="testimonialsSubheader">See what our users have to say</h2>
           <div id="testimonials">
             <div className="testimonial">
               <img
@@ -292,6 +295,13 @@ const ThemeFire = (props) => {
                 src={person1}
                 loading="lazy"
               ></img>
+              <div className="stars">
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+              </div>
               <h3 className="testimonialText">
                 "Duis aute irure dolor in reprehenderit in voluptate velit esse
                 cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
@@ -300,7 +310,8 @@ const ThemeFire = (props) => {
                 officia deserunt mollit anim id est laborum."
               </h3>
               <div className="testimonialName">
-                Tarah Jordan / <span className="company">Company</span>
+                <p>Tarah Jordan</p>
+                <p className="company">Founder @ Sparki</p>
               </div>
             </div>
             <div className="testimonial">
@@ -309,6 +320,13 @@ const ThemeFire = (props) => {
                 src={person2}
                 loading="lazy"
               ></img>
+              <div className="stars">
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+              </div>
               <h3 className="testimonialText">
                 "Duis aute irure dolor in reprehenderit in voluptate velit esse
                 cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
@@ -317,7 +335,8 @@ const ThemeFire = (props) => {
                 officia deserunt mollit anim id est laborum."
               </h3>
               <div className="testimonialName">
-                Kenneth Gliddon / <span className="company">Company</span>
+                <p>Kenneth Gliddon</p>
+                <p className="company">Designer @ Shapelee</p>
               </div>
             </div>
             <div className="testimonial">
@@ -326,6 +345,13 @@ const ThemeFire = (props) => {
                 src={person3}
                 loading="lazy"
               ></img>
+              <div className="stars">
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+                <i class="fa fa-star" aria-hidden="true"></i>
+              </div>
               <h3 className="testimonialText">
                 "Duis aute irure dolor in reprehenderit in voluptate velit esse
                 cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
@@ -334,7 +360,8 @@ const ThemeFire = (props) => {
                 officia deserunt mollit anim id est laborum."
               </h3>
               <div className="testimonialName">
-                Joseph Eaton / <span className="company">Company</span>
+                <p>Joseph Eaton</p>
+                <p className="company">Marketing @ Tal</p>
               </div>
             </div>
           </div>
