@@ -5,8 +5,8 @@ import AppBar from "@material-ui/core/AppBar";
 import logo from "/client/public/logo.png";
 import hero from "/client/public/hero.png";
 import feature from "/client/public/feature.png";
-import video from "/client/public/video.png";
-import circle from "/client/public/circle.png";
+import shape1 from "/client/public/shape1.png";
+import shape2 from "/client/public/shape2.png";
 import person1 from "/client/public/person1.png";
 import person2 from "/client/public/person2.png";
 import person3 from "/client/public/person3.png";
@@ -17,13 +17,15 @@ import featuredLogo4 from "/client/public/featuredLogo4.png";
 import featuredLogo5 from "/client/public/featuredLogo5.png";
 
 const ThemeFire = (props) => {
+  let [overlay, setOverlay] = useState(false);
+
   let useElementOnScreen = (options) => {
     const hiddenRef = useRef(null);
     let [visible, setVisible] = useState(false);
 
     let onChange = (entries) => {
       const [entry] = entries;
-      console.log(entry);
+      // console.log(entry);
       setVisible(entry.isIntersecting);
     };
 
@@ -46,6 +48,15 @@ const ThemeFire = (props) => {
     rootMargin: "0px", // margin around root.
     threshold: 0.4, // visible amount of item shown in relation to root
   });
+
+  let handleOverlay = () => {
+    let video = document.querySelector("iframe");
+    if (overlay) {
+      let iframeSrc = video.src;
+      video.src = iframeSrc;
+    }
+    setOverlay((overlay) => !overlay);
+  };
 
   return (
     <div id="themeFire">
@@ -212,7 +223,8 @@ const ThemeFire = (props) => {
       </div>
 
       <div id="video-section">
-        <img id="backgroundCircle" src={circle} loading="lazy" />
+        <img id="shape1" className="shape" src={shape1} loading="lazy" />
+        <img id="shape2" className="shape" src={shape2} loading="lazy" />
         <div id="videoTextContainer">
           <h1>A video is worth a thousand pictures</h1>
           <h2>
@@ -221,11 +233,15 @@ const ThemeFire = (props) => {
           </h2>
         </div>
         <div id="videoContainer">
-          <div id="video">
-            {/* <img src={video} loading="lazy"></img> */}
-            <div id="circle">
-              <i className="fa fa-play fa-lg" aria-hidden="true"></i>
-            </div>
+          <div
+            id="overlay"
+            onClick={handleOverlay}
+            style={{ display: overlay ? "block" : "none" }}
+          >
+            <iframe src="https://www.youtube.com/embed/mkggXE5e2yk?mute=1"></iframe>
+          </div>
+          <div id="circle" onClick={handleOverlay}>
+            <i className="fa fa-play fa-lg" aria-hidden="true"></i>
           </div>
         </div>
       </div>
@@ -296,18 +312,18 @@ const ThemeFire = (props) => {
                 loading="lazy"
               ></img>
               <div className="stars">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
               </div>
               <h3 className="testimonialText">
-                "Duis aute irure dolor in reprehenderit in voluptate velit esse
-                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum cillum dolore eu fugiat culpa qui
-                officia deserunt mollit anim id est laborum."
+                "Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                ullamco cillum dolor. Voluptate exercitation incididunt aliquip
+                deserunt reprehenderit elit laborum. Elit aute irure tempor
+                cupidatat incididunt sint deserunt ut voluptate aute id deserunt
+                ipsum lorem incidunt nisi."
               </h3>
               <div className="testimonialName">
                 <p>Tarah Jordan</p>
@@ -321,18 +337,18 @@ const ThemeFire = (props) => {
                 loading="lazy"
               ></img>
               <div className="stars">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
               </div>
               <h3 className="testimonialText">
-                "Duis aute irure dolor in reprehenderit in voluptate velit esse
-                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum cillum dolore eu fugiat culpa qui
-                officia deserunt mollit anim id est laborum."
+                "Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                ullamco cillum dolor. Voluptate exercitation incididunt aliquip
+                deserunt reprehenderit elit laborum. Elit aute irure tempor
+                cupidatat incididunt sint deserunt ut voluptate aute id deserunt
+                ipsum lorem incidunt nisi."
               </h3>
               <div className="testimonialName">
                 <p>Kenneth Gliddon</p>
@@ -346,18 +362,18 @@ const ThemeFire = (props) => {
                 loading="lazy"
               ></img>
               <div className="stars">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <i class="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
+                <i className="fa fa-star" aria-hidden="true"></i>
               </div>
               <h3 className="testimonialText">
-                "Duis aute irure dolor in reprehenderit in voluptate velit esse
-                cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-                cupidatat non proident, sunt in culpa qui officia deserunt
-                mollit anim id est laborum cillum dolore eu fugiat culpa qui
-                officia deserunt mollit anim id est laborum."
+                "Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                ullamco cillum dolor. Voluptate exercitation incididunt aliquip
+                deserunt reprehenderit elit laborum. Elit aute irure tempor
+                cupidatat incididunt sint deserunt ut voluptate aute id deserunt
+                ipsum lorem incidunt nisi."
               </h3>
               <div className="testimonialName">
                 <p>Joseph Eaton</p>

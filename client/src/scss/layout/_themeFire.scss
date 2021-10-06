@@ -183,12 +183,30 @@
 
   #video-section {
     position: relative;
-    #backgroundCircle {
+    .shape {
       position: absolute;
-      top: 180px;
-      left: 80px;
-      width: 80px;
       z-index: -1;
+      width: 80px;
+    }
+    #shape1 {
+      top: 25%;
+      left: 17%;
+      @include mobile {
+        top: 45%;
+        left: 0%;
+      }
+    }
+    #shape2 {
+      top: 90%;
+      right: 15%;
+      -webkit-transform: rotate(45deg);
+      -moz-transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      -o-transform: rotate(45deg);
+      transform: rotate(45deg);
+      @include mobile {
+        top: 100%;
+      }
     }
     #videoTextContainer {
       width: 50%;
@@ -202,45 +220,51 @@
         width: 100%;
       }
     }
+
     #videoContainer {
       @extend %flex;
-      z-index: 1;
+      background-color: rgb(230, 230, 230);
       border: 1px solid lightgrey;
       border-radius: 20px;
-      background-color: rgb(230, 230, 230);
-      height: auto;
       width: 60%;
+      height: 400px;
       margin: 0 auto;
       margin-bottom: 70px;
-      padding: 10px;
       @include mobile {
         width: 90%;
-        padding: 5px;
+        height: 250px;
       }
-      #video {
-        position: relative;
-        border-radius: 20px;
-        height: 400px;
-        width: 100%;
-        img {
-          width: 100%;
-          height: 100%;
-          border-radius: 20px;
-        }
-        #circle {
-          @extend %flex;
-          cursor: pointer;
-          width: 80px;
-          height: 80px;
-          border-radius: 100px;
-          border: 5px solid white;
-          position: absolute;
+      #overlay {
+        // @extend %flex;
+        position: fixed; /* Sit on top of the page content */
+        width: 100%; /* Full width (cover the whole page) */
+        height: 100%; /* Full height (cover the whole page) */
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.8);
+        z-index: 2;
+        iframe {
+          width: 60%;
+          height: 500px;
+          position: fixed; /* or absolute */
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%);
-          i {
-            color: white;
-          }
+          border: none;
+        }
+      }
+
+      #circle {
+        @extend %flex;
+        cursor: pointer;
+        width: 80px;
+        height: 80px;
+        border-radius: 100px;
+        border: 5px solid white;
+        i {
+          color: white;
         }
       }
     }
@@ -249,7 +273,7 @@
   #features-section {
     border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
-    padding-top: 50px;
+    padding-top: 150px;
     padding-bottom: 50px;
     width: $section-width;
     margin: 0 auto;
@@ -280,7 +304,7 @@
           position: absolute;
           top: 10px;
           left: 10px;
-          width: 100%;
+          width: 90%;
           height: 100%;
           background-color: rgba(221, 98, 129, 0.5);
           z-index: -1;
@@ -299,7 +323,7 @@
         }
         .featureImage {
           height: auto;
-          width: 100%;
+          width: 90%;
           box-shadow: 0 3px 10px grey;
           z-index: 1;
         }
@@ -370,6 +394,7 @@
           width: 350px;
           text-align: center;
           border-radius: 8px;
+          border-bottom: 3px solid $primary_1;
           @include mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -381,17 +406,21 @@
             margin: 0 auto;
           }
           .stars {
+            padding-top: 10px;
+            padding-bottom: 10px;
             i {
               color: gold;
             }
           }
           .testimonialText {
             border-bottom: 1px solid lightgrey;
+            margin: 0;
             padding-bottom: 30px;
             font-weight: lighter;
             color: $primary_2;
           }
           .testimonialName {
+            padding-top: 20px;
             p {
               margin: 0;
             }
