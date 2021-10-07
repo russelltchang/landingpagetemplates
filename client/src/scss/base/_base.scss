@@ -26,27 +26,90 @@ textarea {
   cursor: pointer;
 }
 
-.visible {
-  animation: fadeIn 3s;
-  -webkit-animation: fadeIn 3s;
-  -moz-animation: fadeIn 3s;
-  -o-animation: fadeIn 3s;
-  -ms-animation: fadeIn 3s;
+.fadeRight {
+  animation: fadeRight 3s;
+  -webkit-animation: fadeRight 3s;
+  -moz-animation: fadeRight 3s;
+  -o-animation: fadeRight 3s;
+  -ms-animation: fadeRight 3s;
 }
 
-@keyframes fadeIn {
+.fadeLeft {
+  animation: fadeLeft 3s;
+  -webkit-animation: fadeLeft 3s;
+  -moz-animation: fadeLeft 3s;
+  -o-animation: fadeLeft 3s;
+  -ms-animation: fadeLeft 3s;
+}
+
+.fadeUp {
+  animation: fadeUp 3s;
+  -webkit-animation: fadeUp 3s;
+  -moz-animation: fadeUp 3s;
+  -o-animation: fadeUp 3s;
+  -ms-animation: fadeUp 3s;
+}
+
+.fadeDown {
+  animation: fadeDown 3s;
+  -webkit-animation: fadeDown 3s;
+  -moz-animation: fadeDown 3s;
+  -o-animation: fadeDown 3s;
+  -ms-animation: fadeDown 3s;
+}
+
+@keyframes fadeRight {
   0% {
+    position: relative;
     opacity: 0;
+    left: -200px;
   }
   100% {
+    position: relative;
     opacity: 1;
+    left: 0;
+  }
+}
+
+@keyframes fadeLeft {
+  0% {
+    position: relative;
+    opacity: 0;
+    right: -200px;
+  }
+  100% {
+    position: relative;
+    opacity: 1;
+    right: 0;
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    position: relative;
+    opacity: 0;
+    bottom: -200px;
+  }
+  100% {
+    position: relative;
+    opacity: 1;
+    bottom: 0;
+  }
+}
+
+@keyframes fadeDown {
+  0% {
+    position: relative;
+    opacity: 0;
+    bottom: 200px;
+  }
+  100% {
+    position: relative;
+    opacity: 1;
+    bottom: 0;
   }
 }
 
 .invisible {
-  animation: fadeIn 3s;
-  -webkit-animation: fadeIn 3s;
-  -moz-animation: fadeIn 3s;
-  -o-animation: fadeIn 3s;
-  -ms-animation: fadeIn 3s;
+  visibility: hidden;
 }

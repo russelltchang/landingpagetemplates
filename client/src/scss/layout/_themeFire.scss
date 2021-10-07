@@ -115,7 +115,7 @@
       }
       #heroImage {
         width: 90%;
-        height: auto;
+        height: 350px;
         box-shadow: 0 3px 10px grey;
         @include mobile {
           width: 100%;
@@ -208,6 +208,25 @@
         top: 100%;
       }
     }
+    #shape3 {
+      top: 80%;
+      left: 10%;
+      -webkit-transform: rotate(100deg);
+      -moz-transform: rotate(100deg);
+      -ms-transform: rotate(100deg);
+      -o-transform: rotate(100deg);
+      transform: rotate(100deg);
+      @include mobile {
+        display: none;
+      }
+    }
+    #shape4 {
+      top: 40%;
+      right: 10%;
+      @include mobile {
+        display: none;
+      }
+    }
     #videoTextContainer {
       width: 50%;
       margin: 0 auto;
@@ -253,6 +272,10 @@
           left: 50%;
           transform: translate(-50%, -50%);
           border: none;
+          @include mobile {
+            width: 90%;
+            height: 250px;
+          }
         }
       }
 
@@ -273,10 +296,24 @@
   #features-section {
     border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
-    padding-top: 150px;
+    padding-top: 50px;
     padding-bottom: 50px;
     width: $section-width;
     margin: 0 auto;
+    #featuresHeader,
+    #featuresSubheader {
+      text-align: center;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      @include mobile {
+        width: 100%;
+      }
+    }
+    #featuresSubheader {
+      color: $primary_2;
+      margin-bottom: 100px;
+    }
     .feature {
       @extend %flex;
       margin-bottom: 80px;
@@ -352,6 +389,79 @@
         background-color: $primary_1;
         border-style: none;
         cursor: pointer;
+      }
+    }
+  }
+
+  #pricing-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+    #pricingContainer {
+      width: $section-width;
+      margin: 0 auto;
+      #pricingHeader,
+      #pricingSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include mobile {
+          width: 100%;
+        }
+      }
+      #pricingSubheader {
+        color: $primary_2;
+      }
+      #plans {
+        @extend %space-between;
+        margin-top: 80px;
+        @include mobile {
+          display: block;
+        }
+        .plan {
+          background-color: white;
+          box-shadow: 0 3px 10px lightgrey;
+          padding: 20px;
+          width: 350px;
+          border-radius: 8px;
+          border-top: 3px solid $primary_1;
+          @include mobile {
+            width: 100%;
+            margin-bottom: 20px;
+          }
+          .price {
+            border-bottom: 1px solid lightgrey;
+          }
+          .planFeatures {
+            margin-top: 10px;
+            .planFeature {
+              padding-top: 10px;
+              padding-bottom: 10px;
+              .fa {
+                margin-right: 20px;
+              }
+              .fa-check {
+                color: #4bb543;
+              }
+            }
+            .unavailable {
+              color: $primary_2;
+              opacity: 0.3;
+            }
+          }
+          .pricing-ctaButton {
+            @extend %flex;
+            width: 100%;
+            height: 40px;
+            margin-top: 10px;
+            background-color: $primary_1;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            color: white;
+            font-weight: bolder;
+          }
+        }
       }
     }
   }

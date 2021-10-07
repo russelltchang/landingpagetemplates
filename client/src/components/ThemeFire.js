@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { useInView } from "react-intersection-observer";
 import Toolbar from "@material-ui/core/Toolbar";
 import AppBar from "@material-ui/core/AppBar";
 import logo from "/client/public/logo.png";
@@ -7,6 +8,8 @@ import hero from "/client/public/hero.png";
 import feature from "/client/public/feature.png";
 import shape1 from "/client/public/shape1.png";
 import shape2 from "/client/public/shape2.png";
+import shape3 from "/client/public/shape3.png";
+import shape4 from "/client/public/shape4.png";
 import person1 from "/client/public/person1.png";
 import person2 from "/client/public/person2.png";
 import person3 from "/client/public/person3.png";
@@ -19,36 +22,6 @@ import featuredLogo5 from "/client/public/featuredLogo5.png";
 const ThemeFire = (props) => {
   let [overlay, setOverlay] = useState(false);
 
-  let useElementOnScreen = (options) => {
-    const hiddenRef = useRef(null);
-    let [visible, setVisible] = useState(false);
-
-    let onChange = (entries) => {
-      const [entry] = entries;
-      // console.log(entry);
-      setVisible(entry.isIntersecting);
-    };
-
-    useEffect(() => {
-      let observer = new IntersectionObserver(onChange, options);
-      const allSections = document.querySelectorAll("section");
-      allSections.forEach((section) => {
-        observer.observe(section);
-      });
-      if (hiddenRef.current) observer.observe(hiddenRef.current);
-      return () => {
-        if (hiddenRef.current) observer.unobserve(hiddenRef.current);
-      };
-    }, [hiddenRef, options]);
-    return [hiddenRef, visible];
-  };
-
-  const [hiddenRef, visible] = useElementOnScreen({
-    root: null, //  element used as viewport, defaults to viewport if null
-    rootMargin: "0px", // margin around root.
-    threshold: 0.4, // visible amount of item shown in relation to root
-  });
-
   let handleOverlay = () => {
     let video = document.querySelector("iframe");
     if (overlay) {
@@ -57,6 +30,31 @@ const ThemeFire = (props) => {
     }
     setOverlay((overlay) => !overlay);
   };
+
+  const [ref, inView] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
+  const [ref2, inView2] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
+  const [ref3, inView3] = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const [ref4, inView4] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
+  const [ref5, inView5] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
+  const [ref6, inView6] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
 
   return (
     <div id="themeFire">
@@ -69,10 +67,10 @@ const ThemeFire = (props) => {
             </Link>
             <ul id="navItems">
               <li>
-                <Link id="signUpLink">Sign up</Link>
+                <a id="signUpLink">Sign up</a>
               </li>
               <li>
-                <Link>Login</Link>
+                <a>Login</a>
               </li>
             </ul>
           </div>
@@ -84,8 +82,8 @@ const ThemeFire = (props) => {
             <div id="heroText">
               <h1>Landing pages templates</h1>
               <h2>
-                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-                ipmsum
+                Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
+                deloremorem ipmsum
               </h2>
               <button id="heroButton">Get Started</button>
             </div>
@@ -93,8 +91,8 @@ const ThemeFire = (props) => {
           <div id="right">
             <img
               id="heroImage"
-              ref={hiddenRef}
-              className={"section " + visible ? "visible" : "invisible"}
+              ref={ref}
+              className={inView ? "fadeRight" : "invisible"}
               src={hero}
               loading="lazy"
             ></img>
@@ -103,8 +101,8 @@ const ThemeFire = (props) => {
       </div>
       <div
         id="logos"
-        ref={hiddenRef}
-        className={"section " + visible ? "visible" : "invisible"}
+        ref={ref2}
+        className={inView2 ? "fadeRight" : "invisible"}
       >
         <div id="logosContainer">
           <div className="featuredLogoContainer">
@@ -147,8 +145,8 @@ const ThemeFire = (props) => {
 
       <div
         id="benefits-section"
-        ref={hiddenRef}
-        className={"section " + visible ? "visible" : "invisible"}
+        ref={ref3}
+        className={inView3 ? "fadeRight" : "invisible"}
       >
         <div className="benefitRow">
           <div className="benefitContainer">
@@ -225,6 +223,8 @@ const ThemeFire = (props) => {
       <div id="video-section">
         <img id="shape1" className="shape" src={shape1} loading="lazy" />
         <img id="shape2" className="shape" src={shape2} loading="lazy" />
+        <img id="shape3" className="shape" src={shape3} loading="lazy" />
+        <img id="shape4" className="shape" src={shape4} loading="lazy" />
         <div id="videoTextContainer">
           <h1>A video is worth a thousand pictures</h1>
           <h2>
@@ -247,25 +247,41 @@ const ThemeFire = (props) => {
       </div>
 
       <div id="features-section">
+        <h1 id="featuresHeader">Something for everyone</h1>
+        <h2 id="featuresSubheader">
+          See for yourself the different features on offer
+        </h2>
         <div className="feature">
           <div className="left featureTextContainer">
             <div className="featureText">
               <h2>Landing page templates</h2>
               <h3>
-                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-                ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                delorem
+                Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
+                deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
+                deloremorem ipmsum delorem lorem
               </h3>
               <button className="ctaButton">Get Started</button>
             </div>
           </div>
-          <div className="right featureImageContainer">
+          <div
+            ref={ref4}
+            className={
+              "right featureImageContainer " +
+              (inView4 ? "fadeLeft" : "invisible")
+            }
+          >
             <div id="featureBg1"></div>
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
         <div className="feature">
-          <div className="left featureImageContainer">
+          <div
+            ref={ref5}
+            className={
+              "left featureImageContainer " +
+              (inView5 ? "fadeRight" : "invisible")
+            }
+          >
             <div id="featureBg2"></div>
             <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
@@ -273,9 +289,9 @@ const ThemeFire = (props) => {
             <div className="featureText">
               <h2>Landing page templates</h2>
               <h3>
-                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-                ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                delorem
+                Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
+                deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
+                deloremorem ipmsum delorem lorem
               </h3>
               <button className="ctaButton">Get Started</button>
             </div>
@@ -286,16 +302,150 @@ const ThemeFire = (props) => {
             <div className="featureText">
               <h2>Landing page templates</h2>
               <h3>
-                Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-                ipmsum deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                delorem
+                Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
+                deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
+                deloremorem ipmsum delorem lorem
               </h3>
               <button className="ctaButton">Get Started</button>
             </div>
           </div>
-          <div className="right featureImageContainer">
+          <div
+            ref={ref6}
+            className={
+              "right featureImageContainer " +
+              (inView6 ? "fadeLeft" : "invisible")
+            }
+          >
             <div id="featureBg3"></div>
             <img className="featureImage" src={feature} loading="lazy"></img>
+          </div>
+        </div>
+      </div>
+
+      <div id="pricing-section">
+        <div id="pricingContainer">
+          <h1 id="pricingHeader">Pricing</h1>
+          <h2 id="pricingSubheader">
+            Affordable, simple to understand pricing
+          </h2>
+          <div id="plans">
+            <div className="plan">
+              <div className="price">
+                <h2>Free</h2>
+                <h1>USD 0</h1>
+              </div>
+              <div className="planFeatures">
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+              </div>
+              <button className="pricing-ctaButton">
+                <p>GET STARTED</p>
+              </button>
+            </div>
+            <div className="plan">
+              <div className="price">
+                <h2>Basic</h2>
+                <h1>USD 39</h1>
+              </div>
+              <div className="planFeatures">
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+              </div>
+              <button className="pricing-ctaButton">
+                <p>GET STARTED</p>
+              </button>
+            </div>
+            <div className="plan">
+              <div className="price">
+                <h2>Premium</h2>
+                <h1>USD 59</h1>
+              </div>
+              <div className="planFeatures">
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+              </div>
+              <button className="pricing-ctaButton">
+                <p>GET STARTED</p>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -327,7 +477,7 @@ const ThemeFire = (props) => {
               </h3>
               <div className="testimonialName">
                 <p>Tarah Jordan</p>
-                <p className="company">Founder @ Sparki</p>
+                <p className="company">Founder @ Lorem</p>
               </div>
             </div>
             <div className="testimonial">
@@ -352,7 +502,7 @@ const ThemeFire = (props) => {
               </h3>
               <div className="testimonialName">
                 <p>Kenneth Gliddon</p>
-                <p className="company">Designer @ Shapelee</p>
+                <p className="company">Designer @ Lorem</p>
               </div>
             </div>
             <div className="testimonial">
@@ -377,7 +527,7 @@ const ThemeFire = (props) => {
               </h3>
               <div className="testimonialName">
                 <p>Joseph Eaton</p>
-                <p className="company">Marketing @ Tal</p>
+                <p className="company">Marketing @ Lorem</p>
               </div>
             </div>
           </div>
