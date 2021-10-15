@@ -52,16 +52,39 @@
         width: 45%;
         background-color: rgb(228, 228, 228);
         padding: 10px;
+        .themeImageContainer {
+          @extend %flex;
+          position: relative;
+          width: 100%;
+          border-radius: 5px;
+          border: 1px solid grey;
+          .themeImage {
+            border-radius: 5px;
+            width: 100%;
+          }
+          .buttons {
+            position: absolute;
+            display: none;
+            #demoButton {
+              @extend %flex;
+              background-color: grey;
+              padding: 10px;
+              margin-bottom: 10px;
+              border-radius: 3px;
+              color: white;
+              text-decoration: none;
+            }
+          }
+        }
+        .themeImageContainer:hover .buttons {
+          display: block;
+        }
+        .themeImageContainer:hover {
+          .themeImage {
+            opacity: 0.5;
+          }
+        }
       }
-      .themeImage {
-        width: 100%;
-        border: 1px solid grey;
-        border-radius: 5px;
-        box-shadow: 0 3px 10px lightgrey;
-      }
-    }
-    #paypalButton {
-      margin-top: 5px;
     }
   }
 }

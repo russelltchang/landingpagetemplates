@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import Toolbar from "@material-ui/core/Toolbar";
-import AppBar from "@material-ui/core/AppBar";
+import Toolbar from "@material/mui/Toolbar";
+import AppBar from "@material/mui/AppBar";
 import logo from "/client/public/logo.png";
 
 const Navbar = (props) => {
@@ -10,7 +10,7 @@ const Navbar = (props) => {
       <Toolbar disableGutters={true}>
         <div id="navContainer">
           <Link to="/">
-            {/* <img className="logo" src={logo} loading="lazy"></img> */}
+            <img className="logo" src={logo} loading="lazy"></img>
             <h2>Landing Templates</h2>
           </Link>
           <ul id="navItems">

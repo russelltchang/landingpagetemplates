@@ -1,12 +1,9 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import ReactDOM from "react-dom";
-import axios from "axios";
-import JSZip from "jszip";
-import JSZipUtils from "jszip-utils";
-import { saveAs } from "file-saver";
-import { useEffect, useState } from "react";
+import fileSaver from "file-saver";
+import b64ToBlob from "b64-to-blob";
 import scriptLoader from "react-async-script-loader";
-import CircularProgress from "@material-ui/core/CircularProgress";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const CLIENT = {
   sandbox:
@@ -78,23 +75,22 @@ const PaypalButton = (props) => {
         orderData,
         JSON.stringify(orderData, null, 2)
       );
-      var transaction = orderData.purchase_units[0].payments.captures[0];
-      // alert(
-      //   "Transaction " +
-      //     transaction.status +
-      //     ": " +
-      //     transaction.id +
-      //     "\n\nSee console for all available details"
-      // );
-
-      setShowButtons(false);
-      setPaid(true);
+      // var transaction = orderData.purchase_units[0].payments.captures[0];
+      // alert("Transaction " + transaction.status + ": " + transaction.id);
+      props.handleOpen();
+      props.handlePaid();
+      //make this more secure, and add route parameter for specific theme
+      fetch("http://localhost:3000/download").then((response) => {
+        return response.text().then((zipAsBase64) => {
+          const blob = b64ToBlob(zipAsBase64, "application/zip");
+          fileSaver.saveAs(blob, `Fire.zip`);
+        });
+      });
     });
   };
 
   let onError = () => {
-    setError(true);
-    setShowButtons(false);
+    props.handleOpen();
     props.handleError();
   };
 
@@ -109,28 +105,6 @@ const PaypalButton = (props) => {
             onApprove={onApprove}
             onError={onError}
           />
-        </div>
-      )}
-
-      {paid && (
-        <div id="paymentSuccessMsg">
-          <div>
-            <i className="fa fa-check-circle-o" aria-hidden="true"></i>
-          </div>
-          <div>
-            <h2>Congrats, you are now a premium member!</h2>
-          </div>
-        </div>
-      )}
-
-      {error && (
-        <div id="paymentErrorMsg">
-          <div>
-            <i className="fa fa-exclamation-circle" aria-hidden="true"></i>
-          </div>
-          <div>
-            <h2>There was an error processing payment, please try again!</h2>
-          </div>
         </div>
       )}
     </div>

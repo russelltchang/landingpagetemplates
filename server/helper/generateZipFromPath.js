@@ -21,12 +21,8 @@ const addFilesFromDirectoryToZip = (directoryPath = "", zip) => {
 
 const convertZip = async (directoryPath = "") => {
   const zip = new JSZip();
-  console.log(directoryPath);
-
   addFilesFromDirectoryToZip(directoryPath, zip);
-
   const zipAsBase64 = await zip.generateAsync({ type: "base64" });
-
   return zipAsBase64;
 };
 
