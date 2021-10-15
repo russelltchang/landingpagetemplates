@@ -43,19 +43,19 @@ textarea {
 }
 
 .fadeUp {
-  animation: fadeUp 3s;
-  -webkit-animation: fadeUp 3s;
-  -moz-animation: fadeUp 3s;
-  -o-animation: fadeUp 3s;
-  -ms-animation: fadeUp 3s;
+  animation: fadeUp 2s;
+  -webkit-animation: fadeUp 2s;
+  -moz-animation: fadeUp 2s;
+  -o-animation: fadeUp 2s;
+  -ms-animation: fadeUp 2s;
 }
 
 .fadeDown {
-  animation: fadeDown 3s;
-  -webkit-animation: fadeDown 3s;
-  -moz-animation: fadeDown 3s;
-  -o-animation: fadeDown 3s;
-  -ms-animation: fadeDown 3s;
+  animation: fadeDown 2s;
+  -webkit-animation: fadeDown 2s;
+  -moz-animation: fadeDown 2s;
+  -o-animation: fadeDown 2s;
+  -ms-animation: fadeDown 2s;
 }
 
 @keyframes fadeRight {
@@ -88,7 +88,7 @@ textarea {
   0% {
     position: relative;
     opacity: 0;
-    bottom: -200px;
+    bottom: -100px;
   }
   100% {
     position: relative;
@@ -101,7 +101,7 @@ textarea {
   0% {
     position: relative;
     opacity: 0;
-    bottom: 200px;
+    bottom: 100px;
   }
   100% {
     position: relative;

@@ -1,0 +1,67 @@
+#landing {
+  #hero {
+    @extend %flex;
+    width: $section-width;
+    margin: 0 auto;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    height: 500px;
+    #left {
+      width: 50%;
+      #heroText {
+        width: 90%;
+      }
+      h1 {
+        font-size: 250%;
+      }
+      h2 {
+        margin-top: 20px;
+        margin-bottom: 30px;
+      }
+      #heroButton {
+        height: 60px;
+        width: 150px;
+        font-size: 20px;
+        border-radius: 10px;
+        color: white;
+        background-color: $primary_1;
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+    #right {
+      width: 50%;
+      height: 100%;
+      @extend %flex;
+      #heroImage {
+        width: 90%;
+        height: auto;
+        box-shadow: 0 3px 10px grey;
+      }
+    }
+  }
+
+  #themes {
+    width: $section-width;
+    margin: 80px auto;
+    .themeRow {
+      @extend %space-between;
+      margin: 0 auto;
+      .themeContainer {
+        border-radius: 5px;
+        width: 45%;
+        background-color: rgb(228, 228, 228);
+        padding: 10px;
+      }
+      .themeImage {
+        width: 100%;
+        border: 1px solid grey;
+        border-radius: 5px;
+        box-shadow: 0 3px 10px lightgrey;
+      }
+    }
+    #paypalButton {
+      margin-top: 5px;
+    }
+  }
+}

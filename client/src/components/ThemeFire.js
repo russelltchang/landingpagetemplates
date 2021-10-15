@@ -55,6 +55,14 @@ const ThemeFire = (props) => {
     triggerOnce: true,
     threshold: 0,
   });
+  const [ref7, inView7] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
+  const [ref8, inView8] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
 
   return (
     <div id="themeFire">
@@ -94,7 +102,6 @@ const ThemeFire = (props) => {
               ref={ref}
               className={inView ? "fadeRight" : "invisible"}
               src={hero}
-              loading="lazy"
             ></img>
           </div>
         </div>
@@ -328,7 +335,11 @@ const ThemeFire = (props) => {
           <h2 id="pricingSubheader">
             Affordable, simple to understand pricing
           </h2>
-          <div id="plans">
+          <div
+            id="plans"
+            ref={ref7}
+            className={inView7 ? "fadeUp" : "invisible"}
+          >
             <div className="plan">
               <div className="price">
                 <h2>Free</h2>
@@ -454,7 +465,11 @@ const ThemeFire = (props) => {
         <div id="testimonialsContainer">
           <h1 id="testimonialsHeader">Testimonials</h1>
           <h2 id="testimonialsSubheader">See what our users have to say</h2>
-          <div id="testimonials">
+          <div
+            id="testimonials"
+            ref={ref8}
+            className={inView8 ? "fadeDown" : "invisible"}
+          >
             <div className="testimonial">
               <img
                 className="testimonialImage"
