@@ -1,5 +1,10 @@
 #themeFire {
+  position: relative;
   .appBar {
+    color: black;
+    position: absolute;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0);
     #navContainer {
       @extend %space-between;
       width: $section-width;
@@ -7,6 +12,7 @@
       height: 70px;
       a {
         @extend %flex;
+        cursor: pointer;
         &:focus {
           outline: 0;
           border: none;
@@ -47,9 +53,11 @@
 
   #hero {
     @extend %flex;
-    padding-bottom: 100px;
-    padding-top: 100px;
-    background-image: url("../../../client/public/bg.png");
+    padding-bottom: 150px;
+    padding-top: 150px;
+    background-color: lightgrey;
+    background: url("/client/public/fire/bgHero.png");
+    // rgba(221, 98, 129, 0.5);
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
@@ -58,7 +66,7 @@
     @include mobile {
       display: block;
       height: auto;
-      padding-top: 70px;
+      padding-bottom: 50px;
     }
     .container {
       @extend %flex;
@@ -91,7 +99,7 @@
       h2 {
         margin-top: 20px;
         margin-bottom: 30px;
-        font-weight: normal;
+        font-weight: lighter;
         color: $primary_2;
       }
       #heroButton {
@@ -114,7 +122,6 @@
         width: 100%;
       }
       #heroImage {
-        width: 90%;
         height: 350px;
         box-shadow: 0 3px 10px grey;
         @include mobile {
@@ -169,7 +176,8 @@
         }
       }
       .fa {
-        background-color: rgba(221, 98, 129, 0.5);
+        color: white;
+        background-color: $primary_1;
         padding: 12px;
         border-radius: 8px;
       }
@@ -177,6 +185,7 @@
         margin: 0;
         font-weight: normal;
         line-height: 150%;
+        color: $primary_2;
       }
     }
   }
@@ -243,7 +252,7 @@
     #videoContainer {
       @extend %flex;
       background-color: rgb(230, 230, 230);
-      border: 1px solid lightgrey;
+      border: 5px solid $primary_1;
       border-radius: 20px;
       width: 60%;
       height: 400px;
@@ -314,7 +323,7 @@
       margin-bottom: 100px;
     }
     .feature {
-      @extend %flex;
+      @extend %space-between;
       margin-bottom: 80px;
       @include mobile {
         flex-direction: column;
@@ -326,6 +335,17 @@
         height: auto;
         @include mobile {
           width: 100%;
+        }
+      }
+
+      .left .featureText {
+        margin-right: auto;
+      }
+      .right .featureText {
+        margin-left: auto;
+        @include mobile {
+          margin-left: 0;
+          margin-right: auto;
         }
       }
       .featureImageContainer {
@@ -340,7 +360,7 @@
           position: absolute;
           top: 10px;
           left: 10px;
-          width: 90%;
+          width: 100%;
           height: 100%;
           background-color: rgba(221, 98, 129, 0.5);
           z-index: -1;
@@ -359,7 +379,7 @@
         }
         .featureImage {
           height: auto;
-          width: 90%;
+          width: 100%;
           box-shadow: 0 3px 10px grey;
           z-index: 1;
         }
@@ -370,8 +390,7 @@
           order: 2;
         }
         .featureText {
-          width: 80%;
-          margin: 0 auto;
+          width: 90%;
           h3 {
             color: $primary_2;
             line-height: 150%;
@@ -466,7 +485,7 @@
   }
 
   #testimonials-section {
-    background-image: url("../../../client/public/testimonialbg.png");
+    background-image: url("/client/public/fire/bgTestimonial.png");
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
@@ -542,13 +561,19 @@
     }
   }
 
-  #CTA {
+  #CTA-section {
     @extend %flex;
     width: $section-width;
     margin: 0 auto;
     height: 200px;
     background-color: $primary_1;
     border-radius: 8px;
+    background: url("/client/public/fire/bgCTA.png"), rgba(221, 98, 129, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
     #ctaContainer {
       @extend %space-between;
       width: 80%;
@@ -595,6 +620,7 @@
     .fa {
       color: $primary_1;
       margin-left: 20px;
+      cursor: pointer;
     }
     .logo {
       width: 30px;

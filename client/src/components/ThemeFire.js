@@ -1,25 +1,26 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { useInView } from "react-intersection-observer";
+import { useHistory } from "react-router";
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
-import logo from "/client/public/logo.png";
-import hero from "/client/public/hero.png";
-import feature from "/client/public/feature.png";
-import shape1 from "/client/public/shape1.png";
-import shape2 from "/client/public/shape2.png";
-import shape3 from "/client/public/shape3.png";
-import shape4 from "/client/public/shape4.png";
-import person1 from "/client/public/person1.png";
-import person2 from "/client/public/person2.png";
-import person3 from "/client/public/person3.png";
-import featuredLogo1 from "/client/public/featuredLogo1.png";
-import featuredLogo2 from "/client/public/featuredLogo2.png";
-import featuredLogo3 from "/client/public/featuredLogo3.png";
-import featuredLogo4 from "/client/public/featuredLogo4.png";
-import featuredLogo5 from "/client/public/featuredLogo5.png";
+import logo from "/client/public/fire/logoFire.png";
+import hero from "/client/public/fire/hero.png";
+import feature from "/client/public/fire/feature.png";
+import shape1 from "/client/public/fire/shape1.png";
+import shape2 from "/client/public/fire/shape2.png";
+import shape3 from "/client/public/fire/shape3.png";
+import shape4 from "/client/public/fire/shape4.png";
+import person1 from "/client/public/fire/person1.png";
+import person2 from "/client/public/fire/person2.png";
+import person3 from "/client/public/fire/person3.png";
+import featuredLogo1 from "/client/public/fire/featuredLogo1.png";
+import featuredLogo2 from "/client/public/fire/featuredLogo2.png";
+import featuredLogo3 from "/client/public/fire/featuredLogo3.png";
+import featuredLogo4 from "/client/public/fire/featuredLogo4.png";
+import featuredLogo5 from "/client/public/fire/featuredLogo5.png";
 
 const ThemeFire = (props) => {
+  let history = useHistory();
   let [overlay, setOverlay] = useState(false);
 
   let handleOverlay = () => {
@@ -29,6 +30,10 @@ const ThemeFire = (props) => {
       video.src = iframeSrc;
     }
     setOverlay((overlay) => !overlay);
+  };
+
+  let handleLogoClick = () => {
+    history.go(0);
   };
 
   const [ref, inView] = useInView({
@@ -69,10 +74,10 @@ const ThemeFire = (props) => {
       <AppBar className="appBar" position="static" elevation={0}>
         <Toolbar disableGutters={true}>
           <div id="navContainer">
-            <Link to="/">
+            <a onClick={handleLogoClick}>
               <img className="logo" src={logo} loading="lazy"></img>
               <h2>Fire</h2>
-            </Link>
+            </a>
             <ul id="navItems">
               <li>
                 <a id="signUpLink">Sign up</a>
@@ -91,7 +96,7 @@ const ThemeFire = (props) => {
               <h1>Landing pages templates</h1>
               <h2>
                 Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
-                deloremorem ipmsum
+                deloremorem ipmsum deloremorem ipmsum lorem orem
               </h2>
               <button id="heroButton">Get Started</button>
             </div>
@@ -100,7 +105,7 @@ const ThemeFire = (props) => {
             <img
               id="heroImage"
               ref={ref}
-              className={inView ? "fadeRight" : "invisible"}
+              className={inView ? "fadeLeft" : "invisible"}
               src={hero}
             ></img>
           </div>
@@ -158,7 +163,7 @@ const ThemeFire = (props) => {
         <div className="benefitRow">
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -169,7 +174,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -180,7 +185,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -193,7 +198,7 @@ const ThemeFire = (props) => {
         <div className="benefitRow">
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -204,7 +209,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -215,7 +220,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -548,7 +553,7 @@ const ThemeFire = (props) => {
           </div>
         </div>
       </div>
-      <div id="CTA">
+      <div id="CTA-section">
         <div id="ctaContainer">
           <h2 id="ctaText">
             Find out what a landing page template can do for you

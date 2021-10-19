@@ -22,24 +22,20 @@ textarea {
   resize: none;
 }
 
-.fa {
-  cursor: pointer;
-}
-
 .fadeRight {
-  animation: fadeRight 3s;
-  -webkit-animation: fadeRight 3s;
-  -moz-animation: fadeRight 3s;
-  -o-animation: fadeRight 3s;
-  -ms-animation: fadeRight 3s;
+  animation: fadeRight 2s;
+  -webkit-animation: fadeRight 2s;
+  -moz-animation: fadeRight 2s;
+  -o-animation: fadeRight 2s;
+  -ms-animation: fadeRight 2s;
 }
 
 .fadeLeft {
-  animation: fadeLeft 3s;
-  -webkit-animation: fadeLeft 3s;
-  -moz-animation: fadeLeft 3s;
-  -o-animation: fadeLeft 3s;
-  -ms-animation: fadeLeft 3s;
+  animation: fadeLeft 2s;
+  -webkit-animation: fadeLeft 2s;
+  -moz-animation: fadeLeft 2s;
+  -o-animation: fadeLeft 2s;
+  -ms-animation: fadeLeft 2s;
 }
 
 .fadeUp {

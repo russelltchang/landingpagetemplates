@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useInView } from "react-intersection-observer";
 import Toolbar from "@material-ui/core/Toolbar";
 import AppBar from "@material-ui/core/AppBar";
-import logo from "/client/public/logo.png";
+import logo from "/client/public/logoFire.png";
 import hero from "/client/public/hero.png";
 import feature from "/client/public/feature.png";
 import shape1 from "/client/public/shape1.png";

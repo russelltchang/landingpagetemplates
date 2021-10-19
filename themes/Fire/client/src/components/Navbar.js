@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Toolbar from "@material/mui/Toolbar";
 import AppBar from "@material/mui/AppBar";
-import logo from "/client/public/logo.png";
+import logo from "/client/public/logoFire.png";
 
 const Navbar = (props) => {
   return (

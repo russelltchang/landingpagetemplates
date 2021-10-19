@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import hero from "/client/public/hero.png";
-import themeFire from "/client/public/themeFire.png";
+import hero from "/client/public/app/hero.png";
+import themeFire from "/client/public/app/themeFire.png";
 import PaypalButton from "./PaypalButton";
 import ResultModal from "./Modal";
 
@@ -70,7 +70,7 @@ const Landing = () => {
             <div className="themeImageContainer">
               <img className="themeImage" src={themeFire} loading="lazy"></img>
               <div className="buttons">
-                <Link id="demoButton" to="/themefire" target="_blank">
+                <Link id="demoButton" to="/themesketch" target="_blank">
                   View Demo
                 </Link>
                 <div id="paypalButtons">
