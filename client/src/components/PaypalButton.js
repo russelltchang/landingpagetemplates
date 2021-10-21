@@ -7,7 +7,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 
 const CLIENT = {
   sandbox: process.env.SANDBOX_CLIENT_ID,
-  production: process.env.PROD_CLENT_ID,
+  production: process.env.PROD_CLIENT_ID,
 };
 
 const CLIENT_ID =

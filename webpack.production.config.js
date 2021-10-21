@@ -1,7 +1,6 @@
 const HtmlWebPackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const webpack = require("webpack");
-const dotenv = require("dotenv");
 
 module.exports = {
   mode: "production",
@@ -53,9 +52,6 @@ module.exports = {
       chunkFilename: "[id].css",
     }),
     new webpack.DefinePlugin({
-      "process.env.SANDBOX_CLIENT_ID": JSON.stringify(
-        "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
-      ),
       "process.env.PROD_CLIENT_ID": JSON.stringify(
         "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
       ),
