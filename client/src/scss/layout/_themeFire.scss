@@ -51,13 +51,11 @@
     }
   }
 
-  #hero {
+  #hero-section {
     @extend %flex;
     padding-bottom: 150px;
     padding-top: 150px;
-    background-color: lightgrey;
     background: url("/client/public/fire/bgHero.png");
-    // rgba(221, 98, 129, 0.5);
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
@@ -192,6 +190,7 @@
 
   #video-section {
     position: relative;
+    padding-bottom: 70px;
     .shape {
       position: absolute;
       z-index: -1;
@@ -201,12 +200,12 @@
       top: 25%;
       left: 17%;
       @include mobile {
-        top: 45%;
+        top: 40%;
         left: 0%;
       }
     }
     #shape2 {
-      top: 90%;
+      top: 80%;
       right: 15%;
       -webkit-transform: rotate(45deg);
       -moz-transform: rotate(45deg);
@@ -214,7 +213,8 @@
       -o-transform: rotate(45deg);
       transform: rotate(45deg);
       @include mobile {
-        top: 100%;
+        top: 80%;
+        right: 5%;
       }
     }
     #shape3 {
@@ -257,7 +257,6 @@
       width: 60%;
       height: 400px;
       margin: 0 auto;
-      margin-bottom: 70px;
       @include mobile {
         width: 90%;
         height: 250px;
@@ -485,12 +484,6 @@
   }
 
   #testimonials-section {
-    background-image: url("/client/public/fire/bgTestimonial.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
     padding-top: 70px;
     padding-bottom: 70px;
     #testimonialsContainer {

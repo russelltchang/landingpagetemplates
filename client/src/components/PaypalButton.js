@@ -6,10 +6,8 @@ import scriptLoader from "react-async-script-loader";
 import CircularProgress from "@mui/material/CircularProgress";
 
 const CLIENT = {
-  sandbox:
-    "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE",
-  production:
-    "AfUSLOnx-8lzDv0tL4fDB5Z5W0-_euwEtDGHR4pUZrlYMfJ8Zxr0AzOGKt-OxqA4OGVfkpUURlncKLe_",
+  sandbox: process.env.SANDBOX_CLIENT_ID,
+  production: process.env.PROD_CLENT_ID,
 };
 
 const CLIENT_ID =
@@ -21,9 +19,6 @@ let PayPalButton = null;
 const PaypalButton = (props) => {
   let [showButtons, setShowButtons] = useState(false);
   let [loading, setLoading] = useState(true);
-  let [price, setPrice] = useState("20.00");
-  let [paid, setPaid] = useState(false);
-  let [error, setError] = useState(false);
 
   useEffect(() => {
     const { isScriptLoaded, isScriptLoadSucceed } = props;
@@ -43,6 +38,7 @@ const PaypalButton = (props) => {
             React,
             ReactDOM,
           });
+
           setLoading(false);
           setShowButtons(true);
         }

@@ -51,6 +51,14 @@ module.exports = {
       filename: "[name].css",
       chunkFilename: "[id].css",
     }),
+    new webpack.DefinePlugin({
+      "process.env.SANDBOX_CLIENT_ID": JSON.stringify(
+        "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
+      ),
+      "process.env.PROD_CLIENT_ID": JSON.stringify(
+        "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
+      ),
+    }),
   ],
   externals: {
     cheerio: "window",

@@ -1,20 +1,33 @@
 #landing {
-  #hero {
+  #hero-section {
     @extend %flex;
     width: $section-width;
     margin: 0 auto;
     margin-top: 50px;
     margin-bottom: 50px;
     height: 500px;
+    @include mobile {
+      display: block;
+      height: auto;
+      padding-bottom: 50px;
+    }
     #left {
       width: 50%;
+      @include mobile {
+        width: 100%;
+      }
       #heroText {
         width: 90%;
+        @include mobile {
+          width: 100%;
+          text-align: center;
+        }
       }
       h1 {
         font-size: 250%;
       }
       h2 {
+        font-weight: lighter;
         margin-top: 20px;
         margin-bottom: 30px;
       }
@@ -27,6 +40,9 @@
         background-color: $primary_1;
         border-style: none;
         cursor: pointer;
+        @include mobile {
+          margin-bottom: 50px;
+        }
       }
     }
     #right {
@@ -38,20 +54,48 @@
         height: auto;
         box-shadow: 0 3px 10px grey;
       }
+      @include mobile {
+        width: 100%;
+      }
     }
   }
 
-  #themes {
+  #themes-section {
     width: $section-width;
     margin: 80px auto;
     .themeRow {
       @extend %space-between;
       margin: 0 auto;
+      @include mobile {
+        display: block;
+        height: auto;
+      }
       .themeContainer {
         border-radius: 5px;
         width: 45%;
         background-color: rgb(228, 228, 228);
         padding: 10px;
+        @include mobile {
+          padding: 5px;
+          width: 100%;
+          margin-bottom: 30px;
+        }
+        .mobileButtons {
+          display: none;
+          @include mobile {
+            display: block;
+          }
+        }
+        #demoButton {
+          @extend %flex;
+          background-color: grey;
+          padding: 10px;
+          margin-top: 10px;
+          margin-bottom: 10px;
+          border-radius: 3px;
+          color: white;
+          text-decoration: none;
+        }
         .themeImageContainer {
           @extend %flex;
           position: relative;
@@ -65,15 +109,6 @@
           .buttons {
             position: absolute;
             display: none;
-            #demoButton {
-              @extend %flex;
-              background-color: grey;
-              padding: 10px;
-              margin-bottom: 10px;
-              border-radius: 3px;
-              color: white;
-              text-decoration: none;
-            }
           }
         }
         .themeImageContainer:hover .buttons {
@@ -84,6 +119,40 @@
             opacity: 0.5;
           }
         }
+      }
+    }
+  }
+
+  #footer {
+    height: 200px;
+    width: $section-width;
+    margin: 0 auto;
+    @extend %flex;
+    .footerRows {
+      width: 100%;
+    }
+    .footerRow {
+      @extend %space-between;
+      margin-bottom: 10px;
+      color: grey;
+      a {
+        margin-left: 40px;
+        cursor: pointer;
+      }
+    }
+    .fa {
+      color: $primary_1;
+      margin-left: 20px;
+      cursor: pointer;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      margin-right: 0.5rem;
+    }
+    #footerRow2 {
+      @include mobile {
+        display: none;
       }
     }
   }

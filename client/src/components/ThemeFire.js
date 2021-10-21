@@ -89,7 +89,7 @@ const ThemeFire = (props) => {
           </div>
         </Toolbar>
       </AppBar>
-      <div id="hero">
+      <div id="hero-section">
         <div className="container">
           <div id="left">
             <div id="heroText">

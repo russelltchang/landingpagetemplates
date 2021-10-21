@@ -5,9 +5,6 @@
     color: black;
   }
   #navContainer {
-    @include mobile {
-      width: 90%;
-    }
     @extend %space-between;
     width: 90%;
     margin: 0 auto;
