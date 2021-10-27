@@ -40,7 +40,7 @@
         }
         #signUpLink {
           color: white;
-          background-color: $primary_1;
+          background-color: $fire_1;
           padding: 0.5rem;
           border-radius: 3px;
         }
@@ -98,15 +98,15 @@
         margin-top: 20px;
         margin-bottom: 30px;
         font-weight: lighter;
-        color: $primary_2;
+        color: $fire_2;
       }
       #heroButton {
         height: 60px;
         width: 150px;
         font-size: 20px;
-        border-radius: 10px;
-        color: white;
-        background-color: $primary_1;
+        border-radius: 15px;
+        color: black;
+        background-color: white;
         border-style: none;
         cursor: pointer;
       }
@@ -175,7 +175,7 @@
       }
       .fa {
         color: white;
-        background-color: $primary_1;
+        background-color: $fire_1;
         padding: 12px;
         border-radius: 8px;
       }
@@ -183,7 +183,7 @@
         margin: 0;
         font-weight: normal;
         line-height: 150%;
-        color: $primary_2;
+        color: $fire_2;
       }
     }
   }
@@ -242,7 +242,7 @@
       text-align: center;
       margin-bottom: 70px;
       h2 {
-        color: $primary_2;
+        color: $fire_2;
       }
       @include mobile {
         width: 100%;
@@ -252,7 +252,7 @@
     #videoContainer {
       @extend %flex;
       background-color: rgb(230, 230, 230);
-      border: 5px solid $primary_1;
+      border: 5px solid $fire_1;
       border-radius: 20px;
       width: 60%;
       height: 400px;
@@ -318,7 +318,7 @@
       }
     }
     #featuresSubheader {
-      color: $primary_2;
+      color: $fire_2;
       margin-bottom: 100px;
     }
     .feature {
@@ -391,7 +391,7 @@
         .featureText {
           width: 90%;
           h3 {
-            color: $primary_2;
+            color: $fire_2;
             line-height: 150%;
             font-weight: normal;
           }
@@ -403,7 +403,7 @@
         font-size: 1.1rem;
         border-radius: 6px;
         color: white;
-        background-color: $primary_1;
+        background-color: $fire_1;
         border-style: none;
         cursor: pointer;
       }
@@ -427,7 +427,7 @@
         }
       }
       #pricingSubheader {
-        color: $primary_2;
+        color: $fire_2;
       }
       #plans {
         @extend %space-between;
@@ -441,7 +441,7 @@
           padding: 20px;
           width: 350px;
           border-radius: 8px;
-          border-top: 3px solid $primary_1;
+          border-top: 3px solid $fire_1;
           @include mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -462,7 +462,7 @@
               }
             }
             .unavailable {
-              color: $primary_2;
+              color: $fire_2;
               opacity: 0.3;
             }
           }
@@ -471,7 +471,7 @@
             width: 100%;
             height: 40px;
             margin-top: 10px;
-            background-color: $primary_1;
+            background-color: $fire_1;
             border: none;
             cursor: pointer;
             border-radius: 5px;
@@ -500,7 +500,7 @@
         }
       }
       #testimonialsSubheader {
-        color: $primary_2;
+        color: $fire_2;
       }
       #testimonials {
         @extend %space-between;
@@ -515,7 +515,7 @@
           width: 350px;
           text-align: center;
           border-radius: 8px;
-          border-bottom: 3px solid $primary_1;
+          border-bottom: 3px solid $fire_1;
           @include mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -538,7 +538,7 @@
             margin: 0;
             padding-bottom: 30px;
             font-weight: lighter;
-            color: $primary_2;
+            color: $fire_2;
           }
           .testimonialName {
             padding-top: 20px;
@@ -546,7 +546,7 @@
               margin: 0;
             }
             .company {
-              color: $primary_1;
+              color: $fire_1;
             }
           }
         }
@@ -559,7 +559,7 @@
     width: $section-width;
     margin: 0 auto;
     height: 200px;
-    background-color: $primary_1;
+    background-color: $fire_1;
     border-radius: 8px;
     background: url("/client/public/fire/bgCTA.png"), rgba(221, 98, 129, 0.5);
     background-repeat: no-repeat;
@@ -586,7 +586,7 @@
       width: 150px;
       font-size: 20px;
       border-radius: 10px;
-      color: $primary_1;
+      color: $fire_1;
       background-color: white;
       border-style: none;
       cursor: pointer;
@@ -611,7 +611,7 @@
       }
     }
     .fa {
-      color: $primary_1;
+      color: $fire_1;
       margin-left: 20px;
       cursor: pointer;
     }

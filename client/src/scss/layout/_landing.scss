@@ -113,10 +113,16 @@
         }
         .themeImageContainer:hover .buttons {
           display: block;
+          @include mobile {
+            display: none;
+          }
         }
         .themeImageContainer:hover {
           .themeImage {
             opacity: 0.5;
+            @include mobile {
+              opacity: 1;
+            }
           }
         }
       }

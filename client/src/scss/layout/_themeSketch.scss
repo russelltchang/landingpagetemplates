@@ -1,0 +1,629 @@
+#themeSketch {
+  position: relative;
+  .appBar {
+    color: black;
+    position: absolute;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0);
+    #navContainer {
+      @extend %space-between;
+      width: $section-width;
+      margin: 0 auto;
+      height: 70px;
+      a {
+        @extend %flex;
+        cursor: pointer;
+        &:focus {
+          outline: 0;
+          border: none;
+          outline-style: none;
+          -moz-outline-style: none;
+        }
+        &:active {
+          outline: 0;
+          border: none;
+          outline-style: none;
+          -moz-outline-style: none;
+        }
+      }
+      .logo {
+        width: 30px;
+        height: 30px;
+        margin-right: 0.5rem;
+      }
+      #navItems {
+        margin-left: auto;
+        list-style: none;
+        li {
+          display: inline-block;
+          margin-left: 1.5rem;
+        }
+        #signUpLink {
+          color: white;
+          background-color: $primary_1;
+          padding: 0.5rem;
+          border-radius: 3px;
+        }
+        #loginLink {
+          padding: 0.5rem;
+        }
+      }
+    }
+  }
+
+  #hero-section {
+    @extend %flex;
+    padding-bottom: 150px;
+    padding-top: 150px;
+    background: url("/client/public/fire/bgHero.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    @include mobile {
+      display: block;
+      height: auto;
+      padding-bottom: 50px;
+    }
+    .container {
+      @extend %flex;
+      width: $section-width;
+      margin: 0 auto;
+      @include mobile {
+        display: block;
+        height: auto;
+      }
+    }
+    #left {
+      width: 50%;
+      @include mobile {
+        width: 100%;
+        position: static;
+      }
+      #heroText {
+        width: $section-width;
+        @include mobile {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      h1 {
+        font-size: 250%;
+        @include mobile {
+          margin: 0;
+        }
+      }
+      h2 {
+        margin-top: 20px;
+        margin-bottom: 30px;
+        font-weight: lighter;
+        color: $primary_2;
+      }
+      #heroButton {
+        height: 60px;
+        width: 150px;
+        font-size: 20px;
+        border-radius: 10px;
+        color: white;
+        background-color: $primary_1;
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+    #right {
+      width: 50%;
+      height: 100%;
+      @extend %flex;
+      @include mobile {
+        margin-top: 40px;
+        width: 100%;
+      }
+      #heroImage {
+        height: 350px;
+        box-shadow: 0 3px 10px grey;
+        @include mobile {
+          width: 100%;
+          height: auto;
+        }
+      }
+    }
+  }
+
+  #logos {
+    width: $section-width;
+    margin: 0 auto;
+    border-top: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    @extend %flex;
+    #logosContainer {
+      @extend %space-between;
+      width: 80%;
+      @include mobile {
+        width: 100%;
+        display: block;
+      }
+    }
+    .featuredLogoContainer {
+      @extend %flex;
+      .featuredLogo {
+        width: 150px;
+      }
+    }
+  }
+
+  #benefits-section {
+    width: $section-width;
+    margin: 70px auto 70px auto;
+    border-bottom: 1px solid lightgrey;
+    .benefitRow {
+      @extend %flex;
+      margin-bottom: 70px;
+      @include mobile {
+        display: block;
+        margin-bottom: 0;
+      }
+      .benefit {
+        width: 80%;
+        margin: 0 auto;
+        @include mobile {
+          margin-bottom: 50px;
+          width: 100%;
+        }
+      }
+      .fa {
+        color: white;
+        background-color: $primary_1;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .benefitContent {
+        margin: 0;
+        font-weight: normal;
+        line-height: 150%;
+        color: $primary_2;
+      }
+    }
+  }
+
+  #video-section {
+    position: relative;
+    padding-bottom: 70px;
+    .shape {
+      position: absolute;
+      z-index: -1;
+      width: 80px;
+    }
+    #shape1 {
+      top: 25%;
+      left: 17%;
+      @include mobile {
+        top: 40%;
+        left: 0%;
+      }
+    }
+    #shape2 {
+      top: 80%;
+      right: 15%;
+      -webkit-transform: rotate(45deg);
+      -moz-transform: rotate(45deg);
+      -ms-transform: rotate(45deg);
+      -o-transform: rotate(45deg);
+      transform: rotate(45deg);
+      @include mobile {
+        top: 80%;
+        right: 5%;
+      }
+    }
+    #shape3 {
+      top: 80%;
+      left: 10%;
+      -webkit-transform: rotate(100deg);
+      -moz-transform: rotate(100deg);
+      -ms-transform: rotate(100deg);
+      -o-transform: rotate(100deg);
+      transform: rotate(100deg);
+      @include mobile {
+        display: none;
+      }
+    }
+    #shape4 {
+      top: 40%;
+      right: 10%;
+      @include mobile {
+        display: none;
+      }
+    }
+    #videoTextContainer {
+      width: 50%;
+      margin: 0 auto;
+      text-align: center;
+      margin-bottom: 70px;
+      h2 {
+        color: $primary_2;
+      }
+      @include mobile {
+        width: 100%;
+      }
+    }
+
+    #videoContainer {
+      @extend %flex;
+      background-color: rgb(230, 230, 230);
+      border: 5px solid $primary_1;
+      border-radius: 20px;
+      width: 60%;
+      height: 400px;
+      margin: 0 auto;
+      @include mobile {
+        width: 90%;
+        height: 250px;
+      }
+      #overlay {
+        position: fixed; /* Sit on top of the page content */
+        width: 100%; /* Full width (cover the whole page) */
+        height: 100%; /* Full height (cover the whole page) */
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.8);
+        z-index: 2;
+        iframe {
+          width: 60%;
+          height: 500px;
+          position: fixed; /* or absolute */
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          border: none;
+          @include mobile {
+            width: 90%;
+            height: 250px;
+          }
+        }
+      }
+
+      #circle {
+        @extend %flex;
+        cursor: pointer;
+        width: 80px;
+        height: 80px;
+        border-radius: 100px;
+        border: 5px solid white;
+        i {
+          color: white;
+        }
+      }
+    }
+  }
+
+  #features-section {
+    border-top: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    width: $section-width;
+    margin: 0 auto;
+    #featuresHeader,
+    #featuresSubheader {
+      text-align: center;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      @include mobile {
+        width: 100%;
+      }
+    }
+    #featuresSubheader {
+      color: $primary_2;
+      margin-bottom: 100px;
+    }
+    .feature {
+      @extend %space-between;
+      margin-bottom: 80px;
+      @include mobile {
+        flex-direction: column;
+        margin-bottom: 70px;
+      }
+      .left,
+      .right {
+        width: 50%;
+        height: auto;
+        @include mobile {
+          width: 100%;
+        }
+      }
+
+      .left .featureText {
+        margin-right: auto;
+      }
+      .right .featureText {
+        margin-left: auto;
+        @include mobile {
+          margin-left: 0;
+          margin-right: auto;
+        }
+      }
+      .featureImageContainer {
+        height: auto;
+        position: relative;
+        @include mobile {
+          order: 1;
+        }
+        #featureBg1,
+        #featureBg2,
+        #featureBg3 {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(221, 98, 129, 0.5);
+          z-index: -1;
+        }
+        #featureBg1 {
+          top: -10px;
+          right: -10px;
+        }
+        #featureBg2 {
+          top: -10px;
+          left: -10px;
+        }
+        #featureBg3 {
+          top: 10px;
+          left: 10px;
+        }
+        .featureImage {
+          height: auto;
+          width: 100%;
+          box-shadow: 0 3px 10px grey;
+          z-index: 1;
+        }
+      }
+
+      .featureTextContainer {
+        @include mobile {
+          order: 2;
+        }
+        .featureText {
+          width: 90%;
+          h3 {
+            color: $primary_2;
+            line-height: 150%;
+            font-weight: normal;
+          }
+        }
+      }
+
+      .ctaButton {
+        padding: 15px;
+        font-size: 1.1rem;
+        border-radius: 6px;
+        color: white;
+        background-color: $primary_1;
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+  }
+
+  #pricing-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+    #pricingContainer {
+      width: $section-width;
+      margin: 0 auto;
+      #pricingHeader,
+      #pricingSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include mobile {
+          width: 100%;
+        }
+      }
+      #pricingSubheader {
+        color: $primary_2;
+      }
+      #plans {
+        @extend %space-between;
+        margin-top: 80px;
+        @include mobile {
+          display: block;
+        }
+        .plan {
+          background-color: white;
+          box-shadow: 0 3px 10px lightgrey;
+          padding: 20px;
+          width: 350px;
+          border-radius: 8px;
+          border-top: 3px solid $primary_1;
+          @include mobile {
+            width: 100%;
+            margin-bottom: 20px;
+          }
+          .price {
+            border-bottom: 1px solid lightgrey;
+          }
+          .planFeatures {
+            margin-top: 10px;
+            .planFeature {
+              padding-top: 10px;
+              padding-bottom: 10px;
+              .fa {
+                margin-right: 20px;
+              }
+              .fa-check {
+                color: #4bb543;
+              }
+            }
+            .unavailable {
+              color: $primary_2;
+              opacity: 0.3;
+            }
+          }
+          .pricing-ctaButton {
+            @extend %flex;
+            width: 100%;
+            height: 40px;
+            margin-top: 10px;
+            background-color: $primary_1;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            color: white;
+            font-weight: bolder;
+          }
+        }
+      }
+    }
+  }
+
+  #testimonials-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+    #testimonialsContainer {
+      width: $section-width;
+      margin: 0 auto;
+      #testimonialsHeader,
+      #testimonialsSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include mobile {
+          width: 100%;
+        }
+      }
+      #testimonialsSubheader {
+        color: $primary_2;
+      }
+      #testimonials {
+        @extend %space-between;
+        margin-top: 80px;
+        @include mobile {
+          display: block;
+        }
+        .testimonial {
+          background-color: white;
+          box-shadow: 0 3px 10px lightgrey;
+          padding: 20px;
+          width: 350px;
+          text-align: center;
+          border-radius: 8px;
+          border-bottom: 3px solid $primary_1;
+          @include mobile {
+            width: 100%;
+            margin-bottom: 20px;
+          }
+          .testimonialImage {
+            width: 60px;
+            height: 60px;
+            border-radius: 100px;
+            margin: 0 auto;
+          }
+          .stars {
+            padding-top: 10px;
+            padding-bottom: 10px;
+            i {
+              color: gold;
+            }
+          }
+          .testimonialText {
+            border-bottom: 1px solid lightgrey;
+            margin: 0;
+            padding-bottom: 30px;
+            font-weight: lighter;
+            color: $primary_2;
+          }
+          .testimonialName {
+            padding-top: 20px;
+            p {
+              margin: 0;
+            }
+            .company {
+              color: $primary_1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  #CTA-section {
+    @extend %flex;
+    width: $section-width;
+    margin: 0 auto;
+    height: 200px;
+    background-color: $primary_1;
+    border-radius: 8px;
+    background: url("/client/public/fire/bgCTA.png"), rgba(221, 98, 129, 0.5);
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    #ctaContainer {
+      @extend %space-between;
+      width: 80%;
+      margin: 0 auto;
+      @include mobile {
+        width: 100%;
+        display: block;
+        text-align: center;
+        padding-bottom: 20px;
+      }
+    }
+    #ctaText {
+      color: white;
+    }
+    #ctaButton {
+      height: 60px;
+      width: 150px;
+      font-size: 20px;
+      border-radius: 10px;
+      color: $primary_1;
+      background-color: white;
+      border-style: none;
+      cursor: pointer;
+    }
+  }
+
+  #footer {
+    height: 200px;
+    width: $section-width;
+    margin: 0 auto;
+    @extend %flex;
+    .footerRows {
+      width: 100%;
+    }
+    .footerRow {
+      @extend %space-between;
+      margin-bottom: 10px;
+      color: grey;
+      a {
+        margin-left: 40px;
+        cursor: pointer;
+      }
+    }
+    .fa {
+      color: $primary_1;
+      margin-left: 20px;
+      cursor: pointer;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      margin-right: 0.5rem;
+    }
+    #footerRow2 {
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+}

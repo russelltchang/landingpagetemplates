@@ -48,19 +48,24 @@ const PaypalButton = (props) => {
     [props.isScriptLoadSucceed]
   );
 
-  let createOrder = (data, actions) => {
-    return actions.order.create({
-      purchase_units: [
-        {
-          amount: {
-            value: "5", // Can reference variables or functions. Example: `value: document.getElementById('...').value`
-          },
-        },
-      ],
-      application_context: {
-        shipping_preference: "NO_SHIPPING",
+  let createOrder = () => {
+    let url =
+      process.env.NODE_ENV === "development"
+        ? "http://localhost:3000/createOrder"
+        : "/createOrder";
+
+    return fetch(url, {
+      method: "post",
+      headers: {
+        "content-type": "application/json",
       },
-    });
+    })
+      .then((res) => {
+        return res.json();
+      })
+      .then((data) => {
+        return data.orderID; // Use key sent by server response, ex. 'id' or 'token'
+      });
   };
 
   let onApprove = (data, actions) => {

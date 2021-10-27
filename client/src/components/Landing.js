@@ -29,6 +29,12 @@ const Landing = () => {
     setError(false);
   };
 
+  let handleFireClick = () => {
+    let favicon = document.getElementById("favicon");
+    console.log(favicon);
+    favicon.href = "/client/public/fire/favicon.ico";
+  };
+
   return (
     <div id="landing">
       <div id="hero-section">
@@ -52,7 +58,12 @@ const Landing = () => {
             <div className="themeImageContainer">
               <img className="themeImage" src={themeFire} loading="lazy"></img>
               <div className="buttons">
-                <Link id="demoButton" to="/fire" target="_blank">
+                <Link
+                  onClick={handleFireClick}
+                  id="demoButton"
+                  to="/fire"
+                  target="_blank"
+                >
                   View Demo
                 </Link>
                 <div id="paypalButtons">
@@ -82,19 +93,6 @@ const Landing = () => {
           <div className="themeContainer">
             <div className="themeImageContainer">
               <img className="themeImage" src={themeFire} loading="lazy"></img>
-              <div className="buttons">
-                <Link id="demoButton" to="/sketch" target="_blank">
-                  View Demo
-                </Link>
-                <div id="paypalButtons">
-                  <PaypalButton
-                    handleOpen={handleOpen}
-                    handlePaid={handlePaid}
-                    handleError={handleError}
-                    handleClose={handleClose}
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
