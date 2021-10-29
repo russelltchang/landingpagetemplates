@@ -86,7 +86,7 @@
             display: block;
           }
         }
-        #demoButton {
+        .demoButton {
           @extend %flex;
           background-color: grey;
           padding: 10px;

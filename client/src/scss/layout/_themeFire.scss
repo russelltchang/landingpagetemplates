@@ -55,7 +55,7 @@
     @extend %flex;
     padding-bottom: 150px;
     padding-top: 150px;
-    background: url("/client/public/fire/bgHero.png");
+    background-image: url("/client/public/fire/bgHero.png");
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
@@ -105,8 +105,8 @@
         width: 150px;
         font-size: 20px;
         border-radius: 15px;
-        color: black;
-        background-color: white;
+        color: white;
+        background-color: $fire_1;
         border-style: none;
         cursor: pointer;
       }
@@ -194,26 +194,24 @@
     .shape {
       position: absolute;
       z-index: -1;
-      width: 80px;
+      width: 200px;
+      @include mobile {
+        width: 150px;
+      }
     }
     #shape1 {
-      top: 25%;
-      left: 17%;
+      top: 30%;
+      left: 15%;
       @include mobile {
-        top: 40%;
-        left: 0%;
+        top: 35%;
+        left: 5%;
       }
     }
     #shape2 {
-      top: 80%;
+      top: 60%;
       right: 15%;
-      -webkit-transform: rotate(45deg);
-      -moz-transform: rotate(45deg);
-      -ms-transform: rotate(45deg);
-      -o-transform: rotate(45deg);
-      transform: rotate(45deg);
       @include mobile {
-        top: 80%;
+        top: 70%;
         right: 5%;
       }
     }
@@ -292,7 +290,8 @@
         width: 80px;
         height: 80px;
         border-radius: 100px;
-        border: 5px solid white;
+        background-color: $fire_1;
+        animation: pulse 2s infinite;
         i {
           color: white;
         }
@@ -426,12 +425,13 @@
           width: 100%;
         }
       }
-      #pricingSubheader {
+      #toggle {
+        @extend %flex;
         color: $fire_2;
       }
       #plans {
         @extend %space-between;
-        margin-top: 80px;
+        margin-top: 40px;
         @include mobile {
           display: block;
         }
@@ -446,8 +446,11 @@
             width: 100%;
             margin-bottom: 20px;
           }
-          .price {
+          .planHeader {
             border-bottom: 1px solid lightgrey;
+            .billing {
+              color: $fire_2;
+            }
           }
           .planFeatures {
             margin-top: 10px;
@@ -550,6 +553,50 @@
             }
           }
         }
+      }
+    }
+  }
+
+  #FAQ-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+    #faqContainer {
+      width: $section-width;
+      margin: 0 auto;
+      #faqTitle {
+        margin-bottom: 80px;
+      }
+      h1 {
+        text-align: center;
+      }
+      h2 {
+        text-align: center;
+        color: $fire_2;
+      }
+      .accordion {
+        box-shadow: none;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-top: 2px solid black;
+        border-bottom: 2px solid black;
+        border-right: 2px solid black;
+        border-left: 4px solid $fire_1;
+        border-radius: 8px;
+        width: 60%;
+        margin: 0 auto;
+        margin-bottom: 30px;
+        @include mobile {
+          width: 90%;
+        }
+      }
+      .question {
+        font-weight: bolder;
+        @include mobile {
+          width: 80%;
+        }
+      }
+      .answer {
+        color: $fire_2;
       }
     }
   }

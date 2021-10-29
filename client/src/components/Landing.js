@@ -29,12 +29,6 @@ const Landing = () => {
     setError(false);
   };
 
-  let handleFireClick = () => {
-    let favicon = document.getElementById("favicon");
-    console.log(favicon);
-    favicon.href = "/client/public/fire/favicon.ico";
-  };
-
   return (
     <div id="landing">
       <div id="hero-section">
@@ -58,12 +52,7 @@ const Landing = () => {
             <div className="themeImageContainer">
               <img className="themeImage" src={themeFire} loading="lazy"></img>
               <div className="buttons">
-                <Link
-                  onClick={handleFireClick}
-                  id="demoButton"
-                  to="/fire"
-                  target="_blank"
-                >
+                <Link className="demoButton" to="/fire" target="_blank">
                   View Demo
                 </Link>
                 <div id="paypalButtons">

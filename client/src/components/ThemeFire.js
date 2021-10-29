@@ -3,13 +3,15 @@ import { useInView } from "react-intersection-observer";
 import { useHistory } from "react-router";
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
+import Accordion from "@mui/material/Accordion";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import Typography from "@mui/material/Typography";
+import Switch from "@mui/material/Switch";
 import logo from "/client/public/fire/logoFire.png";
 import hero from "/client/public/fire/hero.png";
 import feature from "/client/public/fire/feature.png";
-import shape1 from "/client/public/fire/shape1.png";
-import shape2 from "/client/public/fire/shape2.png";
-import shape3 from "/client/public/fire/shape3.png";
-import shape4 from "/client/public/fire/shape4.png";
+import videoBg from "/client/public/fire/shape1.png";
 import person1 from "/client/public/fire/person1.png";
 import person2 from "/client/public/fire/person2.png";
 import person3 from "/client/public/fire/person3.png";
@@ -22,6 +24,11 @@ import featuredLogo5 from "/client/public/fire/featuredLogo5.png";
 const ThemeFire = (props) => {
   let history = useHistory();
   let [overlay, setOverlay] = useState(false);
+  let [monthlyPricing, setMonthlyPricing] = useState(true);
+
+  useEffect(() => {
+    document.title = props.title;
+  }, []);
 
   let handleOverlay = () => {
     let video = document.querySelector("iframe");
@@ -34,6 +41,10 @@ const ThemeFire = (props) => {
 
   let handleLogoClick = () => {
     history.go(0);
+  };
+
+  let handleToggleChange = () => {
+    setMonthlyPricing((monthlyPricing) => !monthlyPricing);
   };
 
   const [ref, inView] = useInView({
@@ -233,16 +244,12 @@ const ThemeFire = (props) => {
       </div>
 
       <div id="video-section">
-        <img id="shape1" className="shape" src={shape1} loading="lazy" />
-        <img id="shape2" className="shape" src={shape2} loading="lazy" />
-        <img id="shape3" className="shape" src={shape3} loading="lazy" />
-        <img id="shape4" className="shape" src={shape4} loading="lazy" />
+        <img id="shape1" className="shape" src={videoBg} loading="lazy" />
+        <img id="shape2" className="shape" src={videoBg} loading="lazy" />
+
         <div id="videoTextContainer">
           <h1>A video is worth a thousand pictures</h1>
-          <h2>
-            See for yourself how a well made landing page can help increase your
-            conversions
-          </h2>
+          <h2>View a demo of how our products works</h2>
         </div>
         <div id="videoContainer">
           <div
@@ -260,9 +267,7 @@ const ThemeFire = (props) => {
 
       <div id="features-section">
         <h1 id="featuresHeader">Something for everyone</h1>
-        <h2 id="featuresSubheader">
-          See for yourself the different features on offer
-        </h2>
+        <h2 id="featuresSubheader">See all the different features on offer</h2>
         <div className="feature">
           <div className="left featureTextContainer">
             <div className="featureText">
@@ -337,57 +342,70 @@ const ThemeFire = (props) => {
       <div id="pricing-section">
         <div id="pricingContainer">
           <h1 id="pricingHeader">Pricing</h1>
-          <h2 id="pricingSubheader">
-            Affordable, simple to understand pricing
-          </h2>
+          <div id="toggle">
+            <p>Monthly</p>
+            <Switch color="error" onChange={handleToggleChange} />
+            <p>Annual</p>
+          </div>
+
           <div
             id="plans"
             ref={ref7}
             className={inView7 ? "fadeUp" : "invisible"}
           >
             <div className="plan">
-              <div className="price">
-                <h2>Free</h2>
-                <h1>USD 0</h1>
-              </div>
-              <div className="planFeatures">
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-              </div>
-              <button className="pricing-ctaButton">
-                <p>GET STARTED</p>
-              </button>
-            </div>
-            <div className="plan">
-              <div className="price">
+              <div className="planHeader">
                 <h2>Basic</h2>
-                <h1>USD 39</h1>
+                <h1>
+                  $<span className="price">{monthlyPricing ? 25 : 20}/mo</span>
+                </h1>
+                <p className="billing">
+                  Billed {monthlyPricing ? "monthly" : "annually"}
+                </p>
+              </div>
+              <div className="planFeatures">
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+              </div>
+              <button className="pricing-ctaButton">
+                <p>GET STARTED</p>
+              </button>
+            </div>
+            <div className="plan">
+              <div className="planHeader">
+                <h2>Premium</h2>
+                <h1>
+                  $<span className="price">{monthlyPricing ? 35 : 30}/mo</span>
+                </h1>
+                <p className="billing">
+                  Billed {monthlyPricing ? "monthly" : "annually"}
+                </p>
               </div>
               <div className="planFeatures">
                 <div className="planFeature">
@@ -424,9 +442,14 @@ const ThemeFire = (props) => {
               </button>
             </div>
             <div className="plan">
-              <div className="price">
-                <h2>Premium</h2>
-                <h1>USD 59</h1>
+              <div className="planHeader">
+                <h2>Enterprise</h2>
+                <h1>
+                  $<span className="price">{monthlyPricing ? 55 : 50}/mo</span>
+                </h1>
+                <p className="billing">
+                  Billed {monthlyPricing ? "monthly" : "annually"}
+                </p>
               </div>
               <div className="planFeatures">
                 <div className="planFeature">
@@ -551,6 +574,83 @@ const ThemeFire = (props) => {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div id="FAQ-section">
+        <div id="faqContainer">
+          <div id="faqTitle">
+            <h1 id="faqHeader">Frequently Asked Questions</h1>
+            <h2 id="faqSubheader">
+              Have a question you don't see here? Contact us.
+            </h2>
+          </div>
+          <Accordion className="accordion">
+            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <Typography className="question">
+                What does a landing page template do?
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails className="answer">
+              <Typography>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+                eget.
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+          <Accordion className="accordion">
+            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <Typography className="question">
+                What does a landing page template do?
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails className="answer">
+              <Typography>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+          <Accordion className="accordion">
+            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <Typography className="question">
+                What does a landing page template do?
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails className="answer">
+              <Typography>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+          <Accordion className="accordion">
+            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <Typography className="question">
+                What does a landing page template do?
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails className="answer">
+              <Typography>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
+          <Accordion className="accordion">
+            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <Typography className="question">
+                What does a landing page template do?
+              </Typography>
+            </AccordionSummary>
+            <AccordionDetails className="answer">
+              <Typography>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+              </Typography>
+            </AccordionDetails>
+          </Accordion>
         </div>
       </div>
       <div id="CTA-section">

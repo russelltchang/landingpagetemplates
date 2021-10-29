@@ -23,6 +23,10 @@ const ThemeSketch = (props) => {
   let history = useHistory();
   let [overlay, setOverlay] = useState(false);
 
+  useEffect(() => {
+    document.title = props.title;
+  }, []);
+
   let handleOverlay = () => {
     let video = document.querySelector("iframe");
     if (overlay) {

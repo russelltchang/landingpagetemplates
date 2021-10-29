@@ -48,6 +48,10 @@ const PaypalButton = (props) => {
     [props.isScriptLoadSucceed]
   );
 
+  let style = {
+    // layout: "horizontal",
+  };
+
   let createOrder = () => {
     let url =
       process.env.NODE_ENV === "development"
@@ -102,6 +106,7 @@ const PaypalButton = (props) => {
       {showButtons && (
         <div>
           <PayPalButton
+            style={style}
             createOrder={createOrder}
             onApprove={onApprove}
             onError={onError}
