@@ -56,7 +56,7 @@ module.exports = {
         "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
       ),
       "process.env.PROD_CLIENT_ID": JSON.stringify(
-        "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
+        "ARagnAO5N3pLgg5zyMNjb_5uw8msJX21Yt0JAkfQh5EDpuaShp5YW4gdrxavVbvsQJbikoZM53uRS11W"
       ),
     }),
   ],

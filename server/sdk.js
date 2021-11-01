@@ -1,7 +1,6 @@
 "use strict";
 
 // PayPal Node JS SDK dependency
-
 const checkoutNodeJssdk = require("@paypal/checkout-server-sdk");
 
 //Returns PayPal HTTP client instance with environment that has access credentials context. Use this instance to invoke PayPal APIs, provided the credentials have access
@@ -12,8 +11,8 @@ function client() {
 //Set up and return PayPal JavaScript SDK environment with access credentials
 //In production, use live credentials
 function environment() {
-  let clientId = process.env.SANDBOX_CLIENT_ID;
-  let clientSecret = process.env.SANDBOX_CLIENT_SECRET;
+  let clientId = process.env.CLIENT_ID;
+  let clientSecret = process.env.CLIENT_SECRET;
   return new checkoutNodeJssdk.core.SandboxEnvironment(clientId, clientSecret);
 }
 

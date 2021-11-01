@@ -4,6 +4,7 @@ if (process.env.NODE_ENV !== "production") {
 var express = require("express");
 var router = express.Router();
 // const createOrder = require("../models/createOrder");
+var generateZipFromPath = require("../helper/generateZipFromPath.js");
 
 //Import SDK package
 var paypal = require("@paypal/checkout-server-sdk");
@@ -34,22 +35,30 @@ router.post("/createOrder", async (req, res) => {
     order = await payPalClient.client().execute(request);
   } catch (err) {
     console.log("error server side");
-    //Handle  errors from the call
+    //Handle errors from the call
     return res.send(500);
   }
-
-  console.log(order.result.id);
-  //save orderID in DB
-  // let orderID = new createOrder({ createOrderID: order.result.id });
-  // orderID.save((err, createOrer) => {
-  //   if (err) return console.error(err);
-  //   console.log("Saved");
-  // });
 
   //Return a successful response to the client with the order ID
   res.status(200).json({
     orderID: order.result.id,
   });
+});
+
+router.post("/onApprove", async (req, res) => {
+  const orderID = req.body.orderID;
+  const request = new paypal.orders.OrdersCaptureRequest(orderID);
+  request.requestBody({});
+
+  try {
+    const capture = await payPalClient.client().execute(request);
+    const zip = await generateZipFromPath("./themes");
+    res.send({ result: capture.result, zip: zip });
+  } catch (err) {
+    // Handle any errors from the call
+    console.error(err);
+    return res.send(500);
+  }
 });
 
 module.exports = router;

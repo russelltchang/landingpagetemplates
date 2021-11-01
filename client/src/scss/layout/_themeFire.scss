@@ -487,13 +487,16 @@
   }
 
   #testimonials-section {
+    background-color: #202830;
     padding-top: 70px;
     padding-bottom: 70px;
+    background: url("/client/public/fire/bgTestimonial.png"), #202830;
     #testimonialsContainer {
       width: $section-width;
       margin: 0 auto;
       #testimonialsHeader,
       #testimonialsSubheader {
+        color: white;
         text-align: center;
         width: 50%;
         margin-left: auto;
@@ -503,7 +506,7 @@
         }
       }
       #testimonialsSubheader {
-        color: $fire_2;
+        color: white;
       }
       #testimonials {
         @extend %space-between;
@@ -513,7 +516,7 @@
         }
         .testimonial {
           background-color: white;
-          box-shadow: 0 3px 10px lightgrey;
+          // box-shadow: 0 3px 10px lightgrey;
           padding: 20px;
           width: 350px;
           text-align: center;

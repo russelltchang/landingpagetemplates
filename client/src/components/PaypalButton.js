@@ -73,25 +73,50 @@ const PaypalButton = (props) => {
   };
 
   let onApprove = (data, actions) => {
-    return actions.order.capture().then(function (orderData) {
-      // Successful capture! For dev/demo purposes:
-      console.log(
-        "Capture result",
-        orderData,
-        JSON.stringify(orderData, null, 2)
-      );
-      // var transaction = orderData.purchase_units[0].payments.captures[0];
-      // alert("Transaction " + transaction.status + ": " + transaction.id);
-      props.handleOpen();
-      props.handlePaid();
-      //make this more secure, and add route parameter for specific theme
-      fetch("http://localhost:3000/download").then((response) => {
-        return response.text().then((zipAsBase64) => {
-          const blob = b64ToBlob(zipAsBase64, "application/zip");
-          fileSaver.saveAs(blob, `Fire.zip`);
-        });
+    let url =
+      process.env.NODE_ENV === "development"
+        ? "http://localhost:3000/onApprove"
+        : "/onApprove";
+
+    return fetch(url, {
+      method: "post",
+      headers: {
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        orderID: data.orderID,
+      }),
+    })
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (orderData) {
+        // Three cases to handle:
+        //   (1) Recoverable INSTRUMENT_DECLINED -> call actions.restart()
+        //   (2) Other non-recoverable errors -> Show a failure message
+        //   (3) Successful transaction -> Show confirmation or thank you
+        var errorDetail =
+          Array.isArray(orderData.result.details) &&
+          orderData.result.details[0];
+
+        if (errorDetail && errorDetail.issue === "INSTRUMENT_DECLINED") {
+          return actions.restart();
+        }
+
+        if (errorDetail) {
+          var msg = "Sorry, your transaction could not be processed.";
+          if (errorDetail.description) msg += "\n\n" + errorDetail.description;
+          if (orderData.result.debug_id)
+            msg += " (" + orderData.result.debug_id + ")";
+          return alert(msg);
+        }
+
+        // Successful capture
+        const blob = b64ToBlob(orderData.zip, "application/zip");
+        fileSaver.saveAs(blob, `Fire.zip`);
+        props.handleOpen();
+        props.handlePaid();
       });
-    });
   };
 
   let onError = () => {
