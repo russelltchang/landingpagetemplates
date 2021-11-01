@@ -57,6 +57,7 @@ const Landing = () => {
                 </Link>
                 <div id="paypalButtons">
                   <PaypalButton
+                    theme="Fire"
                     handleOpen={handleOpen}
                     handlePaid={handlePaid}
                     handleError={handleError}
@@ -71,6 +72,7 @@ const Landing = () => {
               </Link>
               <div id="paypalButtons">
                 <PaypalButton
+                  theme="Sketch"
                   handleOpen={handleOpen}
                   handlePaid={handlePaid}
                   handleError={handleError}

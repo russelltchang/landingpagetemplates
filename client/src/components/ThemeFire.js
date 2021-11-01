@@ -79,6 +79,10 @@ const ThemeFire = (props) => {
     triggerOnce: true,
     threshold: 0,
   });
+  const [ref9, inView9] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
 
   return (
     <div id="themeFire">
@@ -496,7 +500,7 @@ const ThemeFire = (props) => {
           <div
             id="testimonials"
             ref={ref8}
-            className={inView8 ? "fadeDown" : "invisible"}
+            className={inView8 ? "fadeUp" : "invisible"}
           >
             <div className="testimonial">
               <img
@@ -585,72 +589,88 @@ const ThemeFire = (props) => {
               Have a question you don't see here? Contact us.
             </h2>
           </div>
-          <Accordion className="accordion">
-            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
-              <Typography className="question">
-                What does a landing page template do?
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails className="answer">
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-                eget.
-              </Typography>
-            </AccordionDetails>
-          </Accordion>
-          <Accordion className="accordion">
-            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
-              <Typography className="question">
-                What does a landing page template do?
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails className="answer">
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-              </Typography>
-            </AccordionDetails>
-          </Accordion>
-          <Accordion className="accordion">
-            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
-              <Typography className="question">
-                What does a landing page template do?
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails className="answer">
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-              </Typography>
-            </AccordionDetails>
-          </Accordion>
-          <Accordion className="accordion">
-            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
-              <Typography className="question">
-                What does a landing page template do?
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails className="answer">
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-              </Typography>
-            </AccordionDetails>
-          </Accordion>
-          <Accordion className="accordion">
-            <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
-              <Typography className="question">
-                What does a landing page template do?
-              </Typography>
-            </AccordionSummary>
-            <AccordionDetails className="answer">
-              <Typography>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-              </Typography>
-            </AccordionDetails>
-          </Accordion>
+          <div
+            id="questions"
+            ref={ref9}
+            className={inView9 ? "fadeUp" : "invisible"}
+          >
+            <Accordion className="accordion">
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
+                <Typography className="question">
+                  What does a landing page template do?
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails className="answer">
+                <Typography>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+                  eget.
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
+            <Accordion className="accordion">
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
+                <Typography className="question">
+                  What does a landing page template do?
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails className="answer">
+                <Typography>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
+            <Accordion className="accordion">
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
+                <Typography className="question">
+                  What does a landing page template do?
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails className="answer">
+                <Typography>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
+            <Accordion className="accordion">
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
+                <Typography className="question">
+                  What does a landing page template do?
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails className="answer">
+                <Typography>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
+            <Accordion className="accordion">
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
+                <Typography className="question">
+                  What does a landing page template do?
+                </Typography>
+              </AccordionSummary>
+              <AccordionDetails className="answer">
+                <Typography>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
+                </Typography>
+              </AccordionDetails>
+            </Accordion>
+          </div>
         </div>
       </div>
       <div id="CTA-section">

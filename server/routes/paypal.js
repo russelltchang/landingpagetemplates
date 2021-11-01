@@ -21,7 +21,7 @@ router.post("/createOrder", async (req, res) => {
       {
         amount: {
           currency_code: "USD",
-          value: "5.00",
+          value: "1.00",
         },
       },
     ],
@@ -52,7 +52,7 @@ router.post("/onApprove", async (req, res) => {
 
   try {
     const capture = await payPalClient.client().execute(request);
-    const zip = await generateZipFromPath("./themes");
+    const zip = await generateZipFromPath("./themes/" + req.body.theme);
     res.send({ result: capture.result, zip: zip });
   } catch (err) {
     // Handle any errors from the call

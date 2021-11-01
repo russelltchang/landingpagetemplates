@@ -85,6 +85,7 @@ const PaypalButton = (props) => {
       },
       body: JSON.stringify({
         orderID: data.orderID,
+        theme: props.theme,
       }),
     })
       .then(function (res) {
@@ -112,10 +113,10 @@ const PaypalButton = (props) => {
         }
 
         // Successful capture
-        const blob = b64ToBlob(orderData.zip, "application/zip");
-        fileSaver.saveAs(blob, `Fire.zip`);
         props.handleOpen();
         props.handlePaid();
+        const blob = b64ToBlob(orderData.zip, "application/zip");
+        fileSaver.saveAs(blob, `${props.theme}.zip`);
       });
   };
 
