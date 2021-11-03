@@ -3,7 +3,6 @@ if (process.env.NODE_ENV !== "production") {
 }
 var express = require("express");
 var router = express.Router();
-// const createOrder = require("../models/createOrder");
 var generateZipFromPath = require("../helper/generateZipFromPath.js");
 
 //Import SDK package
@@ -35,12 +34,6 @@ router.post("/createOrder", async (req, res) => {
   let order;
   try {
     order = await payPalClient.client().execute(request);
-    var newOrder = new Order({
-      email: "test",
-      captureID: "test",
-      theme: "test",
-    });
-    newOrder.save();
   } catch (err) {
     console.log("error server side");
     //Handle errors from the call
