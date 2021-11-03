@@ -6,7 +6,7 @@ var path = require("path");
 var cors = require("cors");
 var helmet = require("helmet");
 var compression = require("compression");
-// var mongoose = require("mongoose");
+var mongoose = require("mongoose");
 var port = process.env.PORT || 3000;
 var passport = require("passport");
 // var MongoStore = require("connect-mongo");
@@ -35,12 +35,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use(helmet());
 app.use(compression());
 
-// mongoose
-//   .connect(process.env.MONGODB_URI, {
-//     useNewUrlParser: true,
-//     useUnifiedTopology: true,
-//   })
-//   .then(() => console.log("DB Connected!"));
+mongoose
+  .connect(process.env.MONGODB_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  })
+  .then(() => console.log("DB Connected!"));
 
 app.use(require("./routes/auth.js"));
 app.use(require("./routes/settings.js"));

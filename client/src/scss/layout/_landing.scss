@@ -88,7 +88,7 @@
         }
         .demoButton {
           @extend %flex;
-          background-color: grey;
+          background-color: $primary_1;
           padding: 10px;
           margin-top: 10px;
           margin-bottom: 10px;

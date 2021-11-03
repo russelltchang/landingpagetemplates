@@ -34,10 +34,10 @@ const Landing = () => {
       <div id="hero-section">
         <div id="left">
           <div id="heroText">
-            <h1>Landing page templates for startups</h1>
+            <h1>React landing page templates</h1>
             <h2>
-              Lorem ipmsum delorem orem ipmsum deloremorem ipmsum deloremorem
-              ipmsum deloremorem
+              Beautiful, pre-built landing pages that help you launch a website
+              in minutes instead of hours
             </h2>
             <button id="heroButton">Get Started</button>
           </div>
@@ -67,7 +67,7 @@ const Landing = () => {
               </div>
             </div>
             <div className="mobileButtons">
-              <Link id="demoButton" to="/fire" target="_blank">
+              <Link className="demoButton" to="/fire" target="_blank">
                 View Demo
               </Link>
               <div id="paypalButtons">
@@ -94,20 +94,11 @@ const Landing = () => {
             <div>
               <img className="logo" src={logo} loading="lazy"></img>
             </div>
-            <div>
-              <i
-                className="fa fa-facebook-official fa-lg"
-                aria-hidden="true"
-              ></i>
-              <i className="fa fa-twitter fa-lg" aria-hidden="true"></i>
-              <i className="fa fa-instagram fa-lg" aria-hidden="true"></i>
-            </div>
           </div>
           <div className="footerRow" id="footerRow2">
-            <div>&copy; 2021 Fire, All Rights Reserved</div>
+            <div>&copy; 2021 Landing, All Rights Reserved</div>
             <div>
               <a>About</a>
-              <a>FAQ</a>
               <a>Contact</a>
             </div>
           </div>

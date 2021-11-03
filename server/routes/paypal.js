@@ -10,6 +10,8 @@ var generateZipFromPath = require("../helper/generateZipFromPath.js");
 var paypal = require("@paypal/checkout-server-sdk");
 //Import PayPal SDK client
 const payPalClient = require("../sdk.js");
+//import Order model
+const Order = require("../models/Order");
 
 router.post("/createOrder", async (req, res) => {
   //Call PayPal to set up a transaction
@@ -21,7 +23,7 @@ router.post("/createOrder", async (req, res) => {
       {
         amount: {
           currency_code: "USD",
-          value: "1.00",
+          value: "19.00",
         },
       },
     ],
@@ -33,6 +35,12 @@ router.post("/createOrder", async (req, res) => {
   let order;
   try {
     order = await payPalClient.client().execute(request);
+    var newOrder = new Order({
+      email: "test",
+      captureID: "test",
+      theme: "test",
+    });
+    newOrder.save();
   } catch (err) {
     console.log("error server side");
     //Handle errors from the call
@@ -53,6 +61,14 @@ router.post("/onApprove", async (req, res) => {
   try {
     const capture = await payPalClient.client().execute(request);
     const zip = await generateZipFromPath("./themes/" + req.body.theme);
+    //save order to DB
+    var newOrder = new Order({
+      email: capture.result.payer.email_address,
+      captureID: capture.result.purchase_units[0].payments.captures[0].id,
+      theme: req.body.theme,
+    });
+    newOrder.save();
+    //send response to client
     res.send({ result: capture.result, zip: zip });
   } catch (err) {
     // Handle any errors from the call

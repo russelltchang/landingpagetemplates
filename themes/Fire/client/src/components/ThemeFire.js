@@ -26,10 +26,6 @@ const ThemeFire = (props) => {
   let [overlay, setOverlay] = useState(false);
   let [monthlyPricing, setMonthlyPricing] = useState(true);
 
-  useEffect(() => {
-    document.title = props.title;
-  }, []);
-
   let handleOverlay = () => {
     let video = document.querySelector("iframe");
     if (overlay) {
