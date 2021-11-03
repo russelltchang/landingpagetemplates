@@ -139,5 +139,5 @@ const PaypalButton = (props) => {
 };
 
 export default scriptLoader(
-  `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&disable-funding=credit&vault=true`
+  `https://www.paypal.com/sdk/js?client-id=${CLIENT_ID}&disable-funding=credit&vault=false`
 )(PaypalButton);
