@@ -36,7 +36,6 @@ router.post("/createOrder", async (req, res) => {
     order = await payPalClient.client().execute(request);
   } catch (err) {
     console.log(err);
-    //Handle errors from the call
     return res.sendStatus(500);
   }
 

@@ -9,11 +9,15 @@ function client() {
 }
 
 //Set up and return PayPal JavaScript SDK environment with access credentials
-//In production, use live credentials
+//In production, use live credentials and LiveEnvironment
 function environment() {
   let clientId = process.env.CLIENT_ID;
   let clientSecret = process.env.CLIENT_SECRET;
-  return new checkoutNodeJssdk.core.SandboxEnvironment(clientId, clientSecret);
+  let environment =
+    process.env.NODE_ENV === "production"
+      ? new checkoutNodeJssdk.core.LiveEnvironment(clientId, clientSecret)
+      : new checkoutNodeJssdk.core.SandboxEnvironment(clientId, clientSecret);
+  return environment;
 }
 
 async function prettyPrint(jsonData, pre = "") {
