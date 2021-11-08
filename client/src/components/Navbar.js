@@ -11,18 +11,8 @@ const Navbar = (props) => {
         <div id="navContainer">
           <Link to="/">
             <img className="logo" src={logo} loading="lazy"></img>
-            <h2>Landing</h2>
+            <h2>BingoPage</h2>
           </Link>
-          <ul id="navItems">
-            <li>
-              <Link to="/" id="signUpLink">
-                Sign up
-              </Link>
-            </li>
-            <li>
-              <Link to="/">Login</Link>
-            </li>
-          </ul>
         </div>
       </Toolbar>
     </AppBar>

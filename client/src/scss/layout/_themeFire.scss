@@ -27,11 +27,13 @@
         }
       }
       .logo {
+        color: $fire_1;
         width: 30px;
         height: 30px;
         margin-right: 0.5rem;
       }
       #navItems {
+        @extend %flex;
         margin-left: auto;
         list-style: none;
         li {
@@ -39,13 +41,17 @@
           margin-left: 1.5rem;
         }
         #signUpLink {
-          color: white;
-          background-color: $fire_1;
+          background-color: white;
+          color: $fire_1;
           padding: 0.5rem;
           border-radius: 3px;
         }
         #loginLink {
+          color: white;
           padding: 0.5rem;
+          @include mobile {
+            color: $fire_1;
+          }
         }
       }
     }
@@ -53,7 +59,7 @@
 
   #hero-section {
     @extend %flex;
-    padding-bottom: 150px;
+    padding-bottom: 70px;
     padding-top: 150px;
     background-image: url("/client/public/fire/bgHero.png");
     background-repeat: no-repeat;
@@ -104,7 +110,7 @@
         height: 60px;
         width: 150px;
         font-size: 20px;
-        border-radius: 15px;
+        border-radius: 6px;
         color: white;
         background-color: $fire_1;
         border-style: none;
@@ -120,8 +126,7 @@
         width: 100%;
       }
       #heroImage {
-        height: 350px;
-        box-shadow: 0 3px 10px grey;
+        width: 100%;
         @include mobile {
           width: 100%;
           height: auto;
@@ -133,9 +138,9 @@
   #logos {
     width: $section-width;
     margin: 0 auto;
-    border-top: 1px solid lightgrey;
+    // border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
-    padding-top: 10px;
+    // padding-top: 10px;
     padding-bottom: 10px;
     @extend %flex;
     #logosContainer {
@@ -156,7 +161,7 @@
 
   #benefits-section {
     width: $section-width;
-    margin: 70px auto 70px auto;
+    margin: 70px auto 0 auto;
     border-bottom: 1px solid lightgrey;
     .benefitRow {
       @extend %flex;
@@ -190,10 +195,17 @@
 
   #video-section {
     position: relative;
+    padding-top: 70px;
     padding-bottom: 70px;
+    background: url("/client/public/fire/bgVideo.png"), #202830;
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
     .shape {
       position: absolute;
-      z-index: -1;
+      z-index: 1;
       width: 200px;
       @include mobile {
         width: 150px;
@@ -203,35 +215,16 @@
       top: 30%;
       left: 15%;
       @include mobile {
-        top: 35%;
+        top: 45%;
         left: 5%;
       }
     }
     #shape2 {
-      top: 60%;
+      top: 70%;
       right: 15%;
       @include mobile {
-        top: 70%;
+        top: 75%;
         right: 5%;
-      }
-    }
-    #shape3 {
-      top: 80%;
-      left: 10%;
-      -webkit-transform: rotate(100deg);
-      -moz-transform: rotate(100deg);
-      -ms-transform: rotate(100deg);
-      -o-transform: rotate(100deg);
-      transform: rotate(100deg);
-      @include mobile {
-        display: none;
-      }
-    }
-    #shape4 {
-      top: 40%;
-      right: 10%;
-      @include mobile {
-        display: none;
       }
     }
     #videoTextContainer {
@@ -239,17 +232,16 @@
       margin: 0 auto;
       text-align: center;
       margin-bottom: 70px;
-      h2 {
-        color: $fire_2;
-      }
+      color: white;
       @include mobile {
         width: 100%;
       }
     }
-
     #videoContainer {
       @extend %flex;
-      background-color: rgb(230, 230, 230);
+      z-index: 100;
+      position: relative;
+      background-color: rgb(236, 236, 236);
       border: 5px solid $fire_1;
       border-radius: 20px;
       width: 60%;
@@ -516,7 +508,6 @@
         }
         .testimonial {
           background-color: white;
-          // box-shadow: 0 3px 10px lightgrey;
           padding: 20px;
           width: 350px;
           text-align: center;
@@ -611,7 +602,7 @@
     height: 200px;
     background-color: $fire_1;
     border-radius: 8px;
-    background: url("/client/public/fire/bgCTA.png"), rgba(221, 98, 129, 0.5);
+    background: url("/client/public/fire/bgCTA.png"), $fire_1;
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
@@ -635,7 +626,7 @@
       height: 60px;
       width: 150px;
       font-size: 20px;
-      border-radius: 10px;
+      border-radius: 6px;
       color: $fire_1;
       background-color: white;
       border-style: none;
@@ -660,15 +651,16 @@
         cursor: pointer;
       }
     }
-    .fa {
-      color: $fire_1;
-      margin-left: 20px;
-      cursor: pointer;
+    .socials {
+      .fa {
+        color: $fire_1;
+        margin-left: 20px;
+        cursor: pointer;
+      }
     }
+
     .logo {
-      width: 30px;
-      height: 30px;
-      margin-right: 0.5rem;
+      color: $fire_1;
     }
     #footerRow2 {
       @include mobile {

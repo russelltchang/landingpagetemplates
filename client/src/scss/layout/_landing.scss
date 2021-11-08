@@ -1,15 +1,23 @@
 #landing {
   #hero-section {
-    @extend %flex;
-    width: $section-width;
-    margin: 0 auto;
-    margin-top: 50px;
-    margin-bottom: 50px;
-    height: 500px;
-    @include mobile {
-      display: block;
-      height: auto;
-      padding-bottom: 50px;
+    background: url("/client/public/app/bgHero.png"), white;
+    background-repeat: no-repeat;
+    background-size: cover;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    padding-bottom: 50px;
+    padding-top: 50px;
+    #container {
+      @extend %flex;
+      width: $section-width;
+      margin: 0 auto;
+      height: 500px;
+      @include mobile {
+        display: block;
+        height: auto;
+        padding-bottom: 50px;
+      }
     }
     #left {
       width: 50%;
@@ -21,6 +29,7 @@
         @include mobile {
           width: 100%;
           text-align: center;
+          margin-top: 100px;
         }
       }
       h1 {
@@ -31,19 +40,6 @@
         margin-top: 20px;
         margin-bottom: 30px;
       }
-      #heroButton {
-        height: 60px;
-        width: 150px;
-        font-size: 20px;
-        border-radius: 10px;
-        color: white;
-        background-color: $primary_1;
-        border-style: none;
-        cursor: pointer;
-        @include mobile {
-          margin-bottom: 50px;
-        }
-      }
     }
     #right {
       width: 50%;
@@ -52,7 +48,6 @@
       #heroImage {
         width: 90%;
         height: auto;
-        box-shadow: 0 3px 10px grey;
       }
       @include mobile {
         width: 100%;
@@ -63,20 +58,31 @@
   #themes-section {
     width: $section-width;
     margin: 80px auto;
+    height: auto;
     .themeRow {
       @extend %space-between;
       margin: 0 auto;
+      height: 100%;
       @include mobile {
         display: block;
         height: auto;
       }
+      #comingSoon {
+        @extend %flex;
+        color: lightgrey;
+        background-image: url("/client/public/app/comingSoon.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+      }
       .themeContainer {
+        align-self: stretch;
         border-radius: 5px;
-        width: 45%;
-        background-color: rgb(228, 228, 228);
-        padding: 10px;
+        width: $section-width/2;
+        border: 1px solid black;
         @include mobile {
-          padding: 5px;
           width: 100%;
           margin-bottom: 30px;
         }
@@ -84,6 +90,7 @@
           display: none;
           @include mobile {
             display: block;
+            padding: 5px;
           }
         }
         .demoButton {
@@ -95,16 +102,20 @@
           border-radius: 3px;
           color: white;
           text-decoration: none;
+          i {
+            color: white;
+            margin-right: 5px;
+          }
         }
         .themeImageContainer {
           @extend %flex;
           position: relative;
           width: 100%;
-          border-radius: 5px;
-          border: 1px solid grey;
+          border-bottom: 1px solid black;
+          // box-shadow: 0 3px 5px lightgrey;
           .themeImage {
-            border-radius: 5px;
             width: 100%;
+            border-radius: 5px;
           }
           .buttons {
             position: absolute;
@@ -125,12 +136,33 @@
             }
           }
         }
+        .themeInfo {
+          padding: 10px;
+          cursor: default;
+
+          .themeHeader {
+            @extend %space-between;
+          }
+          .themeName {
+            margin: 0;
+          }
+          .themeDescription {
+            color: $primary_2;
+          }
+          .themePrice {
+            margin: 0;
+            color: white;
+            background-color: $primary_1;
+            padding: 5px;
+            border-radius: 10px;
+          }
+        }
       }
     }
   }
 
   #footer {
-    height: 200px;
+    height: 100px;
     width: $section-width;
     margin: 0 auto;
     @extend %flex;
@@ -152,14 +184,8 @@
       cursor: pointer;
     }
     .logo {
-      width: 30px;
-      height: 30px;
-      margin-right: 0.5rem;
-    }
-    #footerRow2 {
-      @include mobile {
-        display: none;
-      }
+      width: 25px;
+      height: 25px;
     }
   }
 }

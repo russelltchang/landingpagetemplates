@@ -8,18 +8,17 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import Typography from "@mui/material/Typography";
 import Switch from "@mui/material/Switch";
-import logo from "/client/public/fire/logoFire.png";
-import hero from "/client/public/fire/hero.png";
-import feature from "/client/public/fire/feature.png";
-import videoBg from "/client/public/fire/shape1.png";
-import person1 from "/client/public/fire/person1.png";
-import person2 from "/client/public/fire/person2.png";
-import person3 from "/client/public/fire/person3.png";
-import featuredLogo1 from "/client/public/fire/featuredLogo1.png";
-import featuredLogo2 from "/client/public/fire/featuredLogo2.png";
-import featuredLogo3 from "/client/public/fire/featuredLogo3.png";
-import featuredLogo4 from "/client/public/fire/featuredLogo4.png";
-import featuredLogo5 from "/client/public/fire/featuredLogo5.png";
+import hero from "/client/public/hero.png";
+import feature from "/client/public/feature.png";
+import videoBg from "/client/public/shape1.png";
+import person1 from "/client/public/person1.png";
+import person2 from "/client/public/person2.png";
+import person3 from "/client/public/person3.png";
+import featuredLogo1 from "/client/public/featuredLogo1.png";
+import featuredLogo2 from "/client/public/featuredLogo2.png";
+import featuredLogo3 from "/client/public/featuredLogo3.png";
+import featuredLogo4 from "/client/public/featuredLogo4.png";
+import featuredLogo5 from "/client/public/featuredLogo5.png";
 
 const ThemeFire = (props) => {
   let history = useHistory();
@@ -86,7 +85,7 @@ const ThemeFire = (props) => {
         <Toolbar disableGutters={true}>
           <div id="navContainer">
             <a onClick={handleLogoClick}>
-              <img className="logo" src={logo} loading="lazy"></img>
+              <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
               <h2>Fire</h2>
             </a>
             <ul id="navItems">
@@ -94,7 +93,7 @@ const ThemeFire = (props) => {
                 <a id="signUpLink">Sign up</a>
               </li>
               <li>
-                <a>Login</a>
+                <a id="loginLink">Login</a>
               </li>
             </ul>
           </div>
@@ -104,7 +103,7 @@ const ThemeFire = (props) => {
         <div className="container">
           <div id="left">
             <div id="heroText">
-              <h1>Landing pages templates</h1>
+              <h1>Landing page templates</h1>
               <h2>
                 Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                 deloremorem ipmsum deloremorem ipmsum lorem orem
@@ -591,7 +590,9 @@ const ThemeFire = (props) => {
             className={inView9 ? "fadeUp" : "invisible"}
           >
             <Accordion className="accordion">
-              <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
                 <Typography className="question">
                   What does a landing page template do?
                 </Typography>
@@ -605,7 +606,9 @@ const ThemeFire = (props) => {
               </AccordionDetails>
             </Accordion>
             <Accordion className="accordion">
-              <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
                 <Typography className="question">
                   What does a landing page template do?
                 </Typography>
@@ -618,7 +621,9 @@ const ThemeFire = (props) => {
               </AccordionDetails>
             </Accordion>
             <Accordion className="accordion">
-              <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
                 <Typography className="question">
                   What does a landing page template do?
                 </Typography>
@@ -631,7 +636,9 @@ const ThemeFire = (props) => {
               </AccordionDetails>
             </Accordion>
             <Accordion className="accordion">
-              <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
                 <Typography className="question">
                   What does a landing page template do?
                 </Typography>
@@ -644,7 +651,9 @@ const ThemeFire = (props) => {
               </AccordionDetails>
             </Accordion>
             <Accordion className="accordion">
-              <AccordionSummary expandIcon={<i class="fa fa-chevron-down"></i>}>
+              <AccordionSummary
+                expandIcon={<i className="fa fa-chevron-down"></i>}
+              >
                 <Typography className="question">
                   What does a landing page template do?
                 </Typography>
@@ -673,9 +682,9 @@ const ThemeFire = (props) => {
         <div className="footerRows">
           <div className="footerRow" id="footerRow1">
             <div>
-              <img className="logo" src={logo} loading="lazy"></img>
+              <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
             </div>
-            <div>
+            <div className="socials">
               <i
                 className="fa fa-facebook-official fa-lg"
                 aria-hidden="true"

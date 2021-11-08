@@ -8,7 +8,6 @@ import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import Typography from "@mui/material/Typography";
 import Switch from "@mui/material/Switch";
-import logo from "/client/public/fire/logoFire.png";
 import hero from "/client/public/fire/hero.png";
 import feature from "/client/public/fire/feature.png";
 import videoBg from "/client/public/fire/shape1.png";
@@ -90,7 +89,7 @@ const ThemeFire = (props) => {
         <Toolbar disableGutters={true}>
           <div id="navContainer">
             <a onClick={handleLogoClick}>
-              <img className="logo" src={logo} loading="lazy"></img>
+              <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
               <h2>Fire</h2>
             </a>
             <ul id="navItems">
@@ -98,7 +97,7 @@ const ThemeFire = (props) => {
                 <a id="signUpLink">Sign up</a>
               </li>
               <li>
-                <a>Login</a>
+                <a id="loginLink">Login</a>
               </li>
             </ul>
           </div>
@@ -108,7 +107,7 @@ const ThemeFire = (props) => {
         <div className="container">
           <div id="left">
             <div id="heroText">
-              <h1>Landing pages templates</h1>
+              <h1>Landing page templates</h1>
               <h2>
                 Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                 deloremorem ipmsum deloremorem ipmsum lorem orem
@@ -687,9 +686,9 @@ const ThemeFire = (props) => {
         <div className="footerRows">
           <div className="footerRow" id="footerRow1">
             <div>
-              <img className="logo" src={logo} loading="lazy"></img>
+              <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
             </div>
-            <div>
+            <div className="socials">
               <i
                 className="fa fa-facebook-official fa-lg"
                 aria-hidden="true"
