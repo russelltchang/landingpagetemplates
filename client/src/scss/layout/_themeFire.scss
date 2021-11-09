@@ -127,6 +127,7 @@
       }
       #heroImage {
         width: 100%;
+        height: auto;
         @include mobile {
           width: 100%;
           height: auto;
@@ -138,9 +139,7 @@
   #logos {
     width: $section-width;
     margin: 0 auto;
-    // border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
-    // padding-top: 10px;
     padding-bottom: 10px;
     @extend %flex;
     #logosContainer {
@@ -155,6 +154,7 @@
       @extend %flex;
       .featuredLogo {
         width: 150px;
+        height: auto;
       }
     }
   }

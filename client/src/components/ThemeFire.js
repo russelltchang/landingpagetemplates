@@ -118,6 +118,7 @@ const ThemeFire = (props) => {
           <div id="right">
             <img
               id="heroImage"
+              alt="Hero Image"
               ref={ref}
               className={inView ? "fadeLeft" : "invisible"}
               src={hero}
@@ -134,6 +135,7 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
+              alt="Featured Logo"
               src={featuredLogo1}
               loading="lazy"
             ></img>
@@ -141,6 +143,7 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
+              alt="Featured Logo"
               src={featuredLogo2}
               loading="lazy"
             ></img>
@@ -148,6 +151,7 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
+              alt="Featured Logo"
               src={featuredLogo3}
               loading="lazy"
             ></img>
@@ -155,6 +159,7 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
+              alt="Featured Logo"
               src={featuredLogo4}
               loading="lazy"
             ></img>
@@ -162,6 +167,7 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
+              alt="Featured Logo"
               src={featuredLogo5}
               loading="lazy"
             ></img>
@@ -247,8 +253,20 @@ const ThemeFire = (props) => {
       </div>
 
       <div id="video-section">
-        <img id="shape1" className="shape" src={videoBg} loading="lazy" />
-        <img id="shape2" className="shape" src={videoBg} loading="lazy" />
+        <img
+          id="shape1"
+          className="shape"
+          alt="shape"
+          src={videoBg}
+          loading="lazy"
+        />
+        <img
+          id="shape2"
+          className="shape"
+          alt="shape"
+          src={videoBg}
+          loading="lazy"
+        />
 
         <div id="videoTextContainer">
           <h1>A video is worth a thousand pictures</h1>
@@ -260,7 +278,10 @@ const ThemeFire = (props) => {
             onClick={handleOverlay}
             style={{ display: overlay ? "block" : "none" }}
           >
-            <iframe src="https://www.youtube.com/embed/mkggXE5e2yk?mute=1"></iframe>
+            <iframe
+              src="https://www.youtube.com/embed/mkggXE5e2yk?mute=1"
+              loading="lazy"
+            ></iframe>
           </div>
           <div id="circle" onClick={handleOverlay}>
             <i className="fa fa-play fa-lg" aria-hidden="true"></i>
@@ -291,7 +312,12 @@ const ThemeFire = (props) => {
             }
           >
             <div id="featureBg1"></div>
-            <img className="featureImage" src={feature} loading="lazy"></img>
+            <img
+              className="featureImage"
+              alt="Feature Image"
+              src={feature}
+              loading="lazy"
+            ></img>
           </div>
         </div>
         <div className="feature">
@@ -303,7 +329,12 @@ const ThemeFire = (props) => {
             }
           >
             <div id="featureBg2"></div>
-            <img className="featureImage" src={feature} loading="lazy"></img>
+            <img
+              className="featureImage"
+              alt="Feature Image"
+              src={feature}
+              loading="lazy"
+            ></img>
           </div>
           <div className="right featureTextContainer">
             <div className="featureText">
@@ -337,7 +368,12 @@ const ThemeFire = (props) => {
             }
           >
             <div id="featureBg3"></div>
-            <img className="featureImage" src={feature} loading="lazy"></img>
+            <img
+              className="featureImage"
+              alt="Feature Image"
+              src={feature}
+              loading="lazy"
+            ></img>
           </div>
         </div>
       </div>
@@ -504,6 +540,7 @@ const ThemeFire = (props) => {
             <div className="testimonial">
               <img
                 className="testimonialImage"
+                alt="Avatar"
                 src={person1}
                 loading="lazy"
               ></img>
@@ -529,6 +566,7 @@ const ThemeFire = (props) => {
             <div className="testimonial">
               <img
                 className="testimonialImage"
+                alt="Avatar"
                 src={person2}
                 loading="lazy"
               ></img>
@@ -554,6 +592,7 @@ const ThemeFire = (props) => {
             <div className="testimonial">
               <img
                 className="testimonialImage"
+                alt="Avatar"
                 src={person3}
                 loading="lazy"
               ></img>
