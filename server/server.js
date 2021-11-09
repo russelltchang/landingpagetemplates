@@ -11,6 +11,13 @@ var port = process.env.PORT || 3000;
 var passport = require("passport");
 
 var app = express();
+app.use(function (req, res, next) {
+  res.setHeader(
+    "Content-Security-Policy",
+    "frame-src 'self' https://www.youtube.com https://youtube.com;"
+  );
+  next();
+});
 app.use(express.static(path.resolve(__dirname, "../dist")));
 app.use(cors({ credentials: true, origin: "http://localhost:8080" }));
 app.use(express.json());
