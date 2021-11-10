@@ -20,7 +20,7 @@ app.use(compression());
 app.use(function (req, res, next) {
   res.setHeader(
     "Content-Security-Policy",
-    "frame-src 'self' https://www.player.vimeo.com https://player.vimeo.com"
+    "frame-src 'self' https://www.youtube.com https://youtube.com"
   );
   next();
 });
