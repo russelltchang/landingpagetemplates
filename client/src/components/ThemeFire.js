@@ -22,6 +22,7 @@ import featuredLogo5 from "/client/public/fire/featuredLogo5.png";
 
 const ThemeFire = (props) => {
   let history = useHistory();
+  let [sidenav, setSidenav] = useState(false);
   let [overlay, setOverlay] = useState(false);
   let [monthlyPricing, setMonthlyPricing] = useState(true);
 
@@ -36,6 +37,10 @@ const ThemeFire = (props) => {
       video.src = iframeSrc;
     }
     setOverlay((overlay) => !overlay);
+  };
+
+  let handleNavClick = () => {
+    setSidenav((sidenav) => !sidenav);
   };
 
   let handleLogoClick = () => {
@@ -92,6 +97,25 @@ const ThemeFire = (props) => {
               <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
               <h2>Fire</h2>
             </a>
+
+            <i
+              className="fa fa-bars fa-lg"
+              id="hamburger"
+              aria-hidden="true"
+              onClick={handleNavClick}
+            ></i>
+
+            {sidenav ? (
+              <div id="sidenav">
+                <i className="fa fa-times fa-2x" onClick={handleNavClick}></i>
+                <a>Login</a>
+                <a>Sign Up</a>
+                <a>Contact</a>
+              </div>
+            ) : (
+              ""
+            )}
+
             <ul id="navItems">
               <li>
                 <a id="signUpLink">Sign up</a>
