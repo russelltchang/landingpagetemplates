@@ -17,6 +17,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(helmet());
 app.use(compression());
+app.use(function (req, res, next) {
+  res.setHeader(
+    "Content-Security-Policy",
+    "frame-src 'self' https://www.youtube.com https://youtube.com"
+  );
+  next();
+});
 
 mongoose
   .connect(process.env.MONGODB_URI, {
