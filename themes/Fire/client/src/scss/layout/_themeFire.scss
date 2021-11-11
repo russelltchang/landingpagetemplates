@@ -32,10 +32,42 @@
         height: 30px;
         margin-right: 0.5rem;
       }
+      #hamburger {
+        display: none;
+        @include mobile {
+          display: block;
+        }
+      }
+      #sidenav {
+        width: 80%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        background-color: #202830;
+        border-radius: 6px;
+        i {
+          color: white;
+          float: right;
+          margin-right: 10px;
+          margin-top: 10px;
+        }
+        a {
+          clear: both;
+          display: block;
+          color: white;
+          align-items: left;
+          margin-bottom: 20px;
+          padding: 10px;
+        }
+      }
       #navItems {
         @extend %flex;
         margin-left: auto;
         list-style: none;
+        @include mobile {
+          display: none;
+        }
         li {
           display: inline-block;
           margin-left: 1.5rem;
@@ -127,6 +159,7 @@
       }
       #heroImage {
         width: 100%;
+        height: auto;
         @include mobile {
           width: 100%;
           height: auto;
@@ -138,9 +171,7 @@
   #logos {
     width: $section-width;
     margin: 0 auto;
-    // border-top: 1px solid lightgrey;
     border-bottom: 1px solid lightgrey;
-    // padding-top: 10px;
     padding-bottom: 10px;
     @extend %flex;
     #logosContainer {
@@ -155,6 +186,7 @@
       @extend %flex;
       .featuredLogo {
         width: 150px;
+        height: auto;
       }
     }
   }
