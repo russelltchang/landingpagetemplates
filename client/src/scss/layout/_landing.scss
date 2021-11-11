@@ -48,6 +48,8 @@
       #heroImage {
         width: 90%;
         height: auto;
+        border: 3px solid $primary_1;
+        border-radius: 6px;
       }
       @include mobile {
         width: 100%;
