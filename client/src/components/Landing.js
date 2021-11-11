@@ -107,7 +107,7 @@ const Landing = () => {
             </div>
             <div>
               <a>About</a>
-              <a>Contact</a>
+              <a href="mailto:pagepick@protonmail.com">Contact</a>
             </div>
           </div>
         </div>
