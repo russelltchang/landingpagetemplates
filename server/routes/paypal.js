@@ -22,7 +22,7 @@ router.post("/createOrder", async (req, res) => {
       {
         amount: {
           currency_code: "USD",
-          value: "1.00",
+          value: "19.00",
         },
       },
     ],
