@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "/client/public/app/logo.png";
 import hero from "/client/public/app/hero.png";
-import themeFire from "/client/public/app/themeFire.png";
+import themeOcean from "/client/public/app/themeOcean.png";
 import PaypalButton from "./PaypalButton";
 import ResultModal from "./Modal";
 
@@ -51,10 +51,9 @@ const Landing = () => {
         <div className="themeRow">
           <div className="themeContainer">
             <div className="themeImageContainer">
-              <img className="themeImage" src={themeFire} loading="lazy"></img>
+              <img className="themeImage" src={themeOcean} loading="lazy"></img>
               <div className="buttons">
-                <Link className="demoButton" to="/fire" target="_blank">
-                  <i className="fa fa-external-link" aria-hidden="true"></i>
+                <Link className="demoButton" to="/demo/ocean" target="_blank">
                   Demo
                 </Link>
                 <div id="paypalButtons">
@@ -70,17 +69,12 @@ const Landing = () => {
             </div>
             <div className="themeInfo">
               <div className="themeHeader">
-                <h2 className="themeName">Fire</h2>
-                <h3 className="themePrice">$19</h3>
-              </div>
-              <div>
-                <p className="themeDescription">
-                  For SaaS startups, businesses, and apps
-                </p>
+                <span className="themeName">Ocean</span>
+                <span className="themePrice">$19</span>
               </div>
             </div>
             <div className="mobileButtons">
-              <Link className="demoButton" to="/fire" target="_blank">
+              <Link className="demoButton" to="/demo/ocean" target="_blank">
                 View Demo
               </Link>
               <div id="paypalButtons">
@@ -93,9 +87,6 @@ const Landing = () => {
                 />
               </div>
             </div>
-          </div>
-          <div className="themeContainer" id="comingSoon">
-            <h1>Coming Soon</h1>
           </div>
         </div>
       </div>

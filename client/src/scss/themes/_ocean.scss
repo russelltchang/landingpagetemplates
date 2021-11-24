@@ -1,15 +1,19 @@
-#themeFire {
+#ocean {
   position: relative;
-  .appBar {
+  background-color: white;
+  #nav-section {
     color: black;
     position: absolute;
     top: 0;
     background-color: rgba(255, 255, 255, 0);
-    #navContainer {
+    height: 70px;
+    @include for-big-desktop-up {
+      height: 100px;
+    }
+    #nav-container {
       @extend %space-between;
-      width: $section-width;
-      margin: 0 auto;
-      height: 70px;
+      @extend %container;
+      height: 100%;
       a {
         @extend %flex;
         cursor: pointer;
@@ -27,30 +31,33 @@
         }
       }
       .logo {
-        color: $fire_1;
-        width: 30px;
-        height: 30px;
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
         margin-right: 0.5rem;
       }
       #hamburger {
         display: none;
-        @include mobile {
+        @include for-mobile {
           display: block;
         }
       }
       #sidenav {
-        width: 80%;
+        display: none;
+        width: 100%;
         position: fixed;
         top: 0;
         right: 0;
         z-index: 1;
-        background-color: #202830;
-        border-radius: 6px;
+        background-color: $fire_1;
+        #closeButtonContainer {
+          @extend %container;
+          @extend %flex;
+          height: 70px;
+        }
         i {
           color: white;
-          float: right;
-          margin-right: 10px;
-          margin-top: 10px;
+          margin-left: auto;
         }
         a {
           clear: both;
@@ -60,12 +67,14 @@
           margin-bottom: 20px;
           padding: 10px;
         }
+        @include for-mobile {
+          display: block;
+        }
       }
       #navItems {
         @extend %flex;
-        margin-left: auto;
         list-style: none;
-        @include mobile {
+        @include for-mobile {
           display: none;
         }
         li {
@@ -73,15 +82,14 @@
           margin-left: 1.5rem;
         }
         #signUpLink {
-          background-color: white;
-          color: $fire_1;
-          padding: 0.5rem;
-          border-radius: 3px;
+          color: white;
+          background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+          padding: 0.75rem;
+          border-radius: 8px;
         }
         #loginLink {
-          color: white;
-          padding: 0.5rem;
-          @include mobile {
+          padding: 0.75rem;
+          @include for-mobile {
             color: $fire_1;
           }
         }
@@ -91,52 +99,51 @@
 
   #hero-section {
     @extend %flex;
-    padding-bottom: 70px;
+    @extend %bg-rules;
+    padding-bottom: 100px;
     padding-top: 150px;
-    background-image: url("/client/public/fire/bgHero.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    @include mobile {
+    // background-image: url("/client/public/ocean/bgHero.png");
+    @include for-mobile {
       display: block;
       height: auto;
       padding-bottom: 50px;
     }
+    @include for-big-desktop-up {
+      height: 800px;
+    }
     .container {
       @extend %flex;
       width: $section-width;
+      max-width: $max-section-width;
       margin: 0 auto;
-      @include mobile {
+      @include for-mobile {
         display: block;
         height: auto;
       }
     }
     #left {
       width: 50%;
-      @include mobile {
+      @include for-mobile {
         width: 100%;
         position: static;
       }
       #heroText {
         width: $section-width;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
           text-align: center;
         }
       }
       h1 {
-        font-size: 250%;
-        @include mobile {
+        font-size: 3rem;
+        @include for-mobile {
           margin: 0;
         }
       }
       h2 {
         margin-top: 20px;
         margin-bottom: 30px;
-        font-weight: lighter;
-        color: $fire_2;
+        color: $fire_3;
       }
       #heroButton {
         height: 60px;
@@ -153,31 +160,31 @@
       width: 50%;
       height: 100%;
       @extend %flex;
-      @include mobile {
+      @include for-mobile {
         margin-top: 40px;
         width: 100%;
       }
       #heroImage {
         width: 100%;
         height: auto;
-        @include mobile {
-          width: 100%;
-          height: auto;
+        @include for-big-desktop-up {
+          width: 150%;
         }
       }
     }
   }
 
-  #logos {
+  #logos-section {
     width: $section-width;
     margin: 0 auto;
     border-bottom: 1px solid lightgrey;
     padding-bottom: 10px;
     @extend %flex;
-    #logosContainer {
+    #logos-container {
       @extend %space-between;
       width: 80%;
-      @include mobile {
+      max-width: $max-section-width;
+      @include for-mobile {
         width: 100%;
         display: block;
       }
@@ -192,27 +199,31 @@
   }
 
   #benefits-section {
-    width: $section-width;
     margin: 70px auto 0 auto;
     border-bottom: 1px solid lightgrey;
-    .benefitRow {
-      @extend %flex;
-      margin-bottom: 70px;
-      @include mobile {
-        display: block;
-        margin-bottom: 0;
+    #benefits-container {
+      margin: 0 auto;
+      width: $section-width;
+      max-width: $max-section-width;
+      .benefitRow {
+        @extend %flex;
+        margin-bottom: 70px;
+        @include for-mobile {
+          display: block;
+          margin-bottom: 0;
+        }
       }
       .benefit {
         width: 80%;
         margin: 0 auto;
-        @include mobile {
+        @include for-mobile {
           margin-bottom: 50px;
           width: 100%;
         }
       }
       .fa {
         color: white;
-        background-color: $fire_1;
+        background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
         padding: 12px;
         border-radius: 8px;
       }
@@ -220,7 +231,7 @@
         margin: 0;
         font-weight: normal;
         line-height: 150%;
-        color: $fire_2;
+        color: $fire_3;
       }
     }
   }
@@ -229,44 +240,15 @@
     position: relative;
     padding-top: 70px;
     padding-bottom: 70px;
-    background: url("/client/public/fire/bgVideo.png"), #202830;
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    .shape {
-      position: absolute;
-      z-index: 1;
-      width: 200px;
-      @include mobile {
-        width: 150px;
-      }
-    }
-    #shape1 {
-      top: 30%;
-      left: 15%;
-      @include mobile {
-        top: 45%;
-        left: 5%;
-      }
-    }
-    #shape2 {
-      top: 70%;
-      right: 15%;
-      @include mobile {
-        top: 75%;
-        right: 5%;
-      }
-    }
+    background-color: rgb(8, 14, 34);
     #videoTextContainer {
+      color: white;
       width: 50%;
       margin: 0 auto;
       text-align: center;
       margin-bottom: 70px;
-      color: white;
-      @include mobile {
-        width: 100%;
+      @include for-mobile {
+        width: 80%;
       }
     }
     #videoContainer {
@@ -279,9 +261,12 @@
       width: 60%;
       height: 400px;
       margin: 0 auto;
-      @include mobile {
+      @include for-mobile {
         width: 90%;
         height: 250px;
+      }
+      @include for-big-desktop-up {
+        height: 600px;
       }
       #overlay {
         position: fixed; /* Sit on top of the page content */
@@ -301,9 +286,12 @@
           left: 50%;
           transform: translate(-50%, -50%);
           border: none;
-          @include mobile {
+          @include for-mobile {
             width: 90%;
             height: 250px;
+          }
+          @include for-big-desktop-up {
+            height: 800px;
           }
         }
       }
@@ -314,121 +302,102 @@
         width: 80px;
         height: 80px;
         border-radius: 100px;
-        background-color: $fire_1;
+        background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
         animation: pulse 2s infinite;
         i {
           color: white;
+          @include for-big-desktop-up {
+            font-size: 2rem;
+          }
+        }
+        @include for-big-desktop-up {
+          width: 150px;
+          height: 150px;
         }
       }
     }
   }
 
   #features-section {
-    border-top: 1px solid lightgrey;
-    border-bottom: 1px solid lightgrey;
     padding-top: 50px;
-    padding-bottom: 50px;
-    width: $section-width;
-    margin: 0 auto;
-    #featuresHeader,
-    #featuresSubheader {
-      text-align: center;
-      width: 50%;
-      margin-left: auto;
-      margin-right: auto;
-      @include mobile {
-        width: 100%;
-      }
-    }
-    #featuresSubheader {
-      color: $fire_2;
-      margin-bottom: 100px;
-    }
-    .feature {
-      @extend %space-between;
-      margin-bottom: 80px;
-      @include mobile {
-        flex-direction: column;
-        margin-bottom: 70px;
-      }
-      .left,
-      .right {
+    #features-container {
+      @extend %container;
+      border-bottom: 1px solid lightgrey;
+      #featuresHeader,
+      #featuresSubheader {
+        text-align: center;
         width: 50%;
-        height: auto;
-        @include mobile {
-          width: 100%;
-        }
-      }
-
-      .left .featureText {
-        margin-right: auto;
-      }
-      .right .featureText {
         margin-left: auto;
-        @include mobile {
-          margin-left: 0;
-          margin-right: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 100%;
         }
       }
-      .featureImageContainer {
-        height: auto;
-        position: relative;
-        @include mobile {
-          order: 1;
+      #featuresSubheader {
+        color: $fire_3;
+        margin-bottom: 50px;
+      }
+      .feature {
+        @extend %space-between;
+        margin-bottom: 80px;
+        @include for-mobile {
+          flex-direction: column;
+          margin-bottom: 70px;
         }
-        #featureBg1,
-        #featureBg2,
-        #featureBg3 {
-          position: absolute;
-          top: 10px;
-          left: 10px;
-          width: 100%;
-          height: 100%;
-          background-color: rgba(221, 98, 129, 0.5);
-          z-index: -1;
-        }
-        #featureBg1 {
-          top: -10px;
-          right: -10px;
-        }
-        #featureBg2 {
-          top: -10px;
-          left: -10px;
-        }
-        #featureBg3 {
-          top: 10px;
-          left: 10px;
-        }
-        .featureImage {
+        .left,
+        .right {
+          width: 50%;
           height: auto;
-          width: 100%;
-          box-shadow: 0 3px 10px grey;
-          z-index: 1;
-        }
-      }
-
-      .featureTextContainer {
-        @include mobile {
-          order: 2;
-        }
-        .featureText {
-          width: 90%;
-          h3 {
-            color: $fire_2;
-            line-height: 150%;
-            font-weight: normal;
+          @include for-mobile {
+            width: 100%;
           }
         }
-      }
 
-      .ctaButton {
-        padding: 15px;
-        font-size: 1.1rem;
-        border-radius: 6px;
-        color: white;
-        background-color: $fire_1;
-        border-style: none;
-        cursor: pointer;
+        .left .featureText {
+          margin-right: auto;
+        }
+        .right .featureText {
+          margin-left: auto;
+          @include for-mobile {
+            margin-left: 0;
+            margin-right: auto;
+          }
+        }
+        .featureImageContainer {
+          height: auto;
+          position: relative;
+          @include for-mobile {
+            order: 1;
+          }
+          .featureImage {
+            height: auto;
+            width: 100%;
+          }
+        }
+
+        .featureTextContainer {
+          @include for-mobile {
+            order: 2;
+          }
+          .featureText {
+            width: 90%;
+            h3 {
+              color: $fire_3;
+              line-height: 150%;
+              font-weight: normal;
+            }
+          }
+        }
+
+        .ctaButton {
+          padding: 15px;
+          font-size: 1.1rem;
+          border-radius: 6px;
+          color: white;
+          background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+          border-style: none;
+          cursor: pointer;
+        }
       }
     }
   }
@@ -436,27 +405,63 @@
   #pricing-section {
     padding-top: 70px;
     padding-bottom: 70px;
-    #pricingContainer {
-      width: $section-width;
-      margin: 0 auto;
+    #pricing-container {
+      @extend %container;
       #pricingHeader,
       #pricingSubheader {
         text-align: center;
         width: 50%;
         margin-left: auto;
         margin-right: auto;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
         }
       }
-      #toggle {
+      #switch {
         @extend %flex;
-        color: $fire_2;
+        color: $fire_3;
+        #toggle {
+          margin-right: 10px;
+          margin-left: 10px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          width: 62px;
+          height: 32px;
+          display: inline-block;
+          position: relative;
+          border-radius: 50px;
+          overflow: hidden;
+          cursor: pointer;
+          background-color: $fire_3;
+          transition: background-color ease 0.3s;
+        }
+
+        #toggle:before {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 28px;
+          height: 28px;
+          background: #fff;
+          left: 2px;
+          top: 2px;
+          border-radius: 50%;
+          transition: all cubic-bezier(0.3, 1.5, 0.7, 1) 0.3s;
+        }
+
+        #toggle:checked {
+          background-color: $fire_1;
+        }
+
+        #toggle:checked:before {
+          left: 32px;
+        }
       }
       #plans {
         @extend %space-between;
         margin-top: 40px;
-        @include mobile {
+        @include for-mobile {
           display: block;
         }
         .plan {
@@ -466,14 +471,14 @@
           width: 30%;
           border-radius: 8px;
           border-top: 3px solid $fire_1;
-          @include mobile {
+          @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
           }
           .planHeader {
             border-bottom: 1px solid lightgrey;
             .billing {
-              color: $fire_2;
+              color: $fire_3;
             }
           }
           .planFeatures {
@@ -485,18 +490,18 @@
                 margin-right: 20px;
               }
               .fa-check {
-                color: #4bb543;
+                color: $fire_1;
               }
             }
             .unavailable {
-              color: $fire_2;
+              color: $fire_3;
               opacity: 0.3;
             }
           }
           .pricing-ctaButton {
             @extend %flex;
             width: 100%;
-            height: 40px;
+            height: 50px;
             margin-top: 10px;
             background-color: $fire_1;
             border: none;
@@ -505,37 +510,38 @@
             color: white;
             font-weight: bolder;
           }
+          // .pricing-ctaButton:hover {
+          //   box-shadow: 0 0.5em 0.5em -0.4em $fire_3;
+          //   // transform: translateY(-0.25em);
+          // }
         }
       }
     }
   }
 
   #testimonials-section {
-    background-color: #202830;
     padding-top: 70px;
     padding-bottom: 70px;
-    background: url("/client/public/fire/bgTestimonial.png"), #202830;
-    #testimonialsContainer {
-      width: $section-width;
-      margin: 0 auto;
+    // background-image: url("/client/public/ocean/bgTestimonial.png");
+    background-color: rgb(8, 14, 34);
+    @extend %bg-rules;
+    #testimonials-container {
+      @extend %container;
       #testimonialsHeader,
       #testimonialsSubheader {
-        color: white;
         text-align: center;
+        color: white;
         width: 50%;
         margin-left: auto;
         margin-right: auto;
-        @include mobile {
-          width: 100%;
+        @include for-mobile {
+          width: 80%;
         }
-      }
-      #testimonialsSubheader {
-        color: white;
       }
       #testimonials {
         @extend %space-between;
         margin-top: 80px;
-        @include mobile {
+        @include for-mobile {
           display: block;
         }
         .testimonial {
@@ -545,7 +551,7 @@
           text-align: center;
           border-radius: 8px;
           border-bottom: 3px solid $fire_1;
-          @include mobile {
+          @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
           }
@@ -564,10 +570,10 @@
           }
           .testimonialText {
             border-bottom: 1px solid lightgrey;
+            color: $fire_3;
             margin: 0;
             padding-bottom: 30px;
-            font-weight: lighter;
-            color: $fire_2;
+            color: $fire_3;
           }
           .testimonialName {
             padding-top: 20px;
@@ -583,120 +589,71 @@
     }
   }
 
-  #FAQ-section {
-    padding-top: 70px;
-    padding-bottom: 70px;
-    #faqContainer {
-      width: $section-width;
-      margin: 0 auto;
-      #faqTitle {
-        margin-bottom: 80px;
-      }
-      h1 {
-        text-align: center;
-      }
-      h2 {
-        text-align: center;
-        color: $fire_2;
-      }
-      .accordion {
-        box-shadow: none;
-        padding-top: 10px;
-        padding-bottom: 10px;
-        border-top: 2px solid black;
-        border-bottom: 2px solid black;
-        border-right: 2px solid black;
-        border-left: 4px solid $fire_1;
-        border-radius: 8px;
-        width: 60%;
-        margin: 0 auto;
-        margin-bottom: 30px;
-        @include mobile {
-          width: 90%;
-        }
-      }
-      .question {
-        font-weight: bolder;
-        @include mobile {
-          width: 80%;
-        }
-      }
-      .answer {
-        color: $fire_2;
-      }
-    }
-  }
-
   #CTA-section {
-    @extend %flex;
-    width: $section-width;
-    margin: 0 auto;
-    height: 200px;
-    background-color: $fire_1;
-    border-radius: 8px;
-    background: url("/client/public/fire/bgCTA.png"), $fire_1;
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    #ctaContainer {
+    #CTA-container {
       @extend %space-between;
-      width: 80%;
-      margin: 0 auto;
-      @include mobile {
-        width: 100%;
-        display: block;
+      @extend %container;
+      background: url("/client/public/ocean/bgCTA.png"), $fire_1;
+      height: 200px;
+      border-radius: 8px;
+      padding-left: 100px;
+      padding-right: 100px;
+      @include for-mobile {
         text-align: center;
-        padding-bottom: 20px;
+        display: block;
+        padding-top: 10px;
+        padding-left: 0;
+        padding-right: 0;
       }
     }
     #ctaText {
       color: white;
     }
     #ctaButton {
-      height: 60px;
-      width: 150px;
-      font-size: 20px;
+      font-size: 1.2rem;
+      padding: 1.2rem;
       border-radius: 6px;
-      color: $fire_1;
-      background-color: white;
+      color: white;
+      background-color: $fire_2;
       border-style: none;
       cursor: pointer;
     }
   }
 
-  #footer {
+  #footer-section {
     height: 200px;
-    width: $section-width;
-    margin: 0 auto;
     @extend %flex;
-    .footerRows {
-      width: 100%;
+    @include for-mobile {
+      height: 100px;
     }
-    .footerRow {
-      @extend %space-between;
-      margin-bottom: 10px;
-      color: grey;
-      a {
-        margin-left: 40px;
-        cursor: pointer;
+    #footer-container {
+      @extend %container;
+      .footerRows {
+        width: 100%;
       }
-    }
-    .socials {
+      .footerRow {
+        @extend %space-between;
+        margin-bottom: 10px;
+        color: grey;
+        a {
+          margin-left: 40px;
+          cursor: pointer;
+        }
+        .logo {
+          height: 30px;
+          width: 30px;
+          cursor: pointer;
+        }
+      }
       .fa {
         color: $fire_1;
         margin-left: 20px;
         cursor: pointer;
       }
-    }
-
-    .logo {
-      color: $fire_1;
-    }
-    #footerRow2 {
-      @include mobile {
-        display: none;
+      #footerRow2 {
+        @include for-mobile {
+          display: none;
+        }
       }
     }
   }

@@ -9,3 +9,17 @@
   align-items: center;
   justify-content: space-between;
 }
+
+%bg-rules {
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+}
+
+%container {
+  margin: 0 auto;
+  width: $section-width;
+  max-width: $max-section-width;
+}

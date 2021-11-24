@@ -1,36 +1,93 @@
-.appBar {
-  background-color: rgba(255, 255, 255, 0);
-  position: absolute;
-  top: 0;
-  a {
-    text-decoration: none;
-    color: black;
-  }
+.navbar,
+.resizer {
+  height: 70px;
   #navContainer {
     @extend %space-between;
-    width: 90%;
-    margin: 0 auto;
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    @extend %container;
     a {
       @extend %flex;
-      &:focus {
-        outline: 0;
-        border: none;
-        outline-style: none;
-        -moz-outline-style: none;
-      }
-      &:active {
-        outline: 0;
-        border: none;
-        outline-style: none;
-        -moz-outline-style: none;
-      }
+      text-decoration: none;
+      outline: 0;
+      border: none;
+      outline-style: none;
+      -moz-outline-style: none;
     }
     .logo {
       width: 30px;
       height: 30px;
       margin-right: 0.5rem;
     }
+  }
+}
+
+.navbar {
+  background-color: rgba(255, 255, 255, 0);
+  a {
+    color: black;
+  }
+}
+
+.resizer {
+  background-color: rgb(8, 14, 34);
+  a {
+    color: white;
+  }
+  #resizeIcons {
+    @extend %space-between;
+    @include for-mobile {
+      display: none;
+    }
+  }
+  .resizeIconWrapper {
+    @extend %flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    cursor: pointer;
+    margin-left: 1rem;
+    background-color: grey;
+  }
+
+  .resizeIconWrapper:hover {
+    color: lightblue;
+  }
+
+  .fa-desktop {
+    position: relative;
+    top: 2px;
+  }
+
+  #rightIcons {
+    display: flex;
+    position: relative;
+  }
+
+  #paypalButtonContainer {
+    opacity: 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 50%; /* this works to an extent, has minwidth that can't be undone */
+  }
+
+  #buyButton {
+    @extend %flex;
+    width: 150px; /* eyeballed to make same width as paypal button */
+    height: 50px;
+    background: linear-gradient(to top right, orange 0%, yellow 100%);
+    cursor: pointer;
+    font-weight: bolder;
+    margin-right: 2rem;
+    @include for-mobile {
+      margin-right: 1rem;
+    }
+    span {
+      color: black;
+    }
+  }
+
+  #closeButton {
+    float: right;
+    cursor: pointer;
   }
 }

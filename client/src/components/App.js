@@ -1,26 +1,45 @@
-import React from "react";
-import { BrowserRouter as Router, Route } from "react-router-dom";
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Navbar";
 import Landing from "./Landing";
-import ThemeFire from "./ThemeFire";
-import ThemeSketch from "./ThemeSketch";
+import Ocean from "./themes/Ocean";
+import Sketch from "./themes/Sketch";
 
 const App = () => {
+  let [desktopMode, setDesktopMode] = useState(true);
+
+  let handleResize = (device) => {
+    if (device === "desktop") setDesktopMode(true);
+    else setDesktopMode(false);
+  };
+
   return (
     <Router>
-      <Route exact path="/" component={Navbar} />
-      <main id="container">
-        <Route exact path="/" component={Landing} />
-        <Route
-          exact
-          path="/fire"
-          render={() => <ThemeFire title="Fire Demo" />}
-        />
-        <Route
-          exact
-          path="/sketch"
-          render={() => <ThemeSketch title="Sketch Demo" />}
-        />
+      <Routes>
+        <Route path="/" element={<Navbar />} />
+      </Routes>
+      <main>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/ocean" element={<Ocean />} />
+          <Route
+            path="/demo/ocean"
+            element={
+              <>
+                <Navbar theme="ocean" resizer={true} resize={handleResize} />
+                <div id="iframe-bg"></div>
+                <iframe
+                  id="iframe"
+                  className={desktopMode ? null : "mobile-iframe"}
+                  src="/ocean"
+                  title="Ocean Theme"
+                />
+              </>
+            }
+          />
+
+          <Route path="/sketch" render={() => <Sketch title="Sketch" />} />
+        </Routes>
       </main>
     </Router>
   );

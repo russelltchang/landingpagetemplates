@@ -1,19 +1,14 @@
 #landing {
   #hero-section {
-    background: url("/client/public/app/bgHero.png"), white;
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
+    // background: url("/client/public/app/bgHero.png"), white;
+    @extend %bg-rules;
     padding-bottom: 50px;
     padding-top: 50px;
     #container {
       @extend %flex;
-      width: $section-width;
-      margin: 0 auto;
+      @extend %container;
       height: 500px;
-      @include mobile {
+      @include for-mobile {
         display: block;
         height: auto;
         padding-bottom: 50px;
@@ -21,19 +16,19 @@
     }
     #left {
       width: 50%;
-      @include mobile {
+      @include for-mobile {
         width: 100%;
       }
       #heroText {
         width: 90%;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
           text-align: center;
           margin-top: 100px;
         }
       }
       h1 {
-        font-size: 250%;
+        font-size: 2.5rem;
       }
       h2 {
         font-weight: lighter;
@@ -46,12 +41,12 @@
       height: 100%;
       @extend %flex;
       #heroImage {
-        width: 90%;
+        width: 100%;
         height: auto;
         border: 3px solid $primary_1;
         border-radius: 6px;
       }
-      @include mobile {
+      @include for-mobile {
         width: 100%;
       }
     }
@@ -59,38 +54,29 @@
 
   #themes-section {
     width: $section-width;
+    max-width: $max-section-width;
     margin: 80px auto;
     height: auto;
     .themeRow {
       @extend %space-between;
       margin: 0 auto;
       height: 100%;
-      @include mobile {
+      @include for-mobile {
         display: block;
         height: auto;
-      }
-      #comingSoon {
-        @extend %flex;
-        color: lightgrey;
-        background-image: url("/client/public/app/comingSoon.png");
-        background-repeat: no-repeat;
-        background-size: cover;
-        -webkit-background-size: cover;
-        -moz-background-size: cover;
-        -o-background-size: cover;
       }
       .themeContainer {
         align-self: stretch;
         border-radius: 5px;
-        width: $section-width/2;
+        width: 30%;
         border: 1px solid black;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
           margin-bottom: 30px;
         }
         .mobileButtons {
           display: none;
-          @include mobile {
+          @include for-mobile {
             display: block;
             padding: 5px;
           }
@@ -113,7 +99,6 @@
           position: relative;
           width: 100%;
           border-bottom: 1px solid black;
-          // box-shadow: 0 3px 5px lightgrey;
           .themeImage {
             width: 100%;
             border-radius: 5px;
@@ -125,14 +110,14 @@
         }
         .themeImageContainer:hover .buttons {
           display: block;
-          @include mobile {
+          @include for-mobile {
             display: none;
           }
         }
         .themeImageContainer:hover {
           .themeImage {
             opacity: 0.5;
-            @include mobile {
+            @include for-mobile {
               opacity: 1;
             }
           }
@@ -140,18 +125,13 @@
         .themeInfo {
           padding: 10px;
           cursor: default;
-
           .themeHeader {
             @extend %space-between;
           }
           .themeName {
             margin: 0;
           }
-          .themeDescription {
-            color: $primary_2;
-          }
           .themePrice {
-            margin: 0;
             color: white;
             background-color: $primary_1;
             padding: 5px;

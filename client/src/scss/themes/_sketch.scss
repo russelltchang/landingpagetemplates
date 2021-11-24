@@ -55,13 +55,13 @@
     @extend %flex;
     padding-bottom: 150px;
     padding-top: 150px;
-    background: url("/client/public/fire/bgHero.png");
+    background: url("/client/public/ocean/bgHero.png");
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
-    @include mobile {
+    @include for-mobile {
       display: block;
       height: auto;
       padding-bottom: 50px;
@@ -70,27 +70,27 @@
       @extend %flex;
       width: $section-width;
       margin: 0 auto;
-      @include mobile {
+      @include for-mobile {
         display: block;
         height: auto;
       }
     }
     #left {
       width: 50%;
-      @include mobile {
+      @include for-mobile {
         width: 100%;
         position: static;
       }
       #heroText {
         width: $section-width;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
           text-align: center;
         }
       }
       h1 {
         font-size: 250%;
-        @include mobile {
+        @include for-mobile {
           margin: 0;
         }
       }
@@ -115,14 +115,14 @@
       width: 50%;
       height: 100%;
       @extend %flex;
-      @include mobile {
+      @include for-mobile {
         margin-top: 40px;
         width: 100%;
       }
       #heroImage {
         height: 350px;
         box-shadow: 0 3px 10px grey;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
           height: auto;
         }
@@ -141,7 +141,7 @@
     #logosContainer {
       @extend %space-between;
       width: 80%;
-      @include mobile {
+      @include for-mobile {
         width: 100%;
         display: block;
       }
@@ -161,14 +161,14 @@
     .benefitRow {
       @extend %flex;
       margin-bottom: 70px;
-      @include mobile {
+      @include for-mobile {
         display: block;
         margin-bottom: 0;
       }
       .benefit {
         width: 80%;
         margin: 0 auto;
-        @include mobile {
+        @include for-mobile {
           margin-bottom: 50px;
           width: 100%;
         }
@@ -199,7 +199,7 @@
     #shape1 {
       top: 25%;
       left: 17%;
-      @include mobile {
+      @include for-mobile {
         top: 40%;
         left: 0%;
       }
@@ -212,7 +212,7 @@
       -ms-transform: rotate(45deg);
       -o-transform: rotate(45deg);
       transform: rotate(45deg);
-      @include mobile {
+      @include for-mobile {
         top: 80%;
         right: 5%;
       }
@@ -225,14 +225,14 @@
       -ms-transform: rotate(100deg);
       -o-transform: rotate(100deg);
       transform: rotate(100deg);
-      @include mobile {
+      @include for-mobile {
         display: none;
       }
     }
     #shape4 {
       top: 40%;
       right: 10%;
-      @include mobile {
+      @include for-mobile {
         display: none;
       }
     }
@@ -244,7 +244,7 @@
       h2 {
         color: $primary_2;
       }
-      @include mobile {
+      @include for-mobile {
         width: 100%;
       }
     }
@@ -257,7 +257,7 @@
       width: 60%;
       height: 400px;
       margin: 0 auto;
-      @include mobile {
+      @include for-mobile {
         width: 90%;
         height: 250px;
       }
@@ -279,7 +279,7 @@
           left: 50%;
           transform: translate(-50%, -50%);
           border: none;
-          @include mobile {
+          @include for-mobile {
             width: 90%;
             height: 250px;
           }
@@ -313,7 +313,7 @@
       width: 50%;
       margin-left: auto;
       margin-right: auto;
-      @include mobile {
+      @include for-mobile {
         width: 100%;
       }
     }
@@ -324,7 +324,7 @@
     .feature {
       @extend %space-between;
       margin-bottom: 80px;
-      @include mobile {
+      @include for-mobile {
         flex-direction: column;
         margin-bottom: 70px;
       }
@@ -332,7 +332,7 @@
       .right {
         width: 50%;
         height: auto;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
         }
       }
@@ -342,7 +342,7 @@
       }
       .right .featureText {
         margin-left: auto;
-        @include mobile {
+        @include for-mobile {
           margin-left: 0;
           margin-right: auto;
         }
@@ -350,7 +350,7 @@
       .featureImageContainer {
         height: auto;
         position: relative;
-        @include mobile {
+        @include for-mobile {
           order: 1;
         }
         #featureBg1,
@@ -385,7 +385,7 @@
       }
 
       .featureTextContainer {
-        @include mobile {
+        @include for-mobile {
           order: 2;
         }
         .featureText {
@@ -422,7 +422,7 @@
         width: 50%;
         margin-left: auto;
         margin-right: auto;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
         }
       }
@@ -432,7 +432,7 @@
       #plans {
         @extend %space-between;
         margin-top: 80px;
-        @include mobile {
+        @include for-mobile {
           display: block;
         }
         .plan {
@@ -442,7 +442,7 @@
           width: 350px;
           border-radius: 8px;
           border-top: 3px solid $primary_1;
-          @include mobile {
+          @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
           }
@@ -495,7 +495,7 @@
         width: 50%;
         margin-left: auto;
         margin-right: auto;
-        @include mobile {
+        @include for-mobile {
           width: 100%;
         }
       }
@@ -505,7 +505,7 @@
       #testimonials {
         @extend %space-between;
         margin-top: 80px;
-        @include mobile {
+        @include for-mobile {
           display: block;
         }
         .testimonial {
@@ -516,7 +516,7 @@
           text-align: center;
           border-radius: 8px;
           border-bottom: 3px solid $primary_1;
-          @include mobile {
+          @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
           }
@@ -561,7 +561,7 @@
     height: 200px;
     background-color: $primary_1;
     border-radius: 8px;
-    background: url("/client/public/fire/bgCTA.png"), rgba(221, 98, 129, 0.5);
+    background: url("/client/public/ocean/bgCTA.png"), rgba(221, 98, 129, 0.5);
     background-repeat: no-repeat;
     background-size: cover;
     -webkit-background-size: cover;
@@ -571,7 +571,7 @@
       @extend %space-between;
       width: 80%;
       margin: 0 auto;
-      @include mobile {
+      @include for-mobile {
         width: 100%;
         display: block;
         text-align: center;
@@ -621,7 +621,7 @@
       margin-right: 0.5rem;
     }
     #footerRow2 {
-      @include mobile {
+      @include for-mobile {
         display: none;
       }
     }

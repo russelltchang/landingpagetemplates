@@ -9,12 +9,14 @@
 //layout
 @import "layout/navbar";
 @import "layout/landing";
-@import "layout/themeFire";
-@import "layout/themeSketch";
 
 //components
 @import "components/loading";
 @import "components/modal";
+
+//themes
+@import "themes/ocean";
+@import "themes/sketch";
 
 //font
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap");

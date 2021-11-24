@@ -1,30 +1,25 @@
 import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import { useHistory } from "react-router";
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
-import Accordion from "@mui/material/Accordion";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import Typography from "@mui/material/Typography";
-import Switch from "@mui/material/Switch";
-import hero from "/client/public/fire/hero.png";
-import feature from "/client/public/fire/feature.png";
-import videoBg from "/client/public/fire/shape1.png";
-import person1 from "/client/public/fire/person1.png";
-import person2 from "/client/public/fire/person2.png";
-import person3 from "/client/public/fire/person3.png";
-import featuredLogo1 from "/client/public/fire/featuredLogo1.png";
-import featuredLogo2 from "/client/public/fire/featuredLogo2.png";
-import featuredLogo3 from "/client/public/fire/featuredLogo3.png";
-import featuredLogo4 from "/client/public/fire/featuredLogo4.png";
-import featuredLogo5 from "/client/public/fire/featuredLogo5.png";
+import logo from "/client/public/sketch/logoFire.png";
+import hero from "/client/public/sketch/hero.png";
+import feature from "/client/public/sketch/feature.png";
+import shape1 from "/client/public/sketch/shape1.png";
+import shape2 from "/client/public/sketch/shape2.png";
+import shape3 from "/client/public/sketch/shape3.png";
+import shape4 from "/client/public/sketch/shape4.png";
+import person1 from "/client/public/sketch/person1.png";
+import person2 from "/client/public/sketch/person2.png";
+import person3 from "/client/public/sketch/person3.png";
+import featuredLogo1 from "/client/public/sketch/featuredLogo1.png";
+import featuredLogo2 from "/client/public/sketch/featuredLogo2.png";
+import featuredLogo3 from "/client/public/sketch/featuredLogo3.png";
+import featuredLogo4 from "/client/public/sketch/featuredLogo4.png";
+import featuredLogo5 from "/client/public/sketch/featuredLogo5.png";
 
-const ThemeFire = (props) => {
-  let history = useHistory();
-  let [sidenav, setSidenav] = useState(false);
+const Sketch = (props) => {
   let [overlay, setOverlay] = useState(false);
-  let [monthlyPricing, setMonthlyPricing] = useState(true);
 
   useEffect(() => {
     document.title = props.title;
@@ -39,16 +34,8 @@ const ThemeFire = (props) => {
     setOverlay((overlay) => !overlay);
   };
 
-  let handleNavClick = () => {
-    setSidenav((sidenav) => !sidenav);
-  };
-
   let handleLogoClick = () => {
-    history.go(0);
-  };
-
-  let handleToggleChange = () => {
-    setMonthlyPricing((monthlyPricing) => !monthlyPricing);
+    window.location.reload(true);
   };
 
   const [ref, inView] = useInView({
@@ -83,10 +70,6 @@ const ThemeFire = (props) => {
     triggerOnce: true,
     threshold: 0,
   });
-  const [ref9, inView9] = useInView({
-    triggerOnce: true,
-    threshold: 0,
-  });
 
   return (
     <div id="themeFire">
@@ -94,47 +77,28 @@ const ThemeFire = (props) => {
         <Toolbar disableGutters={true}>
           <div id="navContainer">
             <a onClick={handleLogoClick}>
-              <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
-              <h2>Fire</h2>
+              <img className="logo" src={logo} loading="lazy"></img>
+              <h2>Sketch</h2>
             </a>
-
-            <i
-              className="fa fa-bars fa-lg"
-              id="hamburger"
-              aria-hidden="true"
-              onClick={handleNavClick}
-            ></i>
-
-            {sidenav ? (
-              <div id="sidenav">
-                <i className="fa fa-times fa-2x" onClick={handleNavClick}></i>
-                <a>Login</a>
-                <a>Sign Up</a>
-                <a>Contact</a>
-              </div>
-            ) : (
-              ""
-            )}
-
             <ul id="navItems">
               <li>
                 <a id="signUpLink">Sign up</a>
               </li>
               <li>
-                <a id="loginLink">Login</a>
+                <a>Login</a>
               </li>
             </ul>
           </div>
         </Toolbar>
       </AppBar>
-      <div id="hero-section">
+      <div id="hero">
         <div className="container">
           <div id="left">
             <div id="heroText">
-              <h1>Landing page templates</h1>
+              <h1>Landing pages templates</h1>
               <h2>
                 Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
-                deloremorem ipmsum deloremorem ipmsum lorem orem
+                deloremorem ipmsum
               </h2>
               <button id="heroButton">Get Started</button>
             </div>
@@ -142,9 +106,8 @@ const ThemeFire = (props) => {
           <div id="right">
             <img
               id="heroImage"
-              alt="Hero Image"
               ref={ref}
-              className={inView ? "fadeLeft" : "invisible"}
+              className={inView ? "fadeRight" : "invisible"}
               src={hero}
             ></img>
           </div>
@@ -159,7 +122,6 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
-              alt="Featured Logo"
               src={featuredLogo1}
               loading="lazy"
             ></img>
@@ -167,7 +129,6 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
-              alt="Featured Logo"
               src={featuredLogo2}
               loading="lazy"
             ></img>
@@ -175,7 +136,6 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
-              alt="Featured Logo"
               src={featuredLogo3}
               loading="lazy"
             ></img>
@@ -183,7 +143,6 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
-              alt="Featured Logo"
               src={featuredLogo4}
               loading="lazy"
             ></img>
@@ -191,7 +150,6 @@ const ThemeFire = (props) => {
           <div className="featuredLogoContainer">
             <img
               className="featuredLogo"
-              alt="Featured Logo"
               src={featuredLogo5}
               loading="lazy"
             ></img>
@@ -207,7 +165,7 @@ const ThemeFire = (props) => {
         <div className="benefitRow">
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -218,7 +176,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -229,7 +187,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -242,7 +200,7 @@ const ThemeFire = (props) => {
         <div className="benefitRow">
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -253,7 +211,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -264,7 +222,7 @@ const ThemeFire = (props) => {
           </div>
           <div className="benefitContainer">
             <div className="benefit">
-              <i className="fa fa-adjust fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-eercast fa-lg" aria-hidden="true"></i>
               <h2 className="benefitTitle">Increase conversion</h2>
               <h4 className="benefitContent">
                 Save hours on designing and building a landing page. Use a
@@ -277,24 +235,16 @@ const ThemeFire = (props) => {
       </div>
 
       <div id="video-section">
-        <img
-          id="shape1"
-          className="shape"
-          alt="shape"
-          src={videoBg}
-          loading="lazy"
-        />
-        <img
-          id="shape2"
-          className="shape"
-          alt="shape"
-          src={videoBg}
-          loading="lazy"
-        />
-
+        <img id="shape1" className="shape" src={shape1} loading="lazy" />
+        <img id="shape2" className="shape" src={shape2} loading="lazy" />
+        <img id="shape3" className="shape" src={shape3} loading="lazy" />
+        <img id="shape4" className="shape" src={shape4} loading="lazy" />
         <div id="videoTextContainer">
           <h1>A video is worth a thousand pictures</h1>
-          <h2>View a demo of how our products works</h2>
+          <h2>
+            See for yourself how a well made landing page can help increase your
+            conversions
+          </h2>
         </div>
         <div id="videoContainer">
           <div
@@ -302,10 +252,7 @@ const ThemeFire = (props) => {
             onClick={handleOverlay}
             style={{ display: overlay ? "block" : "none" }}
           >
-            <iframe
-              src="https://www.youtube.com/embed/mkggXE5e2yk?mute=1"
-              loading="lazy"
-            ></iframe>
+            <iframe src="https://www.youtube.com/embed/mkggXE5e2yk?mute=1"></iframe>
           </div>
           <div id="circle" onClick={handleOverlay}>
             <i className="fa fa-play fa-lg" aria-hidden="true"></i>
@@ -315,7 +262,9 @@ const ThemeFire = (props) => {
 
       <div id="features-section">
         <h1 id="featuresHeader">Something for everyone</h1>
-        <h2 id="featuresSubheader">See all the different features on offer</h2>
+        <h2 id="featuresSubheader">
+          See for yourself the different features on offer
+        </h2>
         <div className="feature">
           <div className="left featureTextContainer">
             <div className="featureText">
@@ -336,12 +285,7 @@ const ThemeFire = (props) => {
             }
           >
             <div id="featureBg1"></div>
-            <img
-              className="featureImage"
-              alt="Feature Image"
-              src={feature}
-              loading="lazy"
-            ></img>
+            <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
         <div className="feature">
@@ -353,12 +297,7 @@ const ThemeFire = (props) => {
             }
           >
             <div id="featureBg2"></div>
-            <img
-              className="featureImage"
-              alt="Feature Image"
-              src={feature}
-              loading="lazy"
-            ></img>
+            <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
           <div className="right featureTextContainer">
             <div className="featureText">
@@ -392,12 +331,7 @@ const ThemeFire = (props) => {
             }
           >
             <div id="featureBg3"></div>
-            <img
-              className="featureImage"
-              alt="Feature Image"
-              src={feature}
-              loading="lazy"
-            ></img>
+            <img className="featureImage" src={feature} loading="lazy"></img>
           </div>
         </div>
       </div>
@@ -405,26 +339,57 @@ const ThemeFire = (props) => {
       <div id="pricing-section">
         <div id="pricingContainer">
           <h1 id="pricingHeader">Pricing</h1>
-          <div id="toggle">
-            <p>Monthly</p>
-            <Switch color="error" onChange={handleToggleChange} />
-            <p>Annual</p>
-          </div>
-
+          <h2 id="pricingSubheader">
+            Affordable, simple to understand pricing
+          </h2>
           <div
             id="plans"
             ref={ref7}
             className={inView7 ? "fadeUp" : "invisible"}
           >
             <div className="plan">
-              <div className="planHeader">
+              <div className="price">
+                <h2>Free</h2>
+                <h1>USD 0</h1>
+              </div>
+              <div className="planFeatures">
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+                <div className="planFeature unavailable">
+                  <i className="fa fa-times" aria-hidden="true"></i>
+                  <span>Lorem ipsum delorem lorem</span>
+                </div>
+              </div>
+              <button className="pricing-ctaButton">
+                <p>GET STARTED</p>
+              </button>
+            </div>
+            <div className="plan">
+              <div className="price">
                 <h2>Basic</h2>
-                <h1>
-                  $<span className="price">{monthlyPricing ? 25 : 20}/mo</span>
-                </h1>
-                <p className="billing">
-                  Billed {monthlyPricing ? "monthly" : "annually"}
-                </p>
+                <h1>USD 39</h1>
               </div>
               <div className="planFeatures">
                 <div className="planFeature">
@@ -439,8 +404,8 @@ const ThemeFire = (props) => {
                   <i className="fa fa-check" aria-hidden="true"></i>
                   <span>Lorem ipsum delorem lorem</span>
                 </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
+                <div className="planFeature">
+                  <i className="fa fa-check" aria-hidden="true"></i>
                   <span>Lorem ipsum delorem lorem</span>
                 </div>
                 <div className="planFeature unavailable">
@@ -461,58 +426,9 @@ const ThemeFire = (props) => {
               </button>
             </div>
             <div className="plan">
-              <div className="planHeader">
+              <div className="price">
                 <h2>Premium</h2>
-                <h1>
-                  $<span className="price">{monthlyPricing ? 35 : 30}/mo</span>
-                </h1>
-                <p className="billing">
-                  Billed {monthlyPricing ? "monthly" : "annually"}
-                </p>
-              </div>
-              <div className="planFeatures">
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-              </div>
-              <button className="pricing-ctaButton">
-                <p>GET STARTED</p>
-              </button>
-            </div>
-            <div className="plan">
-              <div className="planHeader">
-                <h2>Enterprise</h2>
-                <h1>
-                  $<span className="price">{monthlyPricing ? 55 : 50}/mo</span>
-                </h1>
-                <p className="billing">
-                  Billed {monthlyPricing ? "monthly" : "annually"}
-                </p>
+                <h1>USD 59</h1>
               </div>
               <div className="planFeatures">
                 <div className="planFeature">
@@ -559,12 +475,11 @@ const ThemeFire = (props) => {
           <div
             id="testimonials"
             ref={ref8}
-            className={inView8 ? "fadeUp" : "invisible"}
+            className={inView8 ? "fadeDown" : "invisible"}
           >
             <div className="testimonial">
               <img
                 className="testimonialImage"
-                alt="Avatar"
                 src={person1}
                 loading="lazy"
               ></img>
@@ -590,7 +505,6 @@ const ThemeFire = (props) => {
             <div className="testimonial">
               <img
                 className="testimonialImage"
-                alt="Avatar"
                 src={person2}
                 loading="lazy"
               ></img>
@@ -616,7 +530,6 @@ const ThemeFire = (props) => {
             <div className="testimonial">
               <img
                 className="testimonialImage"
-                alt="Avatar"
                 src={person3}
                 loading="lazy"
               ></img>
@@ -642,100 +555,7 @@ const ThemeFire = (props) => {
           </div>
         </div>
       </div>
-
-      <div id="FAQ-section">
-        <div id="faqContainer">
-          <div id="faqTitle">
-            <h1 id="faqHeader">Frequently Asked Questions</h1>
-            <h2 id="faqSubheader">
-              Have a question you don't see here? Contact us.
-            </h2>
-          </div>
-          <div
-            id="questions"
-            ref={ref9}
-            className={inView9 ? "fadeUp" : "invisible"}
-          >
-            <Accordion className="accordion">
-              <AccordionSummary
-                expandIcon={<i className="fa fa-chevron-down"></i>}
-              >
-                <Typography className="question">
-                  What does a landing page template do?
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails className="answer">
-                <Typography>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-                  eget.
-                </Typography>
-              </AccordionDetails>
-            </Accordion>
-            <Accordion className="accordion">
-              <AccordionSummary
-                expandIcon={<i className="fa fa-chevron-down"></i>}
-              >
-                <Typography className="question">
-                  What does a landing page template do?
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails className="answer">
-                <Typography>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-                </Typography>
-              </AccordionDetails>
-            </Accordion>
-            <Accordion className="accordion">
-              <AccordionSummary
-                expandIcon={<i className="fa fa-chevron-down"></i>}
-              >
-                <Typography className="question">
-                  What does a landing page template do?
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails className="answer">
-                <Typography>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-                </Typography>
-              </AccordionDetails>
-            </Accordion>
-            <Accordion className="accordion">
-              <AccordionSummary
-                expandIcon={<i className="fa fa-chevron-down"></i>}
-              >
-                <Typography className="question">
-                  What does a landing page template do?
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails className="answer">
-                <Typography>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-                </Typography>
-              </AccordionDetails>
-            </Accordion>
-            <Accordion className="accordion">
-              <AccordionSummary
-                expandIcon={<i className="fa fa-chevron-down"></i>}
-              >
-                <Typography className="question">
-                  What does a landing page template do?
-                </Typography>
-              </AccordionSummary>
-              <AccordionDetails className="answer">
-                <Typography>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Suspendisse malesuada lacus ex, sit amet blandit leo lobortis
-                </Typography>
-              </AccordionDetails>
-            </Accordion>
-          </div>
-        </div>
-      </div>
-      <div id="CTA-section">
+      <div id="CTA">
         <div id="ctaContainer">
           <h2 id="ctaText">
             Find out what a landing page template can do for you
@@ -749,9 +569,9 @@ const ThemeFire = (props) => {
         <div className="footerRows">
           <div className="footerRow" id="footerRow1">
             <div>
-              <i className="fa fa-fire fa-2x logo" aria-hidden="true"></i>
+              <img className="logo" src={logo} loading="lazy"></img>
             </div>
-            <div className="socials">
+            <div>
               <i
                 className="fa fa-facebook-official fa-lg"
                 aria-hidden="true"
@@ -774,4 +594,4 @@ const ThemeFire = (props) => {
   );
 };
 
-export default ThemeFire;
+export default Sketch;
