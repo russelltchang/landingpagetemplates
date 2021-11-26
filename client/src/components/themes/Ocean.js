@@ -19,9 +19,12 @@ const Ocean = (props) => {
   let [overlay, setOverlay] = useState(false);
   let [monthlyPricing, setMonthlyPricing] = useState(true);
 
-  // useEffect(() => {
-  //   document.title = props.title;
-  // }, []);
+  useEffect(() => {
+    document.title = props.title;
+    return () => {
+      window.scrollTo(0, 0);
+    };
+  }, []);
 
   let handleOverlay = () => {
     let video = document.querySelector("iframe");
@@ -80,10 +83,6 @@ const Ocean = (props) => {
     triggerOnce: true,
     threshold: 0,
   });
-  const [ref10, inView10] = useInView({
-    triggerOnce: true,
-    threshold: 0.2,
-  });
 
   return (
     <div id="ocean">
@@ -121,14 +120,15 @@ const Ocean = (props) => {
 
           <div id="navItems">
             <li>
-              <a id="signUpLink">Sign up</a>
+              <a id="loginLink">Login</a>
             </li>
             <li>
-              <a id="loginLink">Login</a>
+              <a id="signUpLink">Sign up</a>
             </li>
           </div>
         </Toolbar>
       </AppBar>
+
       <div id="hero-section">
         <div className="container">
           <div id="left">
@@ -152,51 +152,54 @@ const Ocean = (props) => {
           </div>
         </div>
       </div>
+
       <div
         id="logos-section"
         ref={ref2}
         className={inView2 ? "fadeUp" : "invisible"}
       >
         <div id="logos-container">
-          <div className="featuredLogoContainer">
-            <img
-              className="featuredLogo"
-              alt="Featured Logo"
-              src={featuredLogo1}
-              loading="lazy"
-            ></img>
-          </div>
-          <div className="featuredLogoContainer">
-            <img
-              className="featuredLogo"
-              alt="Featured Logo"
-              src={featuredLogo2}
-              loading="lazy"
-            ></img>
-          </div>
-          <div className="featuredLogoContainer">
-            <img
-              className="featuredLogo"
-              alt="Featured Logo"
-              src={featuredLogo3}
-              loading="lazy"
-            ></img>
-          </div>
-          <div className="featuredLogoContainer">
-            <img
-              className="featuredLogo"
-              alt="Featured Logo"
-              src={featuredLogo4}
-              loading="lazy"
-            ></img>
-          </div>
-          <div className="featuredLogoContainer">
-            <img
-              className="featuredLogo"
-              alt="Featured Logo"
-              src={featuredLogo5}
-              loading="lazy"
-            ></img>
+          <div id="logos">
+            <div className="featuredLogoContainer">
+              <img
+                className="featuredLogo"
+                alt="Featured Logo"
+                src={featuredLogo1}
+                loading="lazy"
+              ></img>
+            </div>
+            <div className="featuredLogoContainer">
+              <img
+                className="featuredLogo"
+                alt="Featured Logo"
+                src={featuredLogo2}
+                loading="lazy"
+              ></img>
+            </div>
+            <div className="featuredLogoContainer">
+              <img
+                className="featuredLogo"
+                alt="Featured Logo"
+                src={featuredLogo3}
+                loading="lazy"
+              ></img>
+            </div>
+            <div className="featuredLogoContainer">
+              <img
+                className="featuredLogo"
+                alt="Featured Logo"
+                src={featuredLogo4}
+                loading="lazy"
+              ></img>
+            </div>
+            <div className="featuredLogoContainer">
+              <img
+                className="featuredLogo"
+                alt="Featured Logo"
+                src={featuredLogo5}
+                loading="lazy"
+              ></img>
+            </div>
           </div>
         </div>
       </div>
@@ -283,21 +286,6 @@ const Ocean = (props) => {
       </div>
 
       <div id="video-section">
-        {/* <img
-          id="shape1"
-          className="shape"
-          alt="shape"
-          src={videoBg}
-          loading="lazy"
-        />
-        <img
-          id="shape2"
-          className="shape"
-          alt="shape"
-          src={videoBg}
-          loading="lazy"
-        /> */}
-
         <div id="videoTextContainer">
           <h1>A video is worth a thousand pictures</h1>
           <h2>View a demo of how our products works</h2>

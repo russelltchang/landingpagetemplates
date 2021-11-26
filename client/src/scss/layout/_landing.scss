@@ -2,30 +2,20 @@
   #hero-section {
     // background: url("/client/public/app/bgHero.png"), white;
     @extend %bg-rules;
-    padding-bottom: 50px;
-    padding-top: 50px;
-    #container {
-      @extend %flex;
+    #hero-container {
+      text-align: center;
       @extend %container;
-      height: 500px;
       @include for-mobile {
         display: block;
         height: auto;
-        padding-bottom: 50px;
       }
     }
-    #left {
-      width: 50%;
+
+    #heroText {
+      width: 70%;
+      margin: 100px auto;
       @include for-mobile {
         width: 100%;
-      }
-      #heroText {
-        width: 90%;
-        @include for-mobile {
-          width: 100%;
-          text-align: center;
-          margin-top: 100px;
-        }
       }
       h1 {
         font-size: 2.5rem;
@@ -34,20 +24,6 @@
         font-weight: lighter;
         margin-top: 20px;
         margin-bottom: 30px;
-      }
-    }
-    #right {
-      width: 50%;
-      height: 100%;
-      @extend %flex;
-      #heroImage {
-        width: 100%;
-        height: auto;
-        border: 3px solid $primary_1;
-        border-radius: 6px;
-      }
-      @include for-mobile {
-        width: 100%;
       }
     }
   }

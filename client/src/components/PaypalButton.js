@@ -50,7 +50,7 @@ const PaypalButton = (props) => {
 
   let style = {
     layout: "horizontal",
-    height: props.resizer ? 50 : 40,
+    height: props.navbar ? 50 : 40,
     tagline: "false",
   };
 

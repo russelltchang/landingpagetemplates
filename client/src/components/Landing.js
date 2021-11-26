@@ -32,18 +32,13 @@ const Landing = () => {
   return (
     <div id="landing">
       <div id="hero-section">
-        <div id="container">
-          <div id="left">
-            <div id="heroText">
-              <h1>React landing page templates</h1>
-              <h2>
-                Beautiful, customizable landing pages templates to help you
-                convert more users and save hours on launching a website
-              </h2>
-            </div>
-          </div>
-          <div id="right">
-            <img id="heroImage" src={hero} loading="lazy"></img>
+        <div id="hero-container">
+          <div id="heroText">
+            <h1>React landing page templates</h1>
+            <h2>
+              Beautiful, customizable landing pages templates to help you
+              convert more users and save hours on launching a website
+            </h2>
           </div>
         </div>
       </div>
@@ -70,7 +65,7 @@ const Landing = () => {
             <div className="themeInfo">
               <div className="themeHeader">
                 <span className="themeName">Ocean</span>
-                <span className="themePrice">$19</span>
+                <span className="themePrice">$29</span>
               </div>
             </div>
             <div className="mobileButtons">

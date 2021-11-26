@@ -1,10 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import mobileIcon from "/client/public/app/mobileIcon.png";
-import PaypalButton from "./PaypalButton";
+import logo from "/client/public/app/logo.png";
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
-import logo from "/client/public/app/logo.png";
+import PaypalButton from "./PaypalButton";
 
 const Navbar = (props) => {
   return (
@@ -38,10 +37,10 @@ const Navbar = (props) => {
                 </div>
                 <div id="rightIcons">
                   <div id="paypalButtonContainer">
-                    <PaypalButton resizer={true} />
+                    <PaypalButton navbar={true} />
                   </div>
                   <a id="buyButton">
-                    <span>Buy for $19</span>
+                    <span>Buy for $29</span>
                   </a>
 
                   <Link to={"/" + props.theme}>
@@ -49,7 +48,16 @@ const Navbar = (props) => {
                   </Link>
                 </div>
               </>
-            ) : null}
+            ) : (
+              <div id="rightIcons">
+                <div id="paypalButtonContainer">
+                  <PaypalButton navbar={true} />
+                </div>
+                <a id="buyButton">
+                  <span>Buy All - $50</span>
+                </a>
+              </div>
+            )}
           </>
         </div>
       </Toolbar>
