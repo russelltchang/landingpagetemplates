@@ -646,12 +646,9 @@ const Ocean = (props) => {
           <div className="footerRows">
             <div className="footerRow" id="footerRow1">
               <div>
-                <img
-                  className="logo"
-                  src={logo}
-                  loading="lazy"
-                  onClick={handleLogoClick}
-                />
+                <a href="/ocean">
+                  <img className="logo" src={logo} loading="lazy" />
+                </a>
               </div>
               <div className="socials">
                 <i
@@ -665,9 +662,9 @@ const Ocean = (props) => {
             <div className="footerRow" id="footerRow2">
               <div>&copy; 2021 Ocean, All Rights Reserved</div>
               <div>
-                <a>About</a>
-                <a>FAQ</a>
-                <a>Contact</a>
+                <span>About</span>
+                <span>FAQ</span>
+                <span>Contact</span>
               </div>
             </div>
           </div>

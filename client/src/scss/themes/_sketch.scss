@@ -1,15 +1,18 @@
-#themeSketch {
+#sketch {
   position: relative;
-  .appBar {
-    color: black;
+  background-color: white;
+  #nav-section {
+    color: white;
     position: absolute;
     top: 0;
     background-color: rgba(255, 255, 255, 0);
-    #navContainer {
+    @include for-big-desktop-up {
+      height: 100px;
+    }
+    #nav-container {
       @extend %space-between;
-      width: $section-width;
-      margin: 0 auto;
-      height: 70px;
+      @extend %container;
+      height: 90px;
       a {
         @extend %flex;
         cursor: pointer;
@@ -27,25 +30,72 @@
         }
       }
       .logo {
-        width: 30px;
-        height: 30px;
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
         margin-right: 0.5rem;
       }
+      #hamburger {
+        display: none;
+        @include for-mobile {
+          display: block;
+        }
+      }
+      #sidenav {
+        display: none;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        background-color: $sketch_1;
+        #closeButtonContainer {
+          @extend %container;
+          @extend %flex;
+          height: 70px;
+        }
+        i {
+          color: white;
+          margin-left: auto;
+        }
+        a {
+          clear: both;
+          display: block;
+          color: white;
+          align-items: left;
+          margin-bottom: 20px;
+          padding: 10px;
+        }
+        @include for-mobile {
+          display: block;
+        }
+      }
       #navItems {
-        margin-left: auto;
+        @extend %flex;
         list-style: none;
+        @include for-mobile {
+          display: none;
+        }
         li {
           display: inline-block;
           margin-left: 1.5rem;
         }
         #signUpLink {
           color: white;
-          background-color: $primary_1;
-          padding: 0.5rem;
-          border-radius: 3px;
+          background: linear-gradient(
+            to top right,
+            $sketch_1 0%,
+            $sketch_2 100%
+          );
+          padding: 0.75rem;
+          border-radius: 8px;
         }
         #loginLink {
-          padding: 0.5rem;
+          color: black;
+          padding: 0.75rem;
+          @include for-mobile {
+            color: $sketch_1;
+          }
         }
       }
     }
@@ -53,22 +103,22 @@
 
   #hero-section {
     @extend %flex;
-    padding-bottom: 150px;
+    @extend %bg-rules;
+    padding-bottom: 100px;
     padding-top: 150px;
-    background: url("/client/public/ocean/bgHero.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
+    // background-image: url("/client/public/ocean/bgHero.png");
     @include for-mobile {
       display: block;
       height: auto;
       padding-bottom: 50px;
     }
+    @include for-big-desktop-up {
+      height: 800px;
+    }
     .container {
       @extend %flex;
       width: $section-width;
+      max-width: $max-section-width;
       margin: 0 auto;
       @include for-mobile {
         display: block;
@@ -89,7 +139,8 @@
         }
       }
       h1 {
-        font-size: 250%;
+        font-size: 3rem;
+        color: black;
         @include for-mobile {
           margin: 0;
         }
@@ -97,16 +148,15 @@
       h2 {
         margin-top: 20px;
         margin-bottom: 30px;
-        font-weight: lighter;
-        color: $primary_2;
+        color: $ocean_3;
       }
       #heroButton {
         height: 60px;
         width: 150px;
         font-size: 20px;
-        border-radius: 10px;
+        border-radius: 6px;
         color: white;
-        background-color: $primary_1;
+        background: linear-gradient(to top right, $sketch_1 0%, $sketch_2 100%);
         border-style: none;
         cursor: pointer;
       }
@@ -120,50 +170,57 @@
         width: 100%;
       }
       #heroImage {
-        height: 350px;
         box-shadow: 0 3px 10px grey;
-        @include for-mobile {
-          width: 100%;
-          height: auto;
-        }
+        width: 100%;
+        height: auto;
       }
     }
   }
 
-  #logos {
-    width: $section-width;
-    margin: 0 auto;
-    border-top: 1px solid lightgrey;
-    border-bottom: 1px solid lightgrey;
-    padding-top: 10px;
-    padding-bottom: 10px;
-    @extend %flex;
-    #logosContainer {
-      @extend %space-between;
-      width: 80%;
-      @include for-mobile {
-        width: 100%;
-        display: block;
+  #logos-section {
+    #logos-container {
+      @extend %flex;
+      @extend %container;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid lightgrey;
+      #logos {
+        @extend %space-between;
+        width: 80%;
+        @include for-mobile {
+          width: 100%;
+          display: block;
+        }
       }
     }
     .featuredLogoContainer {
       @extend %flex;
       .featuredLogo {
         width: 150px;
+        height: auto;
       }
     }
   }
 
   #benefits-section {
-    width: $section-width;
-    margin: 70px auto 70px auto;
-    border-bottom: 1px solid lightgrey;
-    .benefitRow {
-      @extend %flex;
+    margin: 70px auto 0 auto;
+    #benefitsTextContainer {
+      width: 50%;
+      margin: 0 auto;
+      text-align: center;
       margin-bottom: 70px;
-      @include for-mobile {
-        display: block;
-        margin-bottom: 0;
+    }
+    #benefits-container {
+      margin: 0 auto;
+      width: $section-width;
+      max-width: $max-section-width;
+      .benefitRow {
+        @extend %flex;
+        margin-bottom: 70px;
+        @include for-mobile {
+          display: block;
+          margin-bottom: 0;
+        }
       }
       .benefit {
         width: 80%;
@@ -175,7 +232,7 @@
       }
       .fa {
         color: white;
-        background-color: $primary_1;
+        background: linear-gradient(to top right, $sketch_1 0%, $sketch_2 100%);
         padding: 12px;
         border-radius: 8px;
       }
@@ -183,229 +240,94 @@
         margin: 0;
         font-weight: normal;
         line-height: 150%;
-        color: $primary_2;
-      }
-    }
-  }
-
-  #video-section {
-    position: relative;
-    padding-bottom: 70px;
-    .shape {
-      position: absolute;
-      z-index: -1;
-      width: 80px;
-    }
-    #shape1 {
-      top: 25%;
-      left: 17%;
-      @include for-mobile {
-        top: 40%;
-        left: 0%;
-      }
-    }
-    #shape2 {
-      top: 80%;
-      right: 15%;
-      -webkit-transform: rotate(45deg);
-      -moz-transform: rotate(45deg);
-      -ms-transform: rotate(45deg);
-      -o-transform: rotate(45deg);
-      transform: rotate(45deg);
-      @include for-mobile {
-        top: 80%;
-        right: 5%;
-      }
-    }
-    #shape3 {
-      top: 80%;
-      left: 10%;
-      -webkit-transform: rotate(100deg);
-      -moz-transform: rotate(100deg);
-      -ms-transform: rotate(100deg);
-      -o-transform: rotate(100deg);
-      transform: rotate(100deg);
-      @include for-mobile {
-        display: none;
-      }
-    }
-    #shape4 {
-      top: 40%;
-      right: 10%;
-      @include for-mobile {
-        display: none;
-      }
-    }
-    #videoTextContainer {
-      width: 50%;
-      margin: 0 auto;
-      text-align: center;
-      margin-bottom: 70px;
-      h2 {
-        color: $primary_2;
-      }
-      @include for-mobile {
-        width: 100%;
-      }
-    }
-
-    #videoContainer {
-      @extend %flex;
-      background-color: rgb(230, 230, 230);
-      border: 5px solid $primary_1;
-      border-radius: 20px;
-      width: 60%;
-      height: 400px;
-      margin: 0 auto;
-      @include for-mobile {
-        width: 90%;
-        height: 250px;
-      }
-      #overlay {
-        position: fixed; /* Sit on top of the page content */
-        width: 100%; /* Full width (cover the whole page) */
-        height: 100%; /* Full height (cover the whole page) */
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: rgba(0, 0, 0, 0.8);
-        z-index: 2;
-        iframe {
-          width: 60%;
-          height: 500px;
-          position: fixed; /* or absolute */
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
-          border: none;
-          @include for-mobile {
-            width: 90%;
-            height: 250px;
-          }
-        }
-      }
-
-      #circle {
-        @extend %flex;
-        cursor: pointer;
-        width: 80px;
-        height: 80px;
-        border-radius: 100px;
-        border: 5px solid white;
-        i {
-          color: white;
-        }
+        color: $ocean_3;
       }
     }
   }
 
   #features-section {
-    border-top: 1px solid lightgrey;
-    border-bottom: 1px solid lightgrey;
     padding-top: 50px;
-    padding-bottom: 50px;
-    width: $section-width;
-    margin: 0 auto;
-    #featuresHeader,
-    #featuresSubheader {
-      text-align: center;
-      width: 50%;
-      margin-left: auto;
-      margin-right: auto;
-      @include for-mobile {
-        width: 100%;
-      }
-    }
-    #featuresSubheader {
-      color: $primary_2;
-      margin-bottom: 100px;
-    }
-    .feature {
-      @extend %space-between;
-      margin-bottom: 80px;
-      @include for-mobile {
-        flex-direction: column;
-        margin-bottom: 70px;
-      }
-      .left,
-      .right {
+    #features-container {
+      @extend %container;
+      #featuresHeader,
+      #featuresSubheader {
+        text-align: center;
         width: 50%;
-        height: auto;
-        @include for-mobile {
-          width: 100%;
-        }
-      }
-
-      .left .featureText {
-        margin-right: auto;
-      }
-      .right .featureText {
         margin-left: auto;
+        margin-right: auto;
         @include for-mobile {
-          margin-left: 0;
-          margin-right: auto;
+          width: 100%;
         }
       }
-      .featureImageContainer {
-        height: auto;
-        position: relative;
+      #featuresSubheader {
+        color: $ocean_3;
+        margin-bottom: 50px;
+      }
+      .feature {
+        @extend %space-between;
+        margin-bottom: 80px;
         @include for-mobile {
-          order: 1;
+          flex-direction: column;
+          margin-bottom: 70px;
         }
-        #featureBg1,
-        #featureBg2,
-        #featureBg3 {
-          position: absolute;
-          top: 10px;
-          left: 10px;
-          width: 100%;
-          height: 100%;
-          background-color: rgba(221, 98, 129, 0.5);
-          z-index: -1;
-        }
-        #featureBg1 {
-          top: -10px;
-          right: -10px;
-        }
-        #featureBg2 {
-          top: -10px;
-          left: -10px;
-        }
-        #featureBg3 {
-          top: 10px;
-          left: 10px;
-        }
-        .featureImage {
+        .left,
+        .right {
+          width: 50%;
           height: auto;
-          width: 100%;
-          box-shadow: 0 3px 10px grey;
-          z-index: 1;
-        }
-      }
-
-      .featureTextContainer {
-        @include for-mobile {
-          order: 2;
-        }
-        .featureText {
-          width: 90%;
-          h3 {
-            color: $primary_2;
-            line-height: 150%;
-            font-weight: normal;
+          @include for-mobile {
+            width: 100%;
           }
         }
-      }
 
-      .ctaButton {
-        padding: 15px;
-        font-size: 1.1rem;
-        border-radius: 6px;
-        color: white;
-        background-color: $primary_1;
-        border-style: none;
-        cursor: pointer;
+        .left .featureText {
+          margin-right: auto;
+        }
+        .right .featureText {
+          margin-left: auto;
+          @include for-mobile {
+            margin-left: 0;
+            margin-right: auto;
+          }
+        }
+        .featureImageContainer {
+          height: auto;
+          position: relative;
+          @include for-mobile {
+            order: 1;
+          }
+          .featureImage {
+            height: auto;
+            width: 100%;
+          }
+        }
+
+        .featureTextContainer {
+          @include for-mobile {
+            order: 2;
+          }
+          .featureText {
+            width: 90%;
+            h3 {
+              color: $ocean_3;
+              line-height: 150%;
+              font-weight: normal;
+            }
+          }
+        }
+
+        .ctaButton {
+          padding: 15px;
+          font-size: 1.1rem;
+          border-radius: 6px;
+          color: white;
+          background: linear-gradient(
+            to top right,
+            $sketch_1 0%,
+            $sketch_2 100%
+          );
+          border-style: none;
+          cursor: pointer;
+        }
       }
     }
   }
@@ -413,9 +335,8 @@
   #pricing-section {
     padding-top: 70px;
     padding-bottom: 70px;
-    #pricingContainer {
-      width: $section-width;
-      margin: 0 auto;
+    #pricing-container {
+      @extend %container;
       #pricingHeader,
       #pricingSubheader {
         text-align: center;
@@ -426,12 +347,50 @@
           width: 100%;
         }
       }
-      #pricingSubheader {
-        color: $primary_2;
+      #switch {
+        @extend %flex;
+        color: $ocean_3;
+        #toggle {
+          margin-right: 10px;
+          margin-left: 10px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          width: 62px;
+          height: 32px;
+          display: inline-block;
+          position: relative;
+          border-radius: 50px;
+          overflow: hidden;
+          cursor: pointer;
+          background-color: $ocean_3;
+          transition: background-color ease 0.3s;
+        }
+
+        #toggle:before {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 28px;
+          height: 28px;
+          background: #fff;
+          left: 2px;
+          top: 2px;
+          border-radius: 50%;
+          transition: all cubic-bezier(0.3, 1.5, 0.7, 1) 0.3s;
+        }
+
+        #toggle:checked {
+          background-color: $sketch_1;
+        }
+
+        #toggle:checked:before {
+          left: 32px;
+        }
       }
       #plans {
         @extend %space-between;
-        margin-top: 80px;
+        margin-top: 40px;
         @include for-mobile {
           display: block;
         }
@@ -439,15 +398,18 @@
           background-color: white;
           box-shadow: 0 3px 10px lightgrey;
           padding: 20px;
-          width: 350px;
+          width: 30%;
           border-radius: 8px;
-          border-top: 3px solid $primary_1;
+          border-top: 3px solid $sketch_1;
           @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
           }
-          .price {
+          .planHeader {
             border-bottom: 1px solid lightgrey;
+            .billing {
+              color: $ocean_3;
+            }
           }
           .planFeatures {
             margin-top: 10px;
@@ -458,20 +420,20 @@
                 margin-right: 20px;
               }
               .fa-check {
-                color: #4bb543;
+                color: $sketch_1;
               }
             }
             .unavailable {
-              color: $primary_2;
+              color: $ocean_3;
               opacity: 0.3;
             }
           }
           .pricing-ctaButton {
             @extend %flex;
             width: 100%;
-            height: 40px;
+            height: 50px;
             margin-top: 10px;
-            background-color: $primary_1;
+            background-color: $sketch_1;
             border: none;
             cursor: pointer;
             border-radius: 5px;
@@ -486,21 +448,20 @@
   #testimonials-section {
     padding-top: 70px;
     padding-bottom: 70px;
-    #testimonialsContainer {
-      width: $section-width;
-      margin: 0 auto;
+    // background-image: url("/client/public/ocean/bgTestimonial.png");
+    @extend %bg-rules;
+    #testimonials-container {
+      @extend %container;
       #testimonialsHeader,
       #testimonialsSubheader {
         text-align: center;
+        color: white;
         width: 50%;
         margin-left: auto;
         margin-right: auto;
         @include for-mobile {
-          width: 100%;
+          width: 80%;
         }
-      }
-      #testimonialsSubheader {
-        color: $primary_2;
       }
       #testimonials {
         @extend %space-between;
@@ -510,12 +471,11 @@
         }
         .testimonial {
           background-color: white;
-          box-shadow: 0 3px 10px lightgrey;
           padding: 20px;
-          width: 350px;
+          width: 30%;
           text-align: center;
           border-radius: 8px;
-          border-bottom: 3px solid $primary_1;
+          border-bottom: 3px solid $sketch_1;
           @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -535,10 +495,10 @@
           }
           .testimonialText {
             border-bottom: 1px solid lightgrey;
+            color: $ocean_3;
             margin: 0;
             padding-bottom: 30px;
-            font-weight: lighter;
-            color: $primary_2;
+            color: $ocean_3;
           }
           .testimonialName {
             padding-top: 20px;
@@ -546,7 +506,7 @@
               margin: 0;
             }
             .company {
-              color: $primary_1;
+              color: $sketch_1;
             }
           }
         }
@@ -555,74 +515,71 @@
   }
 
   #CTA-section {
-    @extend %flex;
-    width: $section-width;
-    margin: 0 auto;
-    height: 200px;
-    background-color: $primary_1;
-    border-radius: 8px;
-    background: url("/client/public/ocean/bgCTA.png"), rgba(221, 98, 129, 0.5);
-    background-repeat: no-repeat;
-    background-size: cover;
-    -webkit-background-size: cover;
-    -moz-background-size: cover;
-    -o-background-size: cover;
-    #ctaContainer {
+    #CTA-container {
       @extend %space-between;
-      width: 80%;
-      margin: 0 auto;
+      @extend %container;
+      background-color: $sketch_1;
+      // background: url("/client/public/ocean/bgCTA.png"), $sketch_1;
+      height: 200px;
+      border-radius: 8px;
+      padding-left: 100px;
+      padding-right: 100px;
       @include for-mobile {
-        width: 100%;
-        display: block;
         text-align: center;
-        padding-bottom: 20px;
+        display: block;
+        padding-top: 10px;
+        padding-left: 0;
+        padding-right: 0;
       }
     }
     #ctaText {
       color: white;
     }
     #ctaButton {
-      height: 60px;
-      width: 150px;
-      font-size: 20px;
-      border-radius: 10px;
-      color: $primary_1;
+      font-size: 1.2rem;
+      padding: 1.2rem;
+      border-radius: 6px;
+      color: $sketch_1;
       background-color: white;
       border-style: none;
       cursor: pointer;
     }
   }
 
-  #footer {
+  #footer-section {
     height: 200px;
-    width: $section-width;
-    margin: 0 auto;
     @extend %flex;
-    .footerRows {
-      width: 100%;
+    @include for-mobile {
+      height: 100px;
     }
-    .footerRow {
-      @extend %space-between;
-      margin-bottom: 10px;
-      color: grey;
-      a {
-        margin-left: 40px;
+    #footer-container {
+      @extend %container;
+      .footerRows {
+        width: 100%;
+      }
+      .footerRow {
+        @extend %space-between;
+        margin-bottom: 10px;
+        color: grey;
+        span {
+          margin-left: 40px;
+          cursor: pointer;
+        }
+        .logo {
+          height: 30px;
+          width: 30px;
+          cursor: pointer;
+        }
+      }
+      .fa {
+        color: $sketch_1;
+        margin-left: 20px;
         cursor: pointer;
       }
-    }
-    .fa {
-      color: $primary_1;
-      margin-left: 20px;
-      cursor: pointer;
-    }
-    .logo {
-      width: 30px;
-      height: 30px;
-      margin-right: 0.5rem;
-    }
-    #footerRow2 {
-      @include for-mobile {
-        display: none;
+      #footerRow2 {
+        @include for-mobile {
+          display: none;
+        }
       }
     }
   }

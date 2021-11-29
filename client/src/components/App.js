@@ -38,7 +38,22 @@ const App = () => {
             }
           />
 
-          <Route path="/sketch" render={() => <Sketch title="Sketch" />} />
+          <Route path="/sketch" element={<Sketch />} />
+          <Route
+            path="/demo/sketch"
+            element={
+              <>
+                <Navbar theme="sketch" resizer={true} resize={handleResize} />
+                <div id="iframe-bg"></div>
+                <iframe
+                  id="iframe"
+                  className={desktopMode ? null : "mobile-iframe"}
+                  src="/sketch"
+                  title="Sketch Theme"
+                />
+              </>
+            }
+          />
         </Routes>
       </main>
     </Router>

@@ -73,6 +73,46 @@ const Landing = () => {
               </Link>
               <div id="paypalButtons">
                 <PaypalButton
+                  theme="Ocean"
+                  handleOpen={handleOpen}
+                  handlePaid={handlePaid}
+                  handleError={handleError}
+                  handleClose={handleClose}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="themeContainer">
+            <div className="themeImageContainer">
+              <img className="themeImage" src={themeOcean} loading="lazy"></img>
+              <div className="buttons">
+                <Link className="demoButton" to="/demo/sketch" target="_blank">
+                  Demo
+                </Link>
+                <div id="paypalButtons">
+                  <PaypalButton
+                    theme="Sketch"
+                    handleOpen={handleOpen}
+                    handlePaid={handlePaid}
+                    handleError={handleError}
+                    handleClose={handleClose}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="themeInfo">
+              <div className="themeHeader">
+                <span className="themeName">Sketch</span>
+                <span className="themePrice">$29</span>
+              </div>
+            </div>
+            <div className="mobileButtons">
+              <Link className="demoButton" to="/demo/sketch" target="_blank">
+                View Demo
+              </Link>
+              <div id="paypalButtons">
+                <PaypalButton
                   theme="Sketch"
                   handleOpen={handleOpen}
                   handlePaid={handlePaid}
