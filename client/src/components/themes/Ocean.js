@@ -19,13 +19,6 @@ const Ocean = (props) => {
   let [overlay, setOverlay] = useState(false);
   let [monthlyPricing, setMonthlyPricing] = useState(true);
 
-  useEffect(() => {
-    document.title = props.title;
-    return () => {
-      window.scrollTo(0, 0);
-    };
-  }, []);
-
   let handleOverlay = () => {
     let video = document.querySelector("iframe");
     if (overlay) {

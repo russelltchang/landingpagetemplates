@@ -6,14 +6,13 @@
     position: absolute;
     top: 0;
     background-color: rgba(255, 255, 255, 0);
-    height: 70px;
     @include for-big-desktop-up {
       height: 100px;
     }
     #nav-container {
       @extend %space-between;
       @extend %container;
-      height: 100%;
+      height: 90px;
       a {
         @extend %flex;
         cursor: pointer;
@@ -49,7 +48,7 @@
         top: 0;
         right: 0;
         z-index: 1;
-        background-color: $fire_1;
+        background-color: $ocean_1;
         #closeButtonContainer {
           @extend %container;
           @extend %flex;
@@ -83,7 +82,7 @@
         }
         #signUpLink {
           color: white;
-          background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+          background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
           padding: 0.75rem;
           border-radius: 8px;
         }
@@ -91,7 +90,7 @@
           color: black;
           padding: 0.75rem;
           @include for-mobile {
-            color: $fire_1;
+            color: $ocean_1;
           }
         }
       }
@@ -103,7 +102,7 @@
     @extend %bg-rules;
     padding-bottom: 100px;
     padding-top: 150px;
-    // background-color: $fire_4;
+    // background-color: $ocean_4;
     background-image: url("/client/public/ocean/bgHero.png");
     @include for-mobile {
       display: block;
@@ -146,7 +145,7 @@
       h2 {
         margin-top: 20px;
         margin-bottom: 30px;
-        color: $fire_3;
+        color: $ocean_3;
       }
       #heroButton {
         height: 60px;
@@ -154,7 +153,7 @@
         font-size: 20px;
         border-radius: 6px;
         color: white;
-        background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+        background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
         border-style: none;
         cursor: pointer;
       }
@@ -230,7 +229,7 @@
       }
       .fa {
         color: white;
-        background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+        background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
         padding: 12px;
         border-radius: 8px;
       }
@@ -238,7 +237,7 @@
         margin: 0;
         font-weight: normal;
         line-height: 150%;
-        color: $fire_3;
+        color: $ocean_3;
       }
     }
   }
@@ -264,7 +263,7 @@
       z-index: 100;
       position: relative;
       background-color: rgb(236, 236, 236);
-      border: 5px solid $fire_1;
+      border: 5px solid $ocean_1;
       border-radius: 20px;
       width: 60%;
       height: 400px;
@@ -310,7 +309,7 @@
         width: 80px;
         height: 80px;
         border-radius: 100px;
-        background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+        background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
         animation: pulse 2s infinite;
         i {
           color: white;
@@ -341,7 +340,7 @@
         }
       }
       #featuresSubheader {
-        color: $fire_3;
+        color: $ocean_3;
         margin-bottom: 50px;
       }
       .feature {
@@ -389,7 +388,7 @@
           .featureText {
             width: 90%;
             h3 {
-              color: $fire_3;
+              color: $ocean_3;
               line-height: 150%;
               font-weight: normal;
             }
@@ -401,7 +400,7 @@
           font-size: 1.1rem;
           border-radius: 6px;
           color: white;
-          background: linear-gradient(to top right, $fire_1 0%, $fire_2 100%);
+          background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
           border-style: none;
           cursor: pointer;
         }
@@ -426,7 +425,7 @@
       }
       #switch {
         @extend %flex;
-        color: $fire_3;
+        color: $ocean_3;
         #toggle {
           margin-right: 10px;
           margin-left: 10px;
@@ -440,7 +439,7 @@
           border-radius: 50px;
           overflow: hidden;
           cursor: pointer;
-          background-color: $fire_3;
+          background-color: $ocean_3;
           transition: background-color ease 0.3s;
         }
 
@@ -458,7 +457,7 @@
         }
 
         #toggle:checked {
-          background-color: $fire_1;
+          background-color: $ocean_1;
         }
 
         #toggle:checked:before {
@@ -477,7 +476,7 @@
           padding: 20px;
           width: 30%;
           border-radius: 8px;
-          border-top: 3px solid $fire_1;
+          border-top: 3px solid $ocean_1;
           @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -485,7 +484,7 @@
           .planHeader {
             border-bottom: 1px solid lightgrey;
             .billing {
-              color: $fire_3;
+              color: $ocean_3;
             }
           }
           .planFeatures {
@@ -497,11 +496,11 @@
                 margin-right: 20px;
               }
               .fa-check {
-                color: $fire_1;
+                color: $ocean_1;
               }
             }
             .unavailable {
-              color: $fire_3;
+              color: $ocean_3;
               opacity: 0.3;
             }
           }
@@ -510,7 +509,7 @@
             width: 100%;
             height: 50px;
             margin-top: 10px;
-            background-color: $fire_1;
+            background-color: $ocean_1;
             border: none;
             cursor: pointer;
             border-radius: 5px;
@@ -552,7 +551,7 @@
           width: 30%;
           text-align: center;
           border-radius: 8px;
-          border-bottom: 3px solid $fire_1;
+          border-bottom: 3px solid $ocean_1;
           @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -572,10 +571,10 @@
           }
           .testimonialText {
             border-bottom: 1px solid lightgrey;
-            color: $fire_3;
+            color: $ocean_3;
             margin: 0;
             padding-bottom: 30px;
-            color: $fire_3;
+            color: $ocean_3;
           }
           .testimonialName {
             padding-top: 20px;
@@ -583,7 +582,7 @@
               margin: 0;
             }
             .company {
-              color: $fire_1;
+              color: $ocean_1;
             }
           }
         }
@@ -595,7 +594,7 @@
     #CTA-container {
       @extend %space-between;
       @extend %container;
-      background: url("/client/public/ocean/bgCTA.png"), $fire_1;
+      background: url("/client/public/ocean/bgCTA.png"), $ocean_1;
       height: 200px;
       border-radius: 8px;
       padding-left: 100px;
@@ -615,7 +614,7 @@
       font-size: 1.2rem;
       padding: 1.2rem;
       border-radius: 6px;
-      color: $fire_1;
+      color: $ocean_1;
       background-color: white;
       border-style: none;
       cursor: pointer;
@@ -648,7 +647,7 @@
         }
       }
       .fa {
-        color: $fire_1;
+        color: $ocean_1;
         margin-left: 20px;
         cursor: pointer;
       }

@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "/client/public/app/logo.png";
-import hero from "/client/public/app/hero.png";
 import themeOcean from "/client/public/app/themeOcean.png";
 import PaypalButton from "./PaypalButton";
 import ResultModal from "./Modal";
@@ -53,7 +52,7 @@ const Landing = () => {
                 </Link>
                 <div id="paypalButtons">
                   <PaypalButton
-                    theme="Fire"
+                    theme="Ocean"
                     handleOpen={handleOpen}
                     handlePaid={handlePaid}
                     handleError={handleError}

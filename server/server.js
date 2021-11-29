@@ -8,7 +8,6 @@ var helmet = require("helmet");
 var compression = require("compression");
 var mongoose = require("mongoose");
 var port = process.env.PORT || 3000;
-var passport = require("passport");
 
 var app = express();
 app.use(express.static(path.resolve(__dirname, "../dist")));
@@ -32,7 +31,6 @@ mongoose
   })
   .then(() => console.log("DB Connected!"));
 
-app.use(require("./routes/auth.js"));
 app.use(require("./routes/paypal.js"));
 
 app.get("/", (req, res) => {
