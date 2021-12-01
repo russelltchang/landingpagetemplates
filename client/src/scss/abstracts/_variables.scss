@@ -1,13 +1,18 @@
+/* Main landing page */
 $primary_1: #3d3e7a;
 $primary_2: rgb(97, 96, 96);
+
+/* for all themes */
+$section-width: 90%;
+$max-section-width: 80rem;
+$section-padding: 70px;
+$grey_1: rgb(173, 173, 173);
 
 /* ocean */
 $ocean_1: rgb(63, 96, 204); /* #3F60CC */
 $ocean_2: rgb(51, 204, 255); /* #33ccff */
 $ocean_3: rgb(173, 173, 173);
 $ocean_4: rgb(8, 14, 34); /* #080E22 */
-$section-width: 90%;
-$max-section-width: 80rem;
 
 /* sketch */
 $sketch_1: rgb(61, 85, 12); /* #3d550c */

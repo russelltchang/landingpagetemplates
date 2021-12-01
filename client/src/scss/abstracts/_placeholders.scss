@@ -23,3 +23,8 @@
   width: $section-width;
   max-width: $max-section-width;
 }
+
+%section-padding {
+  padding-top: $section-padding;
+  padding-bottom: $section-padding;
+}

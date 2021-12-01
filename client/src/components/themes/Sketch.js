@@ -159,7 +159,7 @@ const Sketch = (props) => {
                 <h4 className="benefitContent">
                   Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                   deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                  deloremorem ipmsum delorem lorem
+                  deloremorem ipmsum delorem lorem ipmsum delorem lorem
                 </h4>
               </div>
             </div>
@@ -170,7 +170,7 @@ const Sketch = (props) => {
                 <h4 className="benefitContent">
                   Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                   deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                  deloremorem ipmsum delorem lorem
+                  deloremorem ipmsum delorem lorem ipmsum delorem lorem
                 </h4>
               </div>
             </div>
@@ -181,7 +181,7 @@ const Sketch = (props) => {
                 <h4 className="benefitContent">
                   Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                   deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                  deloremorem ipmsum delorem lorem
+                  deloremorem ipmsum delorem lorem ipmsum delorem lorem
                 </h4>
               </div>
             </div>
@@ -197,7 +197,7 @@ const Sketch = (props) => {
                 <h4 className="benefitContent">
                   Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                   deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                  deloremorem ipmsum delorem lorem
+                  deloremorem ipmsum delorem lorem ipmsum delorem lorem
                 </h4>
               </div>
             </div>
@@ -208,7 +208,7 @@ const Sketch = (props) => {
                 <h4 className="benefitContent">
                   Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                   deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                  deloremorem ipmsum delorem lorem
+                  deloremorem ipmsum delorem lorem ipmsum delorem lorem
                 </h4>
               </div>
             </div>
@@ -219,7 +219,7 @@ const Sketch = (props) => {
                 <h4 className="benefitContent">
                   Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                   deloremorem ipmsum deloremorem ipmsum deloremorem ipmsum
-                  deloremorem ipmsum delorem lorem
+                  deloremorem ipmsum delorem lorem ipmsum delorem lorem
                 </h4>
               </div>
             </div>
