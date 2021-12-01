@@ -2,17 +2,19 @@ import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
-import logo from "/client/public/ocean/logo.png";
-import hero from "/client/public/ocean/hero.png";
-import feature from "/client/public/ocean/feature.png";
-import person1 from "/client/public/ocean/person1.png";
-import person2 from "/client/public/ocean/person2.png";
-import person3 from "/client/public/ocean/person3.png";
-import featuredLogo1 from "/client/public/ocean/featuredLogo1.png";
-import featuredLogo2 from "/client/public/ocean/featuredLogo2.png";
-import featuredLogo3 from "/client/public/ocean/featuredLogo3.png";
-import featuredLogo4 from "/client/public/ocean/featuredLogo4.png";
-import featuredLogo5 from "/client/public/ocean/featuredLogo5.png";
+import logo from "/client/public/sketch/logo.png";
+import hero from "/client/public/sketch/hero.png";
+import feature1 from "/client/public/sketch/feature1.png";
+import feature2 from "/client/public/sketch/feature2.png";
+import feature3 from "/client/public/sketch/feature3.png";
+import person1 from "/client/public/sketch/person1.png";
+import person2 from "/client/public/sketch/person2.png";
+import person3 from "/client/public/sketch/person3.png";
+import featuredLogo1 from "/client/public/sketch/featuredLogo1.png";
+import featuredLogo2 from "/client/public/sketch/featuredLogo2.png";
+import featuredLogo3 from "/client/public/sketch/featuredLogo3.png";
+import featuredLogo4 from "/client/public/sketch/featuredLogo4.png";
+import featuredLogo5 from "/client/public/sketch/featuredLogo5.png";
 
 const Sketch = (props) => {
   let [sidenav, setSidenav] = useState(false);
@@ -66,6 +68,10 @@ const Sketch = (props) => {
     triggerOnce: true,
     threshold: 0,
   });
+  const [ref10, inView10] = useInView({
+    triggerOnce: true,
+    threshold: 0,
+  });
 
   return (
     <div id="sketch">
@@ -116,7 +122,9 @@ const Sketch = (props) => {
         <div className="container">
           <div id="left">
             <div id="heroText">
-              <h1>Landing page for your website</h1>
+              <h1 ref={ref} className={inView ? "fadeUp" : "invisible"}>
+                Landing page for your website
+              </h1>
               <h2>
                 Lorem ipmsum delorem lorem orem ipmsum deloremorem ipmsum
                 deloremorem ipmsum deloremorem ipmsum lorem orem
@@ -128,8 +136,8 @@ const Sketch = (props) => {
             <img
               id="heroImage"
               alt="Hero Image"
-              ref={ref}
-              className={inView ? "fadeUp" : "invisible"}
+              ref={ref2}
+              className={inView2 ? "fadeUp" : "invisible"}
               src={hero}
             ></img>
           </div>
@@ -138,6 +146,8 @@ const Sketch = (props) => {
 
       <div id="benefits-section">
         <div id="benefits-container">
+          <h1 id="benefitsHeader">Benefits</h1>
+          <h2 id="benefitsSubheader">See all the SaaS product benefits</h2>
           <div
             className={"benefitRow " + (inView3 ? "fadeUp" : "invisible")}
             ref={ref3}
@@ -219,10 +229,8 @@ const Sketch = (props) => {
 
       <div id="features-section">
         <div id="features-container">
-          <h1 id="featuresHeader">Something for everyone</h1>
-          <h2 id="featuresSubheader">
-            See all the different features on offer
-          </h2>
+          <h1 id="featuresHeader">Features</h1>
+          <h2 id="featuresSubheader">See all the different features</h2>
           <div className="feature">
             <div className="left featureTextContainer">
               <div className="featureText">
@@ -245,7 +253,7 @@ const Sketch = (props) => {
               <img
                 className="featureImage"
                 alt="Feature Image"
-                src={feature}
+                src={feature1}
                 loading="lazy"
               ></img>
             </div>
@@ -261,7 +269,7 @@ const Sketch = (props) => {
               <img
                 className="featureImage"
                 alt="Feature Image"
-                src={feature}
+                src={feature2}
                 loading="lazy"
               ></img>
             </div>
@@ -299,9 +307,43 @@ const Sketch = (props) => {
               <img
                 className="featureImage"
                 alt="Feature Image"
-                src={feature}
+                src={feature3}
                 loading="lazy"
               ></img>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="team-section">
+        <div id="team-container">
+          <h1 id="teamHeader">Team</h1>
+          <h2 id="teamSubheader">Meet our team of experts</h2>
+          <div
+            id="teamMembers"
+            ref={ref8}
+            className={inView8 ? "fadeUp" : "invisible"}
+          >
+            <div className="teamMember">
+              <img alt="Avatar" src={person1} loading="lazy"></img>
+              <div className="teamMemberInfo">
+                <p>Tarah Jordan</p>
+                <p className="position">Founder</p>
+              </div>
+            </div>
+            <div className="teamMember">
+              <img alt="Avatar" src={person2} loading="lazy"></img>
+              <div className="teamMemberInfo">
+                <p>Tarah Jordan</p>
+                <p className="position">Developer</p>
+              </div>
+            </div>
+            <div className="teamMember">
+              <img alt="Avatar" src={person3} loading="lazy"></img>
+              <div className="teamMemberInfo">
+                <p>Tarah Jordan</p>
+                <p className="position">Designer</p>
+              </div>
             </div>
           </div>
         </div>
@@ -316,82 +358,158 @@ const Sketch = (props) => {
             ref={ref9}
             className={inView9 ? "fadeUp" : "invisible"}
           >
-            <div className="testimonial">
-              <img
-                className="testimonialImage"
-                alt="Avatar"
-                src={person1}
-                loading="lazy"
-              ></img>
-              <div className="stars">
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
+            <div className="testimonial-column">
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person1}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor. Voluptate exercitation incididunt
+                    aliquip deserunt reprehenderit elit. Laborum magna nulla
+                    duis ullamco cillum dolor.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Marketing @ Lorem</p>
+                  </div>
+                </div>
               </div>
-              <h3 className="testimonialText">
-                "Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
-                ullamco cillum dolor. Voluptate exercitation incididunt aliquip
-                deserunt reprehenderit elit laborum. Elit aute irure tempor
-                cupidatat incididunt sint deserunt ut voluptate aute id deserunt
-                ipsum lorem incidunt nisi."
-              </h3>
-              <div className="testimonialName">
-                <p>Tarah Jordan</p>
-                <p className="company">Founder @ Lorem</p>
-              </div>
-            </div>
-            <div className="testimonial">
-              <img
-                className="testimonialImage"
-                alt="Avatar"
-                src={person2}
-                loading="lazy"
-              ></img>
-              <div className="stars">
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-              </div>
-              <h3 className="testimonialText">
-                "Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
-                ullamco cillum dolor. Voluptate exercitation incididunt aliquip
-                deserunt reprehenderit elit laborum. Elit aute irure tempor
-                cupidatat incididunt sint deserunt ut voluptate aute id deserunt
-                ipsum lorem incidunt nisi."
-              </h3>
-              <div className="testimonialName">
-                <p>Kenneth Gliddon</p>
-                <p className="company">Designer @ Lorem</p>
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person2}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor. Voluptate exercitation incididunt
+                    aliquip elit. Laborum magna nulla duis ullamco cillum dolor.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Designer @ Lorem</p>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="testimonial">
-              <img
-                className="testimonialImage"
-                alt="Avatar"
-                src={person3}
-                loading="lazy"
-              ></img>
-              <div className="stars">
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
-                <i className="fa fa-star" aria-hidden="true"></i>
+            <div className="testimonial-column">
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person3}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Developer @ Lorem</p>
+                  </div>
+                </div>
               </div>
-              <h3 className="testimonialText">
-                "Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
-                ullamco cillum dolor. Voluptate exercitation incididunt aliquip
-                deserunt reprehenderit elit laborum. Elit aute irure tempor
-                cupidatat incididunt sint deserunt ut voluptate aute id deserunt
-                ipsum lorem incidunt nisi."
-              </h3>
-              <div className="testimonialName">
-                <p>Joseph Eaton</p>
-                <p className="company">Marketing @ Lorem</p>
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person1}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor. Voluptate exercitation incididunt
+                    aliquip deserunt reprehenderit elit.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Founder @ Lorem</p>
+                  </div>
+                </div>
+              </div>
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person2}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor. Voluptate exercitation incididunt
+                    aliquip deserunt reprehenderit elit.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Support @ Lorem</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="testimonial-column">
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person2}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor. Voluptate exercitation incididunt
+                    aliquip deserunt aliquip voluptate reprehenderit elit.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Engineer @ Lorem</p>
+                  </div>
+                </div>
+              </div>
+              <div className="testimonial">
+                <div className="testimonialImageWrapper">
+                  <img
+                    className="testimonialImage"
+                    alt="Avatar"
+                    src={person3}
+                    loading="lazy"
+                  ></img>
+                </div>
+                <div className="testimonialTextWrapper">
+                  <h3 className="testimonialText">
+                    Nulla Lorem mollit cupidatat irure. Laborum magna nulla duis
+                    ullamco cillum dolor. Voluptate exercitation incididunt
+                    aliquip deserunt reprehenderit elit. Laborum magna nulla
+                    duis ullamco cillum dolor.
+                  </h3>
+                  <div className="testimonialName">
+                    <p>Tarah Jordan</p>
+                    <p className="company">Analyst @ Lorem</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -401,6 +519,7 @@ const Sketch = (props) => {
       <div id="pricing-section">
         <div id="pricing-container">
           <h1 id="pricingHeader">Pricing</h1>
+          <h2 id="pricingSubheader">Simple, easy to understand pricing</h2>
           <div id="switch">
             <p>Monthly</p>
             <input id="toggle" type="checkbox" onChange={handleToggleChange} />
@@ -409,8 +528,8 @@ const Sketch = (props) => {
 
           <div
             id="plans"
-            ref={ref8}
-            className={inView8 ? "fadeUp" : "invisible"}
+            ref={ref10}
+            className={inView10 ? "fadeUp" : "invisible"}
           >
             <div className="plan">
               <div className="planHeader">
@@ -433,14 +552,6 @@ const Sketch = (props) => {
                 </div>
                 <div className="planFeature">
                   <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
                   <span>Lorem ipsum delorem lorem</span>
                 </div>
                 <div className="planFeature unavailable">
@@ -487,14 +598,6 @@ const Sketch = (props) => {
                   <i className="fa fa-times" aria-hidden="true"></i>
                   <span>Lorem ipsum delorem lorem</span>
                 </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature unavailable">
-                  <i className="fa fa-times" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
               </div>
               <button className="pricing-ctaButton">
                 <p>GET STARTED</p>
@@ -531,14 +634,6 @@ const Sketch = (props) => {
                   <i className="fa fa-check" aria-hidden="true"></i>
                   <span>Lorem ipsum delorem lorem</span>
                 </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
-                <div className="planFeature">
-                  <i className="fa fa-check" aria-hidden="true"></i>
-                  <span>Lorem ipsum delorem lorem</span>
-                </div>
               </div>
               <button className="pricing-ctaButton">
                 <p>GET STARTED</p>
@@ -548,11 +643,7 @@ const Sketch = (props) => {
         </div>
       </div>
 
-      <div
-        id="logos-section"
-        ref={ref2}
-        className={inView2 ? "fadeUp" : "invisible"}
-      >
+      <div id="logos-section">
         <div id="logos-container">
           <div id="logos">
             <div className="featuredLogoContainer">
@@ -599,46 +690,55 @@ const Sketch = (props) => {
         </div>
       </div>
 
-      <div id="CTA-section">
-        <div id="CTA-container">
-          <h2 id="ctaText">
-            Find out what a landing page template can do for you
-          </h2>
-          <div>
-            <button id="ctaButton">Get Started</button>
-          </div>
-        </div>
-      </div>
       <div id="footer-section">
         <div id="footer-container">
-          <div className="footerRows">
-            <div className="footerRow" id="footerRow1">
-              <div>
-                <a href="/sketch">
-                  <img
-                    className="logo"
-                    src={logo}
-                    loading="lazy"
-                    // onClick={handleLogoClick}
-                  />
-                </a>
-              </div>
-              <div className="socials">
-                <i
-                  className="fa fa-facebook-official fa-lg"
-                  aria-hidden="true"
-                ></i>
-                <i className="fa fa-twitter fa-lg" aria-hidden="true"></i>
-                <i className="fa fa-instagram fa-lg" aria-hidden="true"></i>
-              </div>
+          <div className="footerColumn" id="footerColumn1">
+            <div>
+              <a href="/sketch">
+                <img className="logo" src={logo} loading="lazy" />
+              </a>
             </div>
-            <div className="footerRow" id="footerRow2">
-              <div>&copy; 2021 Ocean, All Rights Reserved</div>
-              <div>
-                <span>About</span>
-                <span>FAQ</span>
-                <span>Contact</span>
-              </div>
+            <div className="description">
+              Helping you increase conversions one upgrade at a time.
+            </div>
+            <div className="socials">
+              <i
+                className="fa fa-facebook-official fa-lg"
+                aria-hidden="true"
+              ></i>
+              <i className="fa fa-twitter fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-instagram fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-pinterest fa-lg" aria-hidden="true"></i>
+              <i className="fa fa-linkedin fa-lg" aria-hidden="true"></i>
+            </div>
+            <div>&copy; 2021 Sketch, All Rights Reserved</div>
+          </div>
+          <div className="footerColumn" id="footerColumn2">
+            <h3>Company</h3>
+            <div className="footerLink">About</div>
+            <div className="footerLink">Careers</div>
+            <div className="footerLink">Blog</div>
+            <div className="footerLink">Contact</div>
+          </div>
+          <div className="footerColumn" id="footerColumn3">
+            <h3>Support</h3>
+            <div className="footerLink">Guides</div>
+            <div className="footerLink">Documentation</div>
+            <div className="footerLink">Help Desk</div>
+            <div className="footerLink">Pricing</div>
+          </div>
+          <div className="footerColumn" id="footerColumn4">
+            <h3>Subscribe</h3>
+            <div>
+              A weekly newsletter of the latest updates sent to your inbox
+            </div>
+            <div>
+              <form>
+                <input required type="email" placeholder="E-mail address" />
+                <button type="submit">
+                  <i className="fa fa-arrow-right fa-lg" aria-hidden="true"></i>
+                </button>
+              </form>
             </div>
           </div>
         </div>

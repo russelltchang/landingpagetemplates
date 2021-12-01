@@ -106,7 +106,7 @@
     @extend %bg-rules;
     padding-bottom: 100px;
     padding-top: 150px;
-    // background-image: url("/client/public/ocean/bgHero.png");
+    // background-image: url("/client/public/sketch/bgHero.png");
     @include for-mobile {
       display: block;
       height: auto;
@@ -170,33 +170,7 @@
         width: 100%;
       }
       #heroImage {
-        box-shadow: 0 3px 10px grey;
         width: 100%;
-        height: auto;
-      }
-    }
-  }
-
-  #logos-section {
-    #logos-container {
-      @extend %flex;
-      @extend %container;
-      padding-top: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid lightgrey;
-      #logos {
-        @extend %space-between;
-        width: 80%;
-        @include for-mobile {
-          width: 100%;
-          display: block;
-        }
-      }
-    }
-    .featuredLogoContainer {
-      @extend %flex;
-      .featuredLogo {
-        width: 150px;
         height: auto;
       }
     }
@@ -204,16 +178,24 @@
 
   #benefits-section {
     margin: 70px auto 0 auto;
-    #benefitsTextContainer {
-      width: 50%;
-      margin: 0 auto;
-      text-align: center;
-      margin-bottom: 70px;
-    }
     #benefits-container {
       margin: 0 auto;
       width: $section-width;
       max-width: $max-section-width;
+      border-bottom: 1px solid lightgrey;
+      #benefitsHeader,
+      #benefitsSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 80%;
+        }
+      }
+      #benefitsSubheader {
+        margin-bottom: 80px;
+      }
       .benefitRow {
         @extend %flex;
         margin-bottom: 70px;
@@ -245,8 +227,60 @@
     }
   }
 
+  #team-section {
+    background-color: $sketch_2;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    #team-container {
+      @extend %container;
+      #teamHeader,
+      #teamSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #teamSubheader {
+        margin-bottom: 80px;
+      }
+      #teamMembers {
+        @extend %space-between;
+        @include for-mobile {
+          display: block;
+        }
+      }
+      .teamMember {
+        background-color: white;
+        box-shadow: 0px 5px 10px lightgrey;
+        width: 30%;
+        border-radius: 8px;
+        line-height: 1.5rem;
+        @include for-mobile {
+          width: 100%;
+          margin-bottom: 20px;
+        }
+        img {
+          width: 100%;
+          height: 300px;
+          border-top-left-radius: 8px;
+          border-top-right-radius: 8px;
+        }
+        .teamMemberInfo {
+          text-align: center;
+          padding: 10px;
+        }
+        .position {
+          color: $grey_1;
+        }
+        p {
+          margin: 0;
+        }
+      }
+    }
+  }
+
   #features-section {
-    padding-top: 50px;
+    padding-top: 70px;
     #features-container {
       @extend %container;
       #featuresHeader,
@@ -261,7 +295,7 @@
       }
       #featuresSubheader {
         color: $ocean_3;
-        margin-bottom: 50px;
+        margin-bottom: 80px;
       }
       .feature {
         @extend %space-between;
@@ -391,6 +425,7 @@
       #plans {
         @extend %space-between;
         margin-top: 40px;
+
         @include for-mobile {
           display: block;
         }
@@ -400,7 +435,6 @@
           padding: 20px;
           width: 30%;
           border-radius: 8px;
-          border-top: 3px solid $sketch_1;
           @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -448,14 +482,13 @@
   #testimonials-section {
     padding-top: 70px;
     padding-bottom: 70px;
-    // background-image: url("/client/public/ocean/bgTestimonial.png");
+    // background-image: url("/client/public/sketch/bgTestimonial.png");
     @extend %bg-rules;
     #testimonials-container {
       @extend %container;
       #testimonialsHeader,
       #testimonialsSubheader {
         text-align: center;
-        color: white;
         width: 50%;
         margin-left: auto;
         margin-right: auto;
@@ -464,122 +497,166 @@
         }
       }
       #testimonials {
-        @extend %space-between;
+        display: flex;
+        justify-content: space-between;
         margin-top: 80px;
         @include for-mobile {
           display: block;
         }
-        .testimonial {
-          background-color: white;
-          padding: 20px;
-          width: 30%;
-          text-align: center;
-          border-radius: 8px;
-          border-bottom: 3px solid $sketch_1;
+        .testimonial-column {
+          width: 33%;
           @include for-mobile {
             width: 100%;
+          }
+        }
+        .testimonial {
+          display: flex;
+          align-content: space-between;
+          background-color: rgba(61, 85, 12, 0.5);
+          padding: 20px;
+          border-radius: 8px;
+          margin-bottom: 5px;
+          @include for-mobile {
             margin-bottom: 20px;
           }
-          .testimonialImage {
-            width: 60px;
-            height: 60px;
-            border-radius: 100px;
-            margin: 0 auto;
+          .testimonialImageWrapper {
+            margin-right: 15px;
           }
-          .stars {
-            padding-top: 10px;
-            padding-bottom: 10px;
-            i {
-              color: gold;
-            }
+
+          .testimonialImage {
+            width: 50px;
+            height: 50px;
+            border-radius: 100px;
           }
           .testimonialText {
-            border-bottom: 1px solid lightgrey;
-            color: $ocean_3;
+            font-weight: lighter;
             margin: 0;
-            padding-bottom: 30px;
-            color: $ocean_3;
           }
           .testimonialName {
             padding-top: 20px;
             p {
               margin: 0;
             }
-            .company {
-              color: $sketch_1;
-            }
           }
         }
       }
     }
   }
 
-  #CTA-section {
-    #CTA-container {
-      @extend %space-between;
+  #logos-section {
+    margin-bottom: 50px;
+    #logos-container {
+      @extend %flex;
       @extend %container;
-      background-color: $sketch_1;
-      // background: url("/client/public/ocean/bgCTA.png"), $sketch_1;
-      height: 200px;
-      border-radius: 8px;
-      padding-left: 100px;
-      padding-right: 100px;
-      @include for-mobile {
-        text-align: center;
-        display: block;
-        padding-top: 10px;
-        padding-left: 0;
-        padding-right: 0;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      #logos {
+        @extend %space-between;
+        width: 80%;
+        @include for-mobile {
+          width: 100%;
+          display: block;
+        }
       }
     }
-    #ctaText {
-      color: white;
-    }
-    #ctaButton {
-      font-size: 1.2rem;
-      padding: 1.2rem;
-      border-radius: 6px;
-      color: $sketch_1;
-      background-color: white;
-      border-style: none;
-      cursor: pointer;
+    .featuredLogoContainer {
+      @extend %flex;
+      .featuredLogo {
+        width: 150px;
+        height: auto;
+      }
     }
   }
 
   #footer-section {
-    height: 200px;
+    height: 400px;
+    line-height: 1.5rem;
+    background-color: rgba(129, 182, 34, 0.8);
+    color: white;
     @extend %flex;
     @include for-mobile {
-      height: 100px;
+      height: auto;
+      padding-top: 70px;
+      text-align: center;
     }
     #footer-container {
+      @extend %flex;
       @extend %container;
-      .footerRows {
-        width: 100%;
+      height: 50%;
+      @include for-mobile {
+        display: block;
       }
-      .footerRow {
-        @extend %space-between;
-        margin-bottom: 10px;
-        color: grey;
-        span {
-          margin-left: 40px;
-          cursor: pointer;
+      .footerColumn {
+        height: 100%;
+        h3 {
+          margin-top: 0;
+          margin-bottom: 30px;
         }
-        .logo {
-          height: 30px;
-          width: 30px;
-          cursor: pointer;
+        div {
+          margin-bottom: 15px;
+        }
+        @include for-mobile {
+          margin-bottom: 80px;
         }
       }
-      .fa {
-        color: $sketch_1;
-        margin-left: 20px;
+      #footerColumn1,
+      #footerColumn4 {
+        width: 30%;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #footerColumn2,
+      #footerColumn3 {
+        width: 20%;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      .description {
+        width: 80%;
+        @include for-mobile {
+          margin: 0 auto;
+        }
+      }
+      .logo {
+        height: 30px;
+        width: 30px;
+      }
+      .socials {
+        @include for-mobile {
+          display: flex;
+          justify-content: space-between;
+          width: 80%;
+          margin: 0 auto;
+        }
+        .fa {
+          margin-right: 30px;
+          cursor: pointer;
+          @include for-mobile {
+            margin-right: 0;
+          }
+        }
+      }
+
+      .footerLink {
         cursor: pointer;
       }
-      #footerRow2 {
-        @include for-mobile {
-          display: none;
-        }
+
+      form {
+        margin-top: 30px;
+      }
+      input {
+        width: 80%;
+        padding-left: 10px;
+      }
+      button {
+        width: 20%;
+      }
+      input,
+      button {
+        height: 40px;
+        vertical-align: middle;
       }
     }
   }

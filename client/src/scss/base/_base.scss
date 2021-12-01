@@ -68,11 +68,11 @@ button:hover {
 }
 
 .fadeUp {
-  animation: fadeUp 2s;
-  -webkit-animation: fadeUp 2s;
-  -moz-animation: fadeUp 2s;
-  -o-animation: fadeUp 2s;
-  -ms-animation: fadeUp 2s;
+  animation: fadeUp 1s;
+  -webkit-animation: fadeUp 1s;
+  -moz-animation: fadeUp 1s;
+  -o-animation: fadeUp 1s;
+  -ms-animation: fadeUp 1s;
 }
 
 .fadeDown {
@@ -113,7 +113,7 @@ button:hover {
   0% {
     position: relative;
     opacity: 0;
-    bottom: -100px;
+    bottom: -50px;
   }
   100% {
     position: relative;
