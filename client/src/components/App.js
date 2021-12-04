@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Navbar";
 import Landing from "./Landing";
 import Ocean from "./themes/Ocean";
-import Sketch from "./themes/Sketch";
+import Tundra from "./themes/Tundra";
 
 const App = () => {
   let [desktopMode, setDesktopMode] = useState(true);
@@ -38,18 +38,18 @@ const App = () => {
             }
           />
 
-          <Route path="/sketch" element={<Sketch />} />
+          <Route path="/tundra" element={<Tundra />} />
           <Route
-            path="/demo/sketch"
+            path="/demo/tundra"
             element={
               <>
-                <Navbar theme="sketch" resizer={true} resize={handleResize} />
+                <Navbar theme="tundra" resizer={true} resize={handleResize} />
                 <div id="iframe-bg"></div>
                 <iframe
                   id="iframe"
                   className={desktopMode ? null : "mobile-iframe"}
-                  src="/sketch"
-                  title="Sketch Theme"
+                  src="/tundra"
+                  title="Tundra Theme"
                 />
               </>
             }

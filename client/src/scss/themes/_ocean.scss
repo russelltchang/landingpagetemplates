@@ -2,7 +2,6 @@
   position: relative;
   background-color: white;
   #nav-section {
-    color: white;
     position: absolute;
     top: 0;
     background-color: rgba(255, 255, 255, 0);
@@ -102,7 +101,6 @@
     @extend %bg-rules;
     padding-bottom: 100px;
     padding-top: 150px;
-    // background-color: $ocean_4;
     background-image: url("/client/public/ocean/bgHero.png");
     @include for-mobile {
       display: block;
@@ -110,6 +108,7 @@
       padding-bottom: 50px;
     }
     @include for-big-desktop-up {
+      background-image: url("/client/public/ocean/bgHero_large.png");
       height: 800px;
     }
     .container {
@@ -137,7 +136,6 @@
       }
       h1 {
         font-size: 3rem;
-        color: black;
         @include for-mobile {
           margin: 0;
         }
@@ -145,7 +143,6 @@
       h2 {
         margin-top: 20px;
         margin-bottom: 30px;
-        color: $ocean_3;
       }
       #heroButton {
         height: 60px;
@@ -237,7 +234,7 @@
         margin: 0;
         font-weight: normal;
         line-height: 150%;
-        color: $ocean_3;
+        color: $ocean_grey_1;
       }
     }
   }
@@ -248,12 +245,17 @@
     padding-bottom: 70px;
     @extend %bg-rules;
     background-image: url("/client/public/ocean/bgVideo.png");
+    @include for-big-desktop-up {
+      background-image: url("/client/public/ocean/bgVideo_large.png");
+    }
     #videoTextContainer {
-      color: white;
       width: 50%;
       margin: 0 auto;
       text-align: center;
       margin-bottom: 70px;
+      h2 {
+        color: $ocean_grey_1;
+      }
       @include for-mobile {
         width: 80%;
       }
@@ -340,7 +342,7 @@
         }
       }
       #featuresSubheader {
-        color: $ocean_3;
+        color: $ocean_grey_1;
         margin-bottom: 50px;
       }
       .feature {
@@ -388,7 +390,7 @@
           .featureText {
             width: 90%;
             h3 {
-              color: $ocean_3;
+              color: $ocean_grey_1;
               line-height: 150%;
               font-weight: normal;
             }
@@ -425,7 +427,7 @@
       }
       #switch {
         @extend %flex;
-        color: $ocean_3;
+        color: $ocean_grey_1;
         #toggle {
           margin-right: 10px;
           margin-left: 10px;
@@ -439,7 +441,7 @@
           border-radius: 50px;
           overflow: hidden;
           cursor: pointer;
-          background-color: $ocean_3;
+          background-color: $ocean_grey_1;
           transition: background-color ease 0.3s;
         }
 
@@ -476,7 +478,7 @@
           padding: 20px;
           width: 30%;
           border-radius: 8px;
-          border-top: 3px solid $ocean_1;
+          border-top: 5px solid $ocean_1;
           @include for-mobile {
             width: 100%;
             margin-bottom: 20px;
@@ -484,7 +486,7 @@
           .planHeader {
             border-bottom: 1px solid lightgrey;
             .billing {
-              color: $ocean_3;
+              color: $ocean_grey_1;
             }
           }
           .planFeatures {
@@ -500,7 +502,7 @@
               }
             }
             .unavailable {
-              color: $ocean_3;
+              color: $ocean_grey_1;
               opacity: 0.3;
             }
           }
@@ -526,18 +528,23 @@
     padding-bottom: 70px;
     background-image: url("/client/public/ocean/bgTestimonial.png");
     @extend %bg-rules;
+    @include for-big-desktop-up {
+      background-image: url("/client/public/ocean/bgTestimonial_large.png");
+    }
     #testimonials-container {
       @extend %container;
       #testimonialsHeader,
       #testimonialsSubheader {
         text-align: center;
-        color: white;
         width: 50%;
         margin-left: auto;
         margin-right: auto;
         @include for-mobile {
           width: 80%;
         }
+      }
+      #testimonialsSubheader {
+        color: $ocean_grey_1;
       }
       #testimonials {
         @extend %space-between;
@@ -571,10 +578,10 @@
           }
           .testimonialText {
             border-bottom: 1px solid lightgrey;
-            color: $ocean_3;
+            color: $ocean_grey_1;
             margin: 0;
             padding-bottom: 30px;
-            color: $ocean_3;
+            color: $ocean_grey_1;
           }
           .testimonialName {
             padding-top: 20px;

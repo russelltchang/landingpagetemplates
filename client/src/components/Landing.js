@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "/client/public/app/logo.png";
 import themeOcean from "/client/public/app/themeOcean.png";
+import themeTundra from "/client/public/app/themeTundra.png";
 import PaypalButton from "./PaypalButton";
 import ResultModal from "./Modal";
 
@@ -85,14 +86,18 @@ const Landing = () => {
 
           <div className="themeContainer">
             <div className="themeImageContainer">
-              <img className="themeImage" src={themeOcean} loading="lazy"></img>
+              <img
+                className="themeImage"
+                src={themeTundra}
+                loading="lazy"
+              ></img>
               <div className="buttons">
-                <Link className="demoButton" to="/demo/sketch" target="_blank">
+                <Link className="demoButton" to="/demo/tundra" target="_blank">
                   Demo
                 </Link>
                 <div id="paypalButtons">
                   <PaypalButton
-                    theme="Sketch"
+                    theme="Tundra"
                     handleOpen={handleOpen}
                     handlePaid={handlePaid}
                     handleError={handleError}
@@ -103,17 +108,17 @@ const Landing = () => {
             </div>
             <div className="themeInfo">
               <div className="themeHeader">
-                <span className="themeName">Sketch</span>
+                <span className="themeName">Tundra</span>
                 <span className="themePrice">$29</span>
               </div>
             </div>
             <div className="mobileButtons">
-              <Link className="demoButton" to="/demo/sketch" target="_blank">
+              <Link className="demoButton" to="/demo/tundra" target="_blank">
                 View Demo
               </Link>
               <div id="paypalButtons">
                 <PaypalButton
-                  theme="Sketch"
+                  theme="Tundra"
                   handleOpen={handleOpen}
                   handlePaid={handlePaid}
                   handleError={handleError}
