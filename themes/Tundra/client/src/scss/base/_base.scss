@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  // height: 100%; comment out to allow scrollTop on Privacy/terms page
+  font-family: "Lato", sans-serif;
+  // overflow-y: overlay; /*prevent scrollbar reduce page width */
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0 auto; /* extends AppBar fully */
+}
+
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  resize: none;
+}
+
+#iframe-bg {
+  background-color: rgb(70, 70, 70);
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: calc(100% - 70px); /* removes outer scroll */
+}
+
+#iframe {
+  border: none;
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  height: calc(100% - 70px); /* removes outer scroll */
+}
+
+.mobile-iframe {
+  width: 360px !important;
+  left: 50%;
+  transform: translateX(-50%);
+  @include for-mobile {
+    width: 100%;
+  }
+}
+
+button:hover {
+  box-shadow: 0 0.5em 0.5em -0.4em black;
+}
+
+.fadeUp {
+  animation: fadeUp 1s;
+  -webkit-animation: fadeUp 1s;
+  -moz-animation: fadeUp 1s;
+  -o-animation: fadeUp 1s;
+  -ms-animation: fadeUp 1s;
+}
+
+@keyframes fadeUp {
+  0% {
+    position: relative;
+    opacity: 0;
+    bottom: -50px;
+  }
+  100% {
+    position: relative;
+    opacity: 1;
+    bottom: 0;
+  }
+}
+
+.invisible {
+  visibility: hidden;
+}
