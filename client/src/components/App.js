@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Landing from "./Landing";
 import Ocean from "./themes/Ocean";
 import Tundra from "./themes/Tundra";
+import ResultModal from "./Modal";
 
 const App = () => {
   let [desktopMode, setDesktopMode] = useState(true);
@@ -13,14 +14,56 @@ const App = () => {
     else setDesktopMode(false);
   };
 
+  let [modalOpen, setModalOpen] = useState(false);
+  let [paid, setPaid] = useState(false);
+  let [error, setError] = useState(false);
+
+  let handleOpen = () => {
+    setModalOpen(true);
+  };
+
+  let handlePaid = () => {
+    setPaid(true);
+  };
+
+  let handleError = () => {
+    setError(true);
+  };
+
+  let handleClose = () => {
+    setModalOpen(false);
+    setPaid(false);
+    setError(false);
+  };
+
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Navbar />} />
+        <Route
+          path="/"
+          element={
+            <Navbar
+              handleOpen={handleOpen}
+              handlePaid={handlePaid}
+              handleError={handleError}
+              handleClose={handleClose}
+            />
+          }
+        />
       </Routes>
       <main>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          <Route
+            path="/"
+            element={
+              <Landing
+                handleOpen={handleOpen}
+                handlePaid={handlePaid}
+                handleError={handleError}
+                handleClose={handleClose}
+              />
+            }
+          />
           <Route path="/ocean" element={<Ocean />} />
           <Route
             path="/demo/ocean"
@@ -56,6 +99,12 @@ const App = () => {
           />
         </Routes>
       </main>
+      <ResultModal
+        open={modalOpen}
+        paid={paid}
+        error={error}
+        close={handleClose}
+      />
     </Router>
   );
 };

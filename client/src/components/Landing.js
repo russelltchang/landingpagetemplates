@@ -6,38 +6,16 @@ import themeTundra from "/client/public/app/themeTundra.png";
 import PaypalButton from "./PaypalButton";
 import ResultModal from "./Modal";
 
-const Landing = () => {
-  let [modalOpen, setModalOpen] = useState(false);
-  let [paid, setPaid] = useState(false);
-  let [error, setError] = useState(false);
-
-  let handleOpen = () => {
-    setModalOpen(true);
-  };
-
-  let handlePaid = () => {
-    setPaid(true);
-  };
-
-  let handleError = () => {
-    setError(true);
-  };
-
-  let handleClose = () => {
-    setModalOpen(false);
-    setPaid(false);
-    setError(false);
-  };
-
+const Landing = (props) => {
   return (
     <div id="landing">
       <div id="hero-section">
         <div id="hero-container">
           <div id="heroText">
-            <h1>React landing page templates</h1>
+            <h1>Landing page templates</h1>
             <h2>
-              Beautiful, customizable landing pages templates to help you
-              convert more users and save hours on launching a website
+              Landing pages templates that help you convert more users and save
+              hours on building a website
             </h2>
           </div>
         </div>
@@ -54,10 +32,10 @@ const Landing = () => {
                 <div id="paypalButtons">
                   <PaypalButton
                     theme="Ocean"
-                    handleOpen={handleOpen}
-                    handlePaid={handlePaid}
-                    handleError={handleError}
-                    handleClose={handleClose}
+                    handleOpen={props.handleOpen}
+                    handlePaid={props.handlePaid}
+                    handleError={props.handleError}
+                    handleClose={props.handleClose}
                   />
                 </div>
               </div>
@@ -75,10 +53,10 @@ const Landing = () => {
               <div id="paypalButtons">
                 <PaypalButton
                   theme="Ocean"
-                  handleOpen={handleOpen}
-                  handlePaid={handlePaid}
-                  handleError={handleError}
-                  handleClose={handleClose}
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
                 />
               </div>
             </div>
@@ -98,10 +76,10 @@ const Landing = () => {
                 <div id="paypalButtons">
                   <PaypalButton
                     theme="Tundra"
-                    handleOpen={handleOpen}
-                    handlePaid={handlePaid}
-                    handleError={handleError}
-                    handleClose={handleClose}
+                    handleOpen={props.handleOpen}
+                    handlePaid={props.handlePaid}
+                    handleError={props.handleError}
+                    handleClose={props.handleClose}
                   />
                 </div>
               </div>
@@ -119,10 +97,10 @@ const Landing = () => {
               <div id="paypalButtons">
                 <PaypalButton
                   theme="Tundra"
-                  handleOpen={handleOpen}
-                  handlePaid={handlePaid}
-                  handleError={handleError}
-                  handleClose={handleClose}
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
                 />
               </div>
             </div>
@@ -142,12 +120,6 @@ const Landing = () => {
           </div>
         </div>
       </div>
-      <ResultModal
-        open={modalOpen}
-        paid={paid}
-        error={error}
-        close={handleClose}
-      />
     </div>
   );
 };

@@ -65,6 +65,9 @@ const PaypalButton = (props) => {
       headers: {
         "content-type": "application/json",
       },
+      body: JSON.stringify({
+        theme: props.theme,
+      }),
     })
       .then((res) => {
         return res.json();

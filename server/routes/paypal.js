@@ -14,6 +14,8 @@ const Order = require("../models/Order");
 
 router.post("/createOrder", async (req, res) => {
   //Call PayPal to set up a transaction
+  //hash for all themes and prices?
+  const value = req.body.theme === "All" ? "50.00" : "29.00";
   const request = new paypal.orders.OrdersCreateRequest();
   request.prefer("return=representation");
   request.requestBody({
@@ -22,7 +24,7 @@ router.post("/createOrder", async (req, res) => {
       {
         amount: {
           currency_code: "USD",
-          value: "29.00",
+          value: value,
         },
       },
     ],
@@ -46,13 +48,14 @@ router.post("/createOrder", async (req, res) => {
 });
 
 router.post("/onApprove", async (req, res) => {
+  const theme = req.body.theme === "All" ? "" : req.body.theme;
   const orderID = req.body.orderID;
   const request = new paypal.orders.OrdersCaptureRequest(orderID);
   request.requestBody({});
 
   try {
     const capture = await payPalClient.client().execute(request);
-    const zip = await generateZipFromPath("./themes/" + req.body.theme);
+    const zip = await generateZipFromPath("./themes/" + theme);
     //save order to DB
     var newOrder = new Order({
       email: capture.result.payer.email_address,

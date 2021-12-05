@@ -51,7 +51,14 @@ const Navbar = (props) => {
             ) : (
               <div id="rightIcons">
                 <div id="paypalButtonContainer">
-                  <PaypalButton navbar={true} />
+                  <PaypalButton
+                    navbar={true}
+                    theme="All"
+                    handleOpen={props.handleOpen}
+                    handlePaid={props.handlePaid}
+                    handleError={props.handleError}
+                    handleClose={props.handleClose}
+                  />
                 </div>
                 <a id="buyButton">
                   <span>Buy All - $50</span>
