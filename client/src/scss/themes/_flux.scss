@@ -1,0 +1,640 @@
+#flux {
+  position: relative;
+  background-color: $flux_bg_1;
+  #nav-section {
+    background-color: rgba(255, 255, 255, 0);
+    color: white;
+    position: absolute;
+    top: 0;
+    @include for-big-desktop-up {
+      height: 100px;
+    }
+    #nav-container {
+      @extend %space-between;
+      @extend %container;
+      height: 90px;
+      a {
+        @extend %flex;
+        cursor: pointer;
+        &:focus {
+          outline: 0;
+          border: none;
+          outline-style: none;
+          -moz-outline-style: none;
+        }
+        &:active {
+          outline: 0;
+          border: none;
+          outline-style: none;
+          -moz-outline-style: none;
+        }
+      }
+      .logo {
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
+        margin-right: 0.5rem;
+        @extend %transition;
+      }
+      #hamburger {
+        display: none;
+        color: black;
+        @include for-mobile {
+          display: block;
+        }
+      }
+      #sidenav {
+        display: none;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        background-color: $flux_1;
+        #closeButtonContainer {
+          @extend %container;
+          @extend %flex;
+          height: 70px;
+        }
+        i {
+          color: white;
+          margin-left: auto;
+        }
+        a {
+          clear: both;
+          display: block;
+          color: white;
+          align-items: left;
+          margin-bottom: 20px;
+          padding: 10px;
+        }
+        @include for-mobile {
+          display: block;
+        }
+      }
+      #navItems {
+        @extend %flex;
+        list-style: none;
+        @include for-mobile {
+          display: none;
+        }
+        li {
+          display: inline-block;
+          margin-left: 1.5rem;
+        }
+        #signUpLink {
+          color: white;
+          background-color: $flux_1;
+          padding: 0.75rem;
+          border-radius: 8px;
+          @extend %transition;
+        }
+        #loginLink {
+          color: white;
+          padding: 0.75rem;
+          @extend %transition;
+        }
+      }
+    }
+  }
+
+  #hero-section {
+    @extend %bg-rules;
+    padding-top: 150px;
+    // background-image: url("/client/public/flux/bgHero.png");
+    @include for-mobile {
+      display: block;
+      height: auto;
+      padding-bottom: 50px;
+    }
+    @include for-big-desktop-up {
+      // background-image: url("/client/public/flux/bgHero_large.png");
+      height: 800px;
+    }
+    .container {
+      @extend %container;
+      text-align: center;
+      @include for-mobile {
+        display: block;
+        height: auto;
+      }
+    }
+
+    #heroTextContainer {
+      margin: 0 auto;
+      width: 60%;
+      @include for-mobile {
+        width: 100%;
+        text-align: center;
+      }
+      h1 {
+        font-size: 3rem;
+        color: white;
+        @include for-mobile {
+          margin: 0;
+        }
+      }
+      h2 {
+        font-weight: lighter;
+        color: $flux_grey_1;
+      }
+      #heroButton {
+        width: 150px;
+        padding: 1rem;
+        font-size: 1rem;
+        border-radius: 8px;
+        margin-bottom: 60px;
+        margin-top: 20px;
+        background-color: $flux_1;
+        color: white;
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+
+    #heroImageContainer {
+      @extend %flex;
+      @include for-mobile {
+        margin-top: 40px;
+        width: 100%;
+      }
+      #heroImage {
+        width: 80%;
+        height: auto;
+        border-radius: 8px;
+      }
+    }
+  }
+
+  #logos-section {
+    margin-top: 50px;
+    #logos-container {
+      @extend %flex;
+      @extend %container;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      #logos {
+        @extend %space-between;
+        width: 80%;
+        @include for-mobile {
+          width: 100%;
+          display: block;
+        }
+      }
+    }
+    .featuredLogoContainer {
+      @extend %flex;
+      .featuredLogo {
+        width: 150px;
+        height: auto;
+      }
+    }
+  }
+
+  #benefits-section {
+    .benefitRow:first-of-type {
+      margin-bottom: 70px;
+    }
+    #benefits-container {
+      @extend %section-padding;
+      border-bottom: 1px solid lightgrey;
+      margin: 0 auto;
+      width: $section-width;
+      max-width: $max-section-width;
+      #benefitsHeader,
+      #benefitsSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #benefitsHeader {
+        color: white;
+        margin-top: 0;
+      }
+      #benefitsSubheader {
+        margin-bottom: 80px;
+        color: $flux_grey_1;
+      }
+      .benefitRow {
+        @extend %flex;
+        @include for-mobile {
+          display: block;
+          margin-bottom: 0;
+        }
+      }
+      .benefit {
+        width: 90%;
+        margin: 0 auto;
+        @include for-mobile {
+          margin-bottom: 50px;
+          width: 100%;
+        }
+      }
+      .fa {
+        color: white;
+        background: $flux_1;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .benefitTitle {
+        color: white;
+      }
+      .benefitContent {
+        margin: 0;
+        font-weight: normal;
+        line-height: 150%;
+        color: $flux_grey_1;
+      }
+    }
+  }
+
+  #features-section {
+    padding-top: 70px;
+    padding-bottom: calc(#{$section-padding}-30px);
+    #features-container {
+      @extend %container;
+      #featuresHeader,
+      #featuresSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #featuresHeader {
+        color: white;
+        margin-top: 0;
+      }
+      #featuresSubheader {
+        color: $flux_grey_1;
+        margin-bottom: 80px;
+      }
+      .feature {
+        @extend %space-between;
+        color: white;
+        margin-bottom: 40px;
+        @include for-mobile {
+          flex-direction: column;
+          margin-bottom: 70px;
+        }
+        .left,
+        .right {
+          width: 50%;
+          height: auto;
+          @include for-mobile {
+            width: 100%;
+          }
+        }
+
+        .left .featureText {
+          margin-right: auto;
+        }
+        .right .featureText {
+          margin-left: auto;
+          @include for-mobile {
+            margin-left: 0;
+            margin-right: auto;
+          }
+        }
+        .featureImageContainer {
+          // height: auto;
+          @include for-mobile {
+            order: 1;
+          }
+          .featureImage {
+            height: auto;
+            width: 100%;
+          }
+        }
+
+        .featureTextContainer {
+          @include for-mobile {
+            order: 2;
+          }
+          .featureText {
+            width: 90%;
+            h3 {
+              color: $flux_grey_1;
+              line-height: 150%;
+              font-weight: normal;
+            }
+            h3:first-of-type {
+              color: $flux_2;
+              font-weight: bold;
+            }
+          }
+        }
+
+        .ctaButton {
+          padding: 15px;
+          font-size: 1.1rem;
+          border-radius: 6px;
+          color: white;
+          background-color: $flux_1;
+          border-style: none;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  #pricing-section {
+    @extend %section-padding;
+    #pricing-container {
+      @extend %container;
+      #pricingHeader,
+      #pricingSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #pricingHeader {
+        color: white;
+        margin-top: 0;
+      }
+      #pricingSubheader {
+        color: $flux_grey_1;
+      }
+      #switch {
+        @extend %flex;
+        color: $flux_grey_1;
+        #toggle {
+          margin-right: 10px;
+          margin-left: 10px;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          appearance: none;
+          width: 62px;
+          height: 32px;
+          display: inline-block;
+          position: relative;
+          border-radius: 50px;
+          overflow: hidden;
+          cursor: pointer;
+          background-color: $flux_grey_1;
+          transition: background-color ease 0.3s;
+        }
+
+        #toggle:before {
+          content: "";
+          display: block;
+          position: absolute;
+          width: 28px;
+          height: 28px;
+          background: #fff;
+          left: 2px;
+          top: 2px;
+          border-radius: 50%;
+          transition: all cubic-bezier(0.3, 1.5, 0.7, 1) 0.3s;
+        }
+
+        #toggle:checked {
+          background-color: $flux_1;
+        }
+
+        #toggle:checked:before {
+          left: 32px;
+        }
+      }
+      #plans {
+        @extend %space-between;
+        margin-top: 40px;
+        @include for-mobile {
+          display: block;
+        }
+        .plan {
+          @extend %bg-rules;
+          color: white;
+          background-color: $flux_bg_2;
+          padding: 20px;
+          width: 30%;
+          border-radius: 8px;
+          @include for-mobile {
+            width: 100%;
+            margin-bottom: 20px;
+          }
+          .planHeader {
+            @extend %space-between;
+            border-bottom: 1px solid lightgrey;
+            .billing {
+              color: $flux_grey_1;
+            }
+            img {
+              width: 200px;
+            }
+          }
+          .planFeatures {
+            margin-top: 10px;
+            .planFeature {
+              padding-top: 10px;
+              padding-bottom: 10px;
+              .fa {
+                margin-right: 20px;
+              }
+              .fa-check {
+                color: $flux_1;
+              }
+            }
+            .unavailable {
+              color: $flux_grey_1;
+              opacity: 0.3;
+            }
+          }
+          .pricing-ctaButton {
+            @extend %flex;
+            width: 100%;
+            height: 50px;
+            margin-top: 10px;
+            background-color: $flux_1;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            color: white;
+            font-weight: bolder;
+          }
+        }
+      }
+    }
+  }
+
+  #testimonials-section {
+    @extend %bg-rules;
+    // background-image: url("/client/public/flux/bgTestimonial.png");
+    @include for-big-desktop-up {
+      // background-image: url("/client/public/flux/bgTestimonial_large.png");
+    }
+    #testimonials-container {
+      @extend %container;
+      @extend %section-padding;
+      border-bottom: 1px solid lightgrey;
+      #testimonialsHeader,
+      #testimonialsSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #testimonialsHeader {
+        color: white;
+        margin-top: 0;
+      }
+      #testimonialsSubheader {
+        margin-bottom: 80px;
+        color: $flux_grey_1;
+      }
+      #testimonials {
+        display: flex;
+        justify-content: space-between;
+        @include for-mobile {
+          display: block;
+        }
+        .testimonial-column {
+          width: 33%;
+          @include for-mobile {
+            width: 100%;
+          }
+        }
+        .testimonial {
+          color: white;
+          display: flex;
+          align-content: space-between;
+          background-color: $flux_bg_2;
+          padding: 20px;
+          border-radius: 8px;
+          margin-bottom: 5px;
+          @include for-mobile {
+            margin-bottom: 20px;
+          }
+          .testimonialImageWrapper {
+            margin-right: 15px;
+          }
+
+          .testimonialImage {
+            width: 50px;
+            height: 50px;
+            border-radius: 100px;
+          }
+          .testimonialText {
+            font-weight: lighter;
+            margin: 0;
+          }
+          .testimonialName {
+            padding-top: 20px;
+            p {
+              margin: 0;
+            }
+          }
+          .testimonialName p:first-of-type {
+            color: $flux_2;
+          }
+        }
+      }
+    }
+  }
+
+  #footer-section {
+    height: 400px;
+    line-height: 1.5rem;
+    background-color: $flux_bg_1;
+    color: white;
+    @extend %flex;
+    @include for-mobile {
+      height: auto;
+      padding-top: 70px;
+      text-align: center;
+    }
+    #footer-container {
+      @extend %flex;
+      @extend %container;
+      height: 50%;
+      @include for-mobile {
+        display: block;
+      }
+      .footerColumn {
+        height: 100%;
+        h3 {
+          margin-top: 0;
+          margin-bottom: 30px;
+        }
+        div {
+          margin-bottom: 15px;
+        }
+        @include for-mobile {
+          margin-bottom: 80px;
+        }
+      }
+      #footerColumn1,
+      #footerColumn4 {
+        width: 30%;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #footerColumn2,
+      #footerColumn3 {
+        width: 20%;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      .description {
+        width: 80%;
+        @include for-mobile {
+          margin: 0 auto;
+        }
+      }
+      .logo {
+        height: 30px;
+        width: 30px;
+      }
+      .socials {
+        @include for-mobile {
+          display: flex;
+          justify-content: space-between;
+          width: 80%;
+          margin: 0 auto;
+        }
+        .fa {
+          margin-right: 30px;
+          cursor: pointer;
+          @include for-mobile {
+            margin-right: 0;
+          }
+        }
+      }
+
+      .footerLink {
+        cursor: pointer;
+      }
+
+      form {
+        margin-top: 30px;
+      }
+      input {
+        width: 80%;
+        padding-left: 10px;
+      }
+      button {
+        width: 20%;
+      }
+      input,
+      button {
+        height: 40px;
+        vertical-align: middle;
+      }
+    }
+  }
+}

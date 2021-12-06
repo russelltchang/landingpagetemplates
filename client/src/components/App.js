@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Navbar";
 import Landing from "./Landing";
 import Ocean from "./themes/Ocean";
+import Flux from "./themes/Flux";
 import Tundra from "./themes/Tundra";
 import ResultModal from "./Modal";
 
@@ -93,6 +94,23 @@ const App = () => {
                   className={desktopMode ? null : "mobile-iframe"}
                   src="/tundra"
                   title="Tundra Theme"
+                />
+              </>
+            }
+          />
+
+          <Route path="/flux" element={<Flux />} />
+          <Route
+            path="/demo/flux"
+            element={
+              <>
+                <Navbar theme="flux" resizer={true} resize={handleResize} />
+                <div id="iframe-bg"></div>
+                <iframe
+                  id="iframe"
+                  className={desktopMode ? null : "mobile-iframe"}
+                  src="/flux"
+                  title="Flux Theme"
                 />
               </>
             }

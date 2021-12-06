@@ -105,6 +105,50 @@ const Landing = (props) => {
               </div>
             </div>
           </div>
+
+          <div className="themeContainer">
+            <div className="themeImageContainer">
+              <img
+                className="themeImage"
+                src={themeTundra}
+                loading="lazy"
+              ></img>
+              <div className="buttons">
+                <Link className="demoButton" to="/demo/flux" target="_blank">
+                  Demo
+                </Link>
+                <div id="paypalButtons">
+                  <PaypalButton
+                    theme="Flux"
+                    handleOpen={props.handleOpen}
+                    handlePaid={props.handlePaid}
+                    handleError={props.handleError}
+                    handleClose={props.handleClose}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="themeInfo">
+              <div className="themeHeader">
+                <span className="themeName">Flux</span>
+                <span className="themePrice">$29</span>
+              </div>
+            </div>
+            <div className="mobileButtons">
+              <Link className="demoButton" to="/demo/flux" target="_blank">
+                View Demo
+              </Link>
+              <div id="paypalButtons">
+                <PaypalButton
+                  theme="Flux"
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div id="footer">
