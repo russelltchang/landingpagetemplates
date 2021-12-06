@@ -10,7 +10,7 @@ const addFilesFromDirectoryToZip = (directoryPath = "", zip) => {
     const path = `${directoryPath}/${name}`;
 
     if (fs.statSync(path).isFile()) {
-      zip.file(path, fs.readFileSync(path, "utf-8"));
+      zip.file(path, fs.readFileSync(path), { binary: true });
     }
 
     if (fs.statSync(path).isDirectory()) {
