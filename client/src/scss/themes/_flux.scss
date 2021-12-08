@@ -659,6 +659,7 @@
   }
 
   #CTA-section {
+    padding-top: $section-padding;
     #CTA-container {
       background: $flux_bg_1 url("/client/public/flux/bgCTA.png");
       @extend %bg-rules;

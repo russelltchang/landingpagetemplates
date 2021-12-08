@@ -23,6 +23,7 @@ import blog3 from "/client/public/flux/blog3.png";
 const Flux = (props) => {
   let [sidenav, setSidenav] = useState(false);
   let [monthlyPricing, setMonthlyPricing] = useState(true);
+  let [inputClick, setInputClick] = useState(false);
 
   let handleNavClick = () => {
     setSidenav((sidenav) => !sidenav);
@@ -34,6 +35,10 @@ const Flux = (props) => {
 
   let handleToggleChange = () => {
     setMonthlyPricing((monthlyPricing) => !monthlyPricing);
+  };
+
+  let handleInputClick = () => {
+    setInputClick(true);
   };
 
   const [ref, inView] = useInView({
@@ -375,24 +380,39 @@ const Flux = (props) => {
             ref={ref8}
             className={inView8 ? "fadeUp" : "invisible"}
           >
-            <input
-              type="radio"
-              name="slider"
-              title="slide1"
-              className="slider-nav"
-              checked
-            />
+            <>
+              {inputClick ? (
+                <input
+                  type="radio"
+                  name="slider"
+                  title="slide1"
+                  className="slider-nav"
+                  onClick={handleInputClick}
+                />
+              ) : (
+                <input
+                  type="radio"
+                  name="slider"
+                  title="slide1"
+                  className="slider-nav"
+                  onClick={handleInputClick}
+                  checked
+                />
+              )}
+            </>
             <input
               type="radio"
               name="slider"
               title="slide2"
               className="slider-nav"
+              onClick={handleInputClick}
             />
             <input
               type="radio"
               name="slider"
               title="slide3"
               className="slider-nav"
+              onClick={handleInputClick}
             />
             <div className="testimonials">
               <div className="testimonial">
