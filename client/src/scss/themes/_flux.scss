@@ -101,17 +101,15 @@
   #hero-section {
     @extend %bg-rules;
     padding-top: 150px;
-    // background-image: url("/client/public/flux/bgHero.png");
+    background-image: url("/client/public/flux/bgHero.png");
     @include for-mobile {
-      display: block;
-      height: auto;
+      background-image: url("/client/public/flux/bgHero_mobile.png");
       padding-bottom: 50px;
     }
     @include for-big-desktop-up {
-      // background-image: url("/client/public/flux/bgHero_large.png");
-      height: 800px;
+      background-image: url("/client/public/flux/bgHero_large.png");
     }
-    .container {
+    #hero-container {
       @extend %container;
       text-align: center;
       @include for-mobile {
@@ -129,17 +127,16 @@
       }
       h1 {
         font-size: 3rem;
-        color: white;
+        color: $flux_text_1;
         @include for-mobile {
           margin: 0;
         }
       }
       h2 {
         font-weight: lighter;
-        color: $flux_grey_1;
+        color: $flux_text_2;
       }
       #heroButton {
-        width: 150px;
         padding: 1rem;
         font-size: 1rem;
         border-radius: 8px;
@@ -197,7 +194,7 @@
     }
     #benefits-container {
       @extend %section-padding;
-      border-bottom: 1px solid lightgrey;
+      border-bottom: 1px solid $flux_text_2;
       margin: 0 auto;
       width: $section-width;
       max-width: $max-section-width;
@@ -212,12 +209,12 @@
         }
       }
       #benefitsHeader {
-        color: white;
+        color: $flux_text_1;
         margin-top: 0;
       }
       #benefitsSubheader {
         margin-bottom: 80px;
-        color: $flux_grey_1;
+        color: $flux_text_2;
       }
       .benefitRow {
         @extend %flex;
@@ -241,20 +238,20 @@
         border-radius: 8px;
       }
       .benefitTitle {
-        color: white;
+        color: $flux_text_1;
       }
       .benefitContent {
         margin: 0;
         font-weight: normal;
         line-height: 150%;
-        color: $flux_grey_1;
+        color: $flux_text_2;
       }
     }
   }
 
   #features-section {
     padding-top: 70px;
-    padding-bottom: calc(#{$section-padding}-30px);
+    // padding-bottom: calc(#{$section-padding}-30px);
     #features-container {
       @extend %container;
       #featuresHeader,
@@ -268,17 +265,17 @@
         }
       }
       #featuresHeader {
-        color: white;
+        color: $flux_text_1;
         margin-top: 0;
       }
       #featuresSubheader {
-        color: $flux_grey_1;
+        color: $flux_text_2;
         margin-bottom: 80px;
       }
       .feature {
         @extend %space-between;
-        color: white;
-        margin-bottom: 40px;
+        color: $flux_text_1;
+        margin-bottom: 70px;
         @include for-mobile {
           flex-direction: column;
           margin-bottom: 70px;
@@ -320,13 +317,18 @@
           .featureText {
             width: 90%;
             h3 {
-              color: $flux_grey_1;
+              color: $flux_text_2;
               line-height: 150%;
               font-weight: normal;
             }
             h3:first-of-type {
-              color: $flux_2;
+              background: linear-gradient(45deg, $flux_1, $flux_2);
               font-weight: bold;
+              background-clip: text;
+              -webkit-background-clip: text;
+              -moz-background-clip: text;
+              -moz-text-fill-color: transparent;
+              -webkit-text-fill-color: transparent;
             }
           }
         }
@@ -334,7 +336,7 @@
         .ctaButton {
           padding: 15px;
           font-size: 1.1rem;
-          border-radius: 6px;
+          border-radius: 8px;
           color: white;
           background-color: $flux_1;
           border-style: none;
@@ -359,15 +361,15 @@
         }
       }
       #pricingHeader {
-        color: white;
+        color: $flux_text_1;
         margin-top: 0;
       }
       #pricingSubheader {
-        color: $flux_grey_1;
+        color: $flux_text_2;
       }
       #switch {
         @extend %flex;
-        color: $flux_grey_1;
+        color: $flux_text_2;
         #toggle {
           margin-right: 10px;
           margin-left: 10px;
@@ -381,7 +383,7 @@
           border-radius: 50px;
           overflow: hidden;
           cursor: pointer;
-          background-color: $flux_grey_1;
+          background-color: $flux_text_2;
           transition: background-color ease 0.3s;
         }
 
@@ -414,7 +416,7 @@
         }
         .plan {
           @extend %bg-rules;
-          color: white;
+          color: $flux_text_1;
           background-color: $flux_bg_2;
           padding: 20px;
           width: 30%;
@@ -425,9 +427,9 @@
           }
           .planHeader {
             @extend %space-between;
-            border-bottom: 1px solid lightgrey;
+            border-bottom: 1px solid $flux_text_2;
             .billing {
-              color: $flux_grey_1;
+              color: $flux_text_2;
             }
             img {
               width: 200px;
@@ -446,7 +448,7 @@
               }
             }
             .unavailable {
-              color: $flux_grey_1;
+              color: $flux_text_2;
               opacity: 0.3;
             }
           }
@@ -469,14 +471,14 @@
 
   #testimonials-section {
     @extend %bg-rules;
-    // background-image: url("/client/public/flux/bgTestimonial.png");
+    background-image: url("/client/public/flux/bgTestimonial.png");
     @include for-big-desktop-up {
-      // background-image: url("/client/public/flux/bgTestimonial_large.png");
+      background-image: url("/client/public/flux/bgTestimonial_large.png");
     }
     #testimonials-container {
       @extend %container;
       @extend %section-padding;
-      border-bottom: 1px solid lightgrey;
+      border-bottom: 1px solid $flux_text_2;
       #testimonialsHeader,
       #testimonialsSubheader {
         text-align: center;
@@ -488,59 +490,195 @@
         }
       }
       #testimonialsHeader {
-        color: white;
+        color: $flux_text_1;
         margin-top: 0;
       }
       #testimonialsSubheader {
         margin-bottom: 80px;
-        color: $flux_grey_1;
+        color: $flux_text_2;
       }
-      #testimonials {
-        display: flex;
-        justify-content: space-between;
+      #carousel {
+        text-align: center;
+        position: relative;
+        width: 80%;
+        height: 350px;
+        margin: 0 auto;
+        overflow: hidden;
+        @include for-mobile {
+          width: 100%;
+        }
+        .slider-nav {
+          width: 1rem;
+          height: 1rem;
+          margin: 15rem 1rem 0 1rem;
+          border-radius: 50%;
+          background-color: $flux_text_1;
+          cursor: pointer;
+          // appearance: none;
+          // -webkit-appearance: none;
+          // -moz-appearance: none;
+        }
+        .slider-nav:checked {
+          animation: check 0.4s linear forwards;
+          -webkit-animation: check 0.4s linear forwards;
+        }
+        .slider-nav:checked:nth-of-type(1) ~ .testimonials {
+          left: 0%;
+        }
+        .slider-nav:checked:nth-of-type(2) ~ .testimonials {
+          left: -100%;
+        }
+        .slider-nav:checked:nth-of-type(3) ~ .testimonials {
+          left: -200%;
+        }
+        .testimonials {
+          display: flex;
+          position: absolute;
+          top: 0px;
+          width: 300%;
+          -webkit-transition: left 0.4s;
+          transition: left 0.4s;
+        }
+        .testimonial {
+          @extend %flex;
+          text-align: left;
+          height: auto;
+          color: $flux_text_1;
+          background-color: $flux_bg_2;
+          padding: 1rem 3rem 1rem 3rem;
+          border-radius: 8px;
+          line-height: 1.5;
+          @include for-mobile {
+            display: block;
+            margin-bottom: 20px;
+          }
+          .testimonialImage {
+            width: 100px;
+            height: 100px;
+            margin-right: 3rem;
+            border: 3px solid $flux_text_1;
+            border-radius: 100%;
+          }
+          .textimonialText {
+            width: 100%;
+          }
+          .testimonialFooter {
+            @extend %space-between;
+            font-size: 1rem;
+            margin-top: 2rem;
+            i {
+              margin-left: 2rem;
+              color: $flux_1;
+              cursor: pointer;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  #blog-section {
+    @extend %section-padding;
+    #blog-container {
+      @extend %container;
+      #blogHeader,
+      #blogSubheader {
+        text-align: center;
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+      #blogHeader {
+        color: $flux_text_1;
+        margin-top: 0;
+      }
+      #blogSubheader {
+        margin-bottom: 80px;
+        color: $flux_text_2;
+      }
+      #blogs {
+        @extend %space-between;
         @include for-mobile {
           display: block;
         }
-        .testimonial-column {
-          width: 33%;
+        .blog {
+          background-color: $flux_bg_2;
+          border-radius: 8px;
+          width: 32%;
+          color: $flux_text_1;
           @include for-mobile {
             width: 100%;
-          }
-        }
-        .testimonial {
-          color: white;
-          display: flex;
-          align-content: space-between;
-          background-color: $flux_bg_2;
-          padding: 20px;
-          border-radius: 8px;
-          margin-bottom: 5px;
-          @include for-mobile {
             margin-bottom: 20px;
           }
-          .testimonialImageWrapper {
-            margin-right: 15px;
+        }
+        .blogImage {
+          width: 100%;
+          border-top-right-radius: 8px;
+          border-top-left-radius: 8px;
+          cursor: pointer;
+        }
+        .blogInfo {
+          width: 90%;
+          margin: 0 auto;
+          h2 {
+            color: $flux_text_1;
           }
-
-          .testimonialImage {
-            width: 50px;
-            height: 50px;
-            border-radius: 100px;
-          }
-          .testimonialText {
-            font-weight: lighter;
-            margin: 0;
-          }
-          .testimonialName {
-            padding-top: 20px;
-            p {
-              margin: 0;
-            }
-          }
-          .testimonialName p:first-of-type {
-            color: $flux_2;
+          p {
+            color: $flux_text_2;
           }
         }
+        .blogTitle {
+          cursor: pointer;
+        }
+        .blogTitle:hover {
+          text-decoration: underline;
+        }
+        .blogFooter {
+          @extend %space-between;
+          img {
+            width: 30px;
+            height: 30px;
+            border-radius: 100%;
+          }
+        }
+        .blogAuthorContainer {
+          @extend %space-between;
+          width: 40%;
+        }
+        .blogAuthor {
+          cursor: pointer;
+        }
+        .blogAuthor:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  #CTA-section {
+    #CTA-container {
+      background: $flux_bg_1 url("/client/public/flux/bgCTA.png");
+      @extend %bg-rules;
+      @extend %space-between;
+      @extend %container;
+      width: $section-width;
+      margin: 0 auto;
+      padding: 5rem;
+      border-radius: 8px;
+      color: $flux_text_1;
+      background-color: $flux_bg_2;
+      height: 200px;
+      button {
+        padding: 1rem;
+        font-size: 1rem;
+        border-radius: 8px;
+        color: white;
+        background-color: $flux_1;
+        border-style: none;
+        cursor: pointer;
       }
     }
   }
@@ -549,7 +687,7 @@
     height: 400px;
     line-height: 1.5rem;
     background-color: $flux_bg_1;
-    color: white;
+    color: $flux_text_1;
     @extend %flex;
     @include for-mobile {
       height: auto;

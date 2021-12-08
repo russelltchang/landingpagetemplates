@@ -1,7 +1,5 @@
 #landing {
   #hero-section {
-    // background: url("/client/public/app/bgHero.png"), white;
-    @extend %bg-rules;
     #hero-container {
       text-align: center;
       @extend %container;
@@ -79,7 +77,8 @@
           .themeImage {
             height: 100%;
             width: 100%;
-            border-radius: 5px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
           }
           .buttons {
             position: absolute;

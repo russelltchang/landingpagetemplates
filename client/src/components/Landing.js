@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "/client/public/app/logo.png";
+import themeFlux from "/client/public/app/themeFlux.png";
 import themeOcean from "/client/public/app/themeOcean.png";
 import themeTundra from "/client/public/app/themeTundra.png";
 import PaypalButton from "./PaypalButton";
-import ResultModal from "./Modal";
 
 const Landing = (props) => {
   return (
@@ -108,11 +108,7 @@ const Landing = (props) => {
 
           <div className="themeContainer">
             <div className="themeImageContainer">
-              <img
-                className="themeImage"
-                src={themeTundra}
-                loading="lazy"
-              ></img>
+              <img className="themeImage" src={themeFlux} loading="lazy"></img>
               <div className="buttons">
                 <Link className="demoButton" to="/demo/flux" target="_blank">
                   Demo
