@@ -12,11 +12,8 @@ const Landing = (props) => {
       <div id="hero-section">
         <div id="hero-container">
           <div id="heroText">
-            <h1>Landing page templates</h1>
-            <h2>
-              Landing pages templates that help you convert more users and save
-              hours on building a website
-            </h2>
+            <h1>React landing page templates</h1>
+            <h2>Convert more users and save hours on building a website</h2>
           </div>
         </div>
       </div>
@@ -155,7 +152,7 @@ const Landing = (props) => {
             </div>
             <div>
               <a>About</a>
-              <a href="mailto:pagepick@protonmail.com">Contact</a>
+              <a href="mailto:sleekpages@protonmail.com">Contact</a>
             </div>
           </div>
         </div>

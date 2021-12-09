@@ -17,7 +17,6 @@ const Navbar = (props) => {
           <>
             <Link to="/">
               <img className="logo" src={logo} loading="lazy"></img>
-              <h2>Pagepick</h2>
             </Link>
             {props.resizer ? (
               <>
