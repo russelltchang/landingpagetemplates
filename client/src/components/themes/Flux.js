@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import Toolbar from "@mui/material/Toolbar";
-import AppBar from "@mui/material/AppBar";
-import logo1 from "/client/public/flux/logo1.png";
-import logo2 from "/client/public/flux/logo2.png";
+import logo from "/client/public/flux/logo.png";
 import hero from "/client/public/flux/hero.png";
 import feature1 from "/client/public/flux/feature1.png";
 import feature2 from "/client/public/flux/feature2.png";
@@ -88,11 +85,11 @@ const Flux = (props) => {
 
   return (
     <div id="flux">
-      <AppBar id="nav-section" elevation={0}>
-        <Toolbar id="nav-container" disableGutters={true}>
+      <div id="nav-section">
+        <div id="nav-container">
           <img
             className="logo"
-            src={scroll ? logo2 : logo1}
+            src={logo}
             loading="lazy"
             onClick={handleLogoClick}
           />
@@ -123,8 +120,8 @@ const Flux = (props) => {
               <a id="signUpLink">Sign up</a>
             </li>
           </div>
-        </Toolbar>
-      </AppBar>
+        </div>
+      </div>
 
       <div id="hero-section">
         <div id="hero-container">
@@ -199,8 +196,6 @@ const Flux = (props) => {
 
       <div id="benefits-section">
         <div id="benefits-container">
-          <h1 id="benefitsHeader">Benefits</h1>
-          <h2 id="benefitsSubheader">See all the SaaS product benefits</h2>
           <div
             className={"benefitRow " + (inView3 ? "fadeUp" : "invisible")}
             ref={ref3}
@@ -747,7 +742,7 @@ const Flux = (props) => {
           <div className="footerColumn" id="footerColumn1">
             <div>
               <a href="/flux">
-                <img className="logo" src={logo1} loading="lazy" />
+                <img className="logo" src={logo} loading="lazy" />
               </a>
             </div>
             <div className="description">

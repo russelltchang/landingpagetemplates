@@ -1,0 +1,12 @@
+//partials
+@import "abstracts/variables";
+@import "abstracts/placeholders";
+@import "abstracts/mixins";
+
+@import "base/base";
+
+//layout
+@import "layout/flux";
+
+//font
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap");

@@ -6,6 +6,7 @@
     color: white;
     position: absolute;
     top: 0;
+    width: 100%;
     @include for-big-desktop-up {
       height: 100px;
     }
@@ -87,12 +88,13 @@
           background-color: $flux_1;
           padding: 0.75rem;
           border-radius: 8px;
-          @extend %transition;
+        }
+        #signUpLink:hover {
+          background-color: $flux_hover;
         }
         #loginLink {
-          color: white;
+          color: $flux_text_1;
           padding: 0.75rem;
-          @extend %transition;
         }
       }
     }
@@ -147,6 +149,9 @@
         border-style: none;
         cursor: pointer;
       }
+      #heroButton:hover {
+        background-color: $flux_hover;
+      }
     }
 
     #heroImageContainer {
@@ -168,8 +173,7 @@
     #logos-container {
       @extend %flex;
       @extend %container;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      padding-bottom: $section-padding;
       #logos {
         @extend %space-between;
         width: 80%;
@@ -194,28 +198,7 @@
     }
     #benefits-container {
       @extend %section-padding;
-      border-bottom: 1px solid $flux_text_2;
-      margin: 0 auto;
-      width: $section-width;
-      max-width: $max-section-width;
-      #benefitsHeader,
-      #benefitsSubheader {
-        text-align: center;
-        width: 50%;
-        margin-left: auto;
-        margin-right: auto;
-        @include for-mobile {
-          width: 100%;
-        }
-      }
-      #benefitsHeader {
-        color: $flux_text_1;
-        margin-top: 0;
-      }
-      #benefitsSubheader {
-        margin-bottom: 80px;
-        color: $flux_text_2;
-      }
+      @extend %container;
       .benefitRow {
         @extend %flex;
         @include for-mobile {
@@ -226,14 +209,15 @@
       .benefit {
         width: 90%;
         margin: 0 auto;
+        text-align: center;
         @include for-mobile {
           margin-bottom: 50px;
           width: 100%;
         }
       }
       .fa {
-        color: white;
-        background: $flux_1;
+        color: $flux_1;
+        background: $flux_bg_2;
         padding: 12px;
         border-radius: 8px;
       }
@@ -250,8 +234,7 @@
   }
 
   #features-section {
-    padding-top: 70px;
-    // padding-bottom: calc(#{$section-padding}-30px);
+    @extend %section-padding;
     #features-container {
       @extend %container;
       #featuresHeader,
@@ -272,13 +255,15 @@
         color: $flux_text_2;
         margin-bottom: 80px;
       }
+      .feature:nth-of-type(1),
+      .feature:nth-of-type(2) {
+        margin-bottom: 90px;
+      }
       .feature {
         @extend %space-between;
         color: $flux_text_1;
-        margin-bottom: 70px;
         @include for-mobile {
           flex-direction: column;
-          margin-bottom: 70px;
         }
         .left,
         .right {
@@ -300,7 +285,6 @@
           }
         }
         .featureImageContainer {
-          // height: auto;
           @include for-mobile {
             order: 1;
           }
@@ -341,6 +325,10 @@
           background-color: $flux_1;
           border-style: none;
           cursor: pointer;
+        }
+
+        .ctaButton:hover {
+          background-color: $flux_hover;
         }
       }
     }
@@ -419,7 +407,7 @@
           color: $flux_text_1;
           background-color: $flux_bg_2;
           padding: 20px;
-          width: 30%;
+          width: 32%;
           border-radius: 8px;
           @include for-mobile {
             width: 100%;
@@ -464,6 +452,10 @@
             color: white;
             font-weight: bolder;
           }
+
+          .pricing-ctaButton:hover {
+            background-color: $flux_hover;
+          }
         }
       }
     }
@@ -481,7 +473,6 @@
     #testimonials-container {
       @extend %container;
       @extend %section-padding;
-      border-bottom: 1px solid $flux_text_2;
       #testimonialsHeader,
       #testimonialsSubheader {
         text-align: center;
@@ -504,7 +495,7 @@
         text-align: center;
         position: relative;
         width: 80%;
-        height: 350px;
+        height: 300px;
         margin: 0 auto;
         overflow: hidden;
         @include for-mobile {
@@ -654,6 +645,9 @@
         .blogAuthorContainer {
           @extend %space-between;
           width: 40%;
+          @include for-mobile {
+            width: 45%;
+          }
         }
         .blogAuthor {
           cursor: pointer;
@@ -680,6 +674,7 @@
       background-color: $flux_bg_2;
       height: 200px;
       @include for-mobile {
+        background-image: url("/client/public/flux/bgCTA_mobile.png");
         display: block;
         padding: 2rem;
         text-align: center;
@@ -696,6 +691,10 @@
         background-color: $flux_1;
         border-style: none;
         cursor: pointer;
+      }
+
+      button:hover {
+        background-color: $flux_hover;
       }
     }
   }

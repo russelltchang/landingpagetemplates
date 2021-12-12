@@ -58,6 +58,7 @@
 
 .resizer {
   background-color: rgb(8, 14, 34);
+  position: relative;
   a {
     @extend %flex;
     color: white;
@@ -69,6 +70,9 @@
   }
   #resizeIcons {
     @extend %space-between;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     @include for-mobile {
       display: none;
     }
