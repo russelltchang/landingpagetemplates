@@ -1,0 +1,65 @@
+#team-section {
+  background-color: $tundra_grey_2;
+  @extend %bg-rules;
+  padding-top: 70px;
+  padding-bottom: 70px;
+  #team-container {
+    @extend %container;
+    #teamHeader,
+    #teamSubheader {
+      text-align: center;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      @include for-mobile {
+        width: 100%;
+      }
+    }
+    #teamHeader {
+      margin-top: 0;
+    }
+    #teamSubheader {
+      margin-bottom: 80px;
+      color: $tundra_grey_1;
+    }
+    #teamMembers {
+      @extend %space-between;
+      @include for-mobile {
+        display: block;
+      }
+    }
+    .teamMember {
+      background-color: white;
+      box-shadow: 0px 5px 10px lightgrey;
+      width: 30%;
+      border-radius: 8px;
+      line-height: 1.5rem;
+      @include for-mobile {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      img {
+        width: 100%;
+        height: 300px;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        @include for-mobile {
+          height: 250px;
+        }
+        @include for-big-desktop-up {
+          height: 350px;
+        }
+      }
+      .teamMemberInfo {
+        text-align: center;
+        padding: 10px;
+      }
+      .position {
+        color: $tundra_2;
+      }
+      p {
+        margin: 0;
+      }
+    }
+  }
+}

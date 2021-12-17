@@ -1,0 +1,87 @@
+#video-section {
+  position: relative;
+  padding-top: 70px;
+  padding-bottom: 70px;
+  @extend %bg-rules;
+  background-image: url("/client/public/bgVideo.png");
+  @include for-big-desktop-up {
+    background-image: url("/client/public/bgVideo_large.png");
+  }
+  #videoTextContainer {
+    width: 50%;
+    margin: 0 auto;
+    text-align: center;
+    margin-bottom: 70px;
+    h2 {
+      color: $ocean_grey_1;
+    }
+    @include for-mobile {
+      width: 80%;
+    }
+  }
+  #videoContainer {
+    @extend %flex;
+    z-index: 100;
+    position: relative;
+    background-color: rgb(236, 236, 236);
+    border: 5px solid $ocean_1;
+    border-radius: 20px;
+    width: 60%;
+    height: 400px;
+    margin: 0 auto;
+    @include for-mobile {
+      width: 90%;
+      height: 250px;
+    }
+    @include for-big-desktop-up {
+      height: 600px;
+    }
+    #overlay {
+      position: fixed; /* Sit on top of the page content */
+      width: 100%; /* Full width (cover the whole page) */
+      height: 100%; /* Full height (cover the whole page) */
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 2;
+      iframe {
+        width: 60%;
+        height: 500px;
+        position: fixed; /* or absolute */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border: none;
+        @include for-mobile {
+          width: 90%;
+          height: 250px;
+        }
+        @include for-big-desktop-up {
+          height: 800px;
+        }
+      }
+    }
+
+    #circle {
+      @extend %flex;
+      cursor: pointer;
+      width: 80px;
+      height: 80px;
+      border-radius: 100px;
+      background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
+      animation: pulse 2s infinite;
+      i {
+        color: white;
+        @include for-big-desktop-up {
+          font-size: 2rem;
+        }
+      }
+      @include for-big-desktop-up {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  }
+}

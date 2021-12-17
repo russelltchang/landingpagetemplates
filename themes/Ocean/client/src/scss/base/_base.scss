@@ -22,49 +22,8 @@ textarea {
   resize: none;
 }
 
-#iframe-bg {
-  background-color: rgb(70, 70, 70);
-  position: absolute;
-  z-index: 1;
-  width: 100%;
-  height: calc(100% - 70px); /* removes outer scroll */
-}
-
-#iframe {
-  border: none;
-  position: absolute;
-  z-index: 2;
-  width: 100%;
-  height: calc(100% - 70px); /* removes outer scroll */
-}
-
-.mobile-iframe {
-  width: 360px !important;
-  left: 50%;
-  transform: translateX(-50%);
-  @include for-mobile {
-    width: 100%;
-  }
-}
-
 button:hover {
   box-shadow: 0 0.5em 0.5em -0.4em black;
-}
-
-.fadeRight {
-  animation: fadeRight 2s;
-  -webkit-animation: fadeRight 2s;
-  -moz-animation: fadeRight 2s;
-  -o-animation: fadeRight 2s;
-  -ms-animation: fadeRight 2s;
-}
-
-.fadeLeft {
-  animation: fadeLeft 2s;
-  -webkit-animation: fadeLeft 2s;
-  -moz-animation: fadeLeft 2s;
-  -o-animation: fadeLeft 2s;
-  -ms-animation: fadeLeft 2s;
 }
 
 .fadeUp {
@@ -75,58 +34,11 @@ button:hover {
   -ms-animation: fadeUp 2s;
 }
 
-.fadeDown {
-  animation: fadeDown 2s;
-  -webkit-animation: fadeDown 2s;
-  -moz-animation: fadeDown 2s;
-  -o-animation: fadeDown 2s;
-  -ms-animation: fadeDown 2s;
-}
-
-@keyframes fadeRight {
-  0% {
-    position: relative;
-    opacity: 0;
-    left: -100px;
-  }
-  100% {
-    position: relative;
-    opacity: 1;
-    left: 0;
-  }
-}
-
-@keyframes fadeLeft {
-  0% {
-    position: relative;
-    opacity: 0;
-    right: -100px;
-  }
-  100% {
-    position: relative;
-    opacity: 1;
-    right: 0;
-  }
-}
-
 @keyframes fadeUp {
   0% {
     position: relative;
     opacity: 0;
     bottom: -100px;
-  }
-  100% {
-    position: relative;
-    opacity: 1;
-    bottom: 0;
-  }
-}
-
-@keyframes fadeDown {
-  0% {
-    position: relative;
-    opacity: 0;
-    bottom: 100px;
   }
   100% {
     position: relative;

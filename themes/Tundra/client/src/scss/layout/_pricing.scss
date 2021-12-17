@@ -1,0 +1,121 @@
+#pricing-section {
+  @extend %section-padding;
+  #pricing-container {
+    @extend %container;
+    #pricingHeader,
+    #pricingSubheader {
+      text-align: center;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      @include for-mobile {
+        width: 100%;
+      }
+    }
+    #pricingHeader {
+      margin-top: 0;
+    }
+    #pricingSubheader {
+      color: $tundra_grey_1;
+    }
+    #switch {
+      @extend %flex;
+      color: $tundra_grey_1;
+      #toggle {
+        margin-right: 10px;
+        margin-left: 10px;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        width: 62px;
+        height: 32px;
+        display: inline-block;
+        position: relative;
+        border-radius: 50px;
+        overflow: hidden;
+        cursor: pointer;
+        background-color: $tundra_grey_1;
+        transition: background-color ease 0.3s;
+      }
+
+      #toggle:before {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        background: #fff;
+        left: 2px;
+        top: 2px;
+        border-radius: 50%;
+        transition: all cubic-bezier(0.3, 1.5, 0.7, 1) 0.3s;
+      }
+
+      #toggle:checked {
+        background-color: $tundra_1;
+      }
+
+      #toggle:checked:before {
+        left: 32px;
+      }
+    }
+    #plans {
+      @extend %space-between;
+      margin-top: 40px;
+
+      @include for-mobile {
+        display: block;
+      }
+      .plan {
+        @extend %bg-rules;
+        box-shadow: 0 3px 15px lightgrey;
+        padding: 20px;
+        width: 30%;
+        border-radius: 8px;
+        @include for-mobile {
+          width: 100%;
+          margin-bottom: 20px;
+        }
+        .planHeader {
+          @extend %space-between;
+          border-bottom: 1px solid lightgrey;
+          .billing {
+            color: $tundra_grey_1;
+          }
+          img {
+            width: 200px;
+          }
+        }
+        .planFeatures {
+          margin-top: 10px;
+          .planFeature {
+            padding-top: 10px;
+            padding-bottom: 10px;
+            .fa {
+              margin-right: 20px;
+            }
+            .fa-check {
+              color: $tundra_1;
+            }
+          }
+          .unavailable {
+            color: $tundra_grey_1;
+            opacity: 0.3;
+          }
+        }
+        .pricing-ctaButton {
+          @extend %flex;
+          width: 100%;
+          height: 50px;
+          margin-top: 10px;
+          background-color: $tundra_1;
+          border: none;
+          cursor: pointer;
+          border-radius: 5px;
+          color: white;
+          font-weight: bolder;
+        }
+      }
+    }
+  }
+}
