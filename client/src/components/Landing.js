@@ -152,6 +152,7 @@ const Landing = (props) => {
             </div>
             <div>
               <a>About</a>
+              <Link to="/license">License</Link>
               <a href="mailto:sleekpages@protonmail.com">Contact</a>
             </div>
           </div>

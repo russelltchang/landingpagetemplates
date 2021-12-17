@@ -1,0 +1,98 @@
+#nav-section {
+  background-color: rgba(184, 144, 144, 0);
+  color: white;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  @include for-big-desktop-up {
+    height: 100px;
+  }
+  #nav-container {
+    @extend %space-between;
+    @extend %container;
+    height: 90px;
+    a {
+      @extend %flex;
+      cursor: pointer;
+      &:focus {
+        outline: 0;
+        border: none;
+        outline-style: none;
+        -moz-outline-style: none;
+      }
+      &:active {
+        outline: 0;
+        border: none;
+        outline-style: none;
+        -moz-outline-style: none;
+      }
+    }
+    .logo {
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      margin-right: 0.5rem;
+      @extend %transition;
+    }
+    #hamburger {
+      display: none;
+      color: $flux_text_1;
+      @include for-mobile {
+        display: block;
+      }
+    }
+    #sidenav {
+      display: none;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 1;
+      background-color: $flux_1;
+      #closeButtonContainer {
+        @extend %container;
+        @extend %flex;
+        height: 70px;
+      }
+      i {
+        color: $flux_text_1;
+        margin-left: auto;
+      }
+      a {
+        clear: both;
+        display: block;
+        color: $flux_text_1;
+        align-items: left;
+        margin-bottom: 20px;
+        padding: 10px;
+      }
+      @include for-mobile {
+        display: block;
+      }
+    }
+    #navItems {
+      @extend %flex;
+      list-style: none;
+      @include for-mobile {
+        display: none;
+      }
+      li {
+        display: inline-block;
+        margin-left: 1.5rem;
+      }
+      #signUpLink {
+        color: white;
+        background-color: $flux_1;
+        padding: 0.75rem;
+        border-radius: 8px;
+      }
+      #signUpLink:hover {
+        background-color: $flux_hover;
+      }
+      #loginLink {
+        color: $flux_text_1;
+        padding: 0.75rem;
+      }
+    }
+  }
+}

@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Navbar";
 import Landing from "./Landing";
-import Ocean from "./themes/Ocean";
-import Flux from "./themes/Flux";
-import Tundra from "./themes/Tundra";
 import ResultModal from "./Modal";
+import License from "./License";
+import Ocean from "./themes/Ocean";
+import Tundra from "./themes/Tundra";
+import Flux from "./themes/Flux";
 
 const App = () => {
   let [desktopMode, setDesktopMode] = useState(true);
@@ -65,6 +66,22 @@ const App = () => {
               />
             }
           />
+
+          <Route
+            path="/license"
+            element={
+              <>
+                <Navbar
+                  handleOpen={handleOpen}
+                  handlePaid={handlePaid}
+                  handleError={handleError}
+                  handleClose={handleClose}
+                />
+                <License />
+              </>
+            }
+          />
+
           <Route path="/ocean" element={<Ocean />} />
           <Route
             path="/demo/ocean"

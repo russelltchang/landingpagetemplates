@@ -7,7 +7,6 @@
 html,
 body,
 #root {
-  // height: 100%; comment out to allow scrollTop on Privacy/terms page
   font-family: "Lato", sans-serif;
   // overflow-y: overlay; /*prevent scrollbar reduce page width */
   overflow-x: hidden;
@@ -21,31 +20,6 @@ textarea {
   font-family: inherit;
   font-size: inherit;
   resize: none;
-}
-
-#iframe-bg {
-  background-color: rgb(70, 70, 70);
-  position: absolute;
-  z-index: 1;
-  width: 100%;
-  height: calc(100% - 70px); /* removes outer scroll */
-}
-
-#iframe {
-  border: none;
-  position: absolute;
-  z-index: 2;
-  width: 100%;
-  height: calc(100% - 70px); /* removes outer scroll */
-}
-
-.mobile-iframe {
-  width: 360px !important;
-  left: 50%;
-  transform: translateX(-50%);
-  @include for-mobile {
-    width: 100%;
-  }
 }
 
 .invisible {

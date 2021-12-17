@@ -33,10 +33,6 @@
     "webpack-dev-server": "^4.6.0"
   },
   "dependencies": {
-    "@emotion/react": "^11.7.0",
-    "@emotion/styled": "^11.6.0",
-    "@mui/material": "^5.2.1",
-    "@mui/styles": "^5.2.1",
     "react-intersection-observer": "^8.33.0",
     "react-router-dom": "^6.0.2"
   }

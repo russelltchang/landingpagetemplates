@@ -44,7 +44,7 @@ const Flux = (props) => {
   });
   const [ref2, inView2] = useInView({
     triggerOnce: true,
-    threshold: 0.9,
+    threshold: 0.3,
   });
   const [ref3, inView3] = useInView({
     triggerOnce: true,
