@@ -1,9 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
+//images
 import logo from "/client/public/app/logo.png";
+//Material UI
 import Toolbar from "@mui/material/Toolbar";
 import AppBar from "@mui/material/AppBar";
-import PaypalButton from "./PaypalButton";
+//components
+import PaypalButton from "../components/PaypalButton";
 
 const Navbar = (props) => {
   return (

@@ -1,12 +1,22 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+//components
+import ResultModal from "../components/Modal";
+//layout
 import Navbar from "./Navbar";
 import Landing from "./Landing";
-import ResultModal from "./Modal";
 import License from "./License";
-import Ocean from "./themes/Ocean";
-import Tundra from "./themes/Tundra";
-import Flux from "./themes/Flux";
+//themes
+import Ocean from "../themes/Ocean";
+import Tundra from "../themes/Tundra";
+import Flux from "../themes/Flux";
+import Sweet from "../themes/Sweet";
+//pages
+import SweetAbout from "../pages/SweetAbout";
+import SweetEntry from "../pages/SweetEntry";
+import SweetEntries from "../pages/SweetEntries";
+import SweetBooks from "../pages/SweetBooks";
+import SweetContact from "../pages/SweetContact";
 
 const App = () => {
   let [desktopMode, setDesktopMode] = useState(true);
@@ -128,6 +138,29 @@ const App = () => {
                   className={desktopMode ? null : "mobile-iframe"}
                   src="/flux"
                   title="Flux Theme"
+                />
+              </>
+            }
+          />
+
+          <Route path="/sweet" element={<Sweet />} />
+          <Route path="/sweet/about" element={<SweetAbout />} />
+          <Route path="/sweet/entry" element={<SweetEntry />} />
+          <Route path="/sweet/entries" element={<SweetEntries />} />
+          <Route path="/sweet/books" element={<SweetBooks />} />
+          <Route path="/sweet/contact" element={<SweetContact />} />
+
+          <Route
+            path="/demo/sweet"
+            element={
+              <>
+                <Navbar theme="sweet" resizer={true} resize={handleResize} />
+                <div id="iframe-bg"></div>
+                <iframe
+                  id="iframe"
+                  className={desktopMode ? null : "mobile-iframe"}
+                  src="/sweet"
+                  title="Sweet Theme"
                 />
               </>
             }
