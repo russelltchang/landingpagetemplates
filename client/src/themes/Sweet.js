@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 //images
 import blog1 from "/client/public/sweet/blog1.png";
 import blog2 from "/client/public/sweet/blog2.png";
@@ -43,19 +43,45 @@ const Sweet = () => {
 
           <div id="nav-items">
             <div>
-              <Link to="/sweet">Home</Link>
+              <NavLink
+                to="/sweet"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+                end
+              >
+                Home
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/about">About</Link>
+              <NavLink
+                to="/sweet/about"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                About
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/entries">Blog</Link>
+              <NavLink
+                to="/sweet/entries"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                Blog
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/books">Books</Link>
+              <NavLink
+                to="/sweet/books"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                Books
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/contact">Contact</Link>
+              <NavLink
+                to="/sweet/contact"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                Contact
+              </NavLink>
             </div>
             <div>
               <i className="fa fa-instagram"></i>
@@ -71,9 +97,57 @@ const Sweet = () => {
               <div id="closeButtonContainer">
                 <i className="fa fa-times fa-2x" onClick={handleNavClick}></i>
               </div>
-              <a>Login</a>
-              <a>Sign Up</a>
-              <a>Contact</a>
+              <div>
+                <NavLink
+                  to="/sweet"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                  end
+                >
+                  Home
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/about"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  About
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/entries"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  Blog
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/books"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  Books
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/contact"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  Contact
+                </NavLink>
+              </div>
             </div>
           ) : null}
         </div>
@@ -83,14 +157,12 @@ const Sweet = () => {
         <div id="blog-section">
           <div id="blog-container">
             <div className="blog-entry">
-              <Link to="/sweet/entry">
-                <h2 className="blog-title">
-                  3 Reasons Everyone Should Visit This Museum
-                </h2>
-              </Link>
-              <Link to="/sweet/entry">
+              <NavLink to="/sweet/entry">
+                <h2 className="blog-title">Blog Title Here</h2>
+              </NavLink>
+              <NavLink to="/sweet/entry">
                 <img className="blog-image" src={blog1} loading="lazy" />
-              </Link>
+              </NavLink>
 
               <p className="blog-summary">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
@@ -99,13 +171,13 @@ const Sweet = () => {
               </p>
               <div className="blog-footer">
                 <div>
-                  <Link to="/sweet/entry">
+                  <NavLink to="/sweet/entry">
                     <span>Read More</span>
                     <i
                       className="fa fa-angle-double-right"
                       aria-hidden="true"
                     ></i>
-                  </Link>
+                  </NavLink>
                 </div>
                 <div>
                   <i className="fa fa-comment" aria-hidden="true"></i>
@@ -114,8 +186,13 @@ const Sweet = () => {
               </div>
             </div>
             <div className="blog-entry">
-              <h2 className="blog-title">Title Here</h2>
-              <img className="blog-image" src={blog2} loading="lazy" />
+              <NavLink to="/sweet/entry">
+                <h2 className="blog-title">Blog Title Here</h2>
+              </NavLink>
+              <NavLink to="/sweet/entry">
+                <img className="blog-image" src={blog2} loading="lazy" />
+              </NavLink>
+
               <p className="blog-summary">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -123,11 +200,13 @@ const Sweet = () => {
               </p>
               <div className="blog-footer">
                 <div>
-                  <span>Read More</span>
-                  <i
-                    className="fa fa-angle-double-right"
-                    aria-hidden="true"
-                  ></i>
+                  <NavLink to="/sweet/entry">
+                    <span>Read More</span>
+                    <i
+                      className="fa fa-angle-double-right"
+                      aria-hidden="true"
+                    ></i>
+                  </NavLink>
                 </div>
                 <div>
                   <i className="fa fa-comment" aria-hidden="true"></i>
@@ -136,8 +215,13 @@ const Sweet = () => {
               </div>
             </div>
             <div className="blog-entry">
-              <h2 className="blog-title">Title Here</h2>
-              <img className="blog-image" src={blog3} loading="lazy" />
+              <NavLink to="/sweet/entry">
+                <h2 className="blog-title">Blog Title Here</h2>
+              </NavLink>
+              <NavLink to="/sweet/entry">
+                <img className="blog-image" src={blog3} loading="lazy" />
+              </NavLink>
+
               <p className="blog-summary">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -145,21 +229,28 @@ const Sweet = () => {
               </p>
               <div className="blog-footer">
                 <div>
-                  <span>Read More</span>
-                  <i
-                    className="fa fa-angle-double-right"
-                    aria-hidden="true"
-                  ></i>
+                  <NavLink to="/sweet/entry">
+                    <span>Read More</span>
+                    <i
+                      className="fa fa-angle-double-right"
+                      aria-hidden="true"
+                    ></i>
+                  </NavLink>
                 </div>
                 <div>
                   <i className="fa fa-comment" aria-hidden="true"></i>
-                  <span>8 comments</span>
+                  <span>9 comments</span>
                 </div>
               </div>
             </div>
             <div className="blog-entry">
-              <h2 className="blog-title">Title Here</h2>
-              <img className="blog-image" src={blog1} loading="lazy" />
+              <NavLink to="/sweet/entry">
+                <h2 className="blog-title">Blog Title Here</h2>
+              </NavLink>
+              <NavLink to="/sweet/entry">
+                <img className="blog-image" src={blog1} loading="lazy" />
+              </NavLink>
+
               <p className="blog-summary">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -167,11 +258,13 @@ const Sweet = () => {
               </p>
               <div className="blog-footer">
                 <div>
-                  <span>Read More</span>
-                  <i
-                    className="fa fa-angle-double-right"
-                    aria-hidden="true"
-                  ></i>
+                  <NavLink to="/sweet/entry">
+                    <span>Read More</span>
+                    <i
+                      className="fa fa-angle-double-right"
+                      aria-hidden="true"
+                    ></i>
+                  </NavLink>
                 </div>
                 <div>
                   <i className="fa fa-comment" aria-hidden="true"></i>
@@ -180,8 +273,13 @@ const Sweet = () => {
               </div>
             </div>
             <div className="blog-entry">
-              <h2 className="blog-title">Title Here</h2>
-              <img className="blog-image" src={blog2} loading="lazy" />
+              <NavLink to="/sweet/entry">
+                <h2 className="blog-title">Blog Title Here</h2>
+              </NavLink>
+              <NavLink to="/sweet/entry">
+                <img className="blog-image" src={blog2} loading="lazy" />
+              </NavLink>
+
               <p className="blog-summary">
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
                 eiusmod tempor incididunt ut labore et dolore magna aliqua.
@@ -189,11 +287,13 @@ const Sweet = () => {
               </p>
               <div className="blog-footer">
                 <div>
-                  <span>Read More</span>
-                  <i
-                    className="fa fa-angle-double-right"
-                    aria-hidden="true"
-                  ></i>
+                  <NavLink to="/sweet/entry">
+                    <span>Read More</span>
+                    <i
+                      className="fa fa-angle-double-right"
+                      aria-hidden="true"
+                    ></i>
+                  </NavLink>
                 </div>
                 <div>
                   <i className="fa fa-comment" aria-hidden="true"></i>
@@ -201,33 +301,12 @@ const Sweet = () => {
                 </div>
               </div>
             </div>
-            <div className="blog-entry">
-              <h2 className="blog-title">Title Here</h2>
-              <img className="blog-image" src={blog3} loading="lazy" />
-              <p className="blog-summary">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                Egestas purus viverra accumsan in nisl nisi.
-              </p>
-              <div className="blog-footer">
-                <div>
-                  <span>Read More</span>
-                  <i
-                    className="fa fa-angle-double-right"
-                    aria-hidden="true"
-                  ></i>
-                </div>
-                <div>
-                  <i className="fa fa-comment" aria-hidden="true"></i>
-                  <span>8 comments</span>
-                </div>
-              </div>
-            </div>
+
             <div id="button-container">
-              <Link to="/sweet/entries">
+              <NavLink to="/sweet/entries">
                 <span>See More</span>
                 <i className="fa fa-angle-double-right" aria-hidden="true"></i>
-              </Link>
+              </NavLink>
             </div>
           </div>
         </div>
@@ -296,8 +375,14 @@ const Sweet = () => {
 
       <div id="footer-section">
         <div id="footer-container">
-          <div>Footer Stuff</div>
-          <div>Footer Stuff</div>
+          <div>Copyright &copy; 2023, Anatomy of Art</div>
+          <div>
+            <i className="fa fa-instagram"></i>
+            <i className="fa fa-pinterest"></i>
+            <i className="fa fa-facebook"></i>
+            <i className="fa fa-youtube"></i>
+            <i className="fa fa-rss"></i>
+          </div>
         </div>
       </div>
     </div>

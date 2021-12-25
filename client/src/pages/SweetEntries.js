@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import blog1 from "/client/public/sweet/blog1.png";
 import blog2 from "/client/public/sweet/blog2.png";
 import blog3 from "/client/public/sweet/blog3.png";
@@ -35,19 +35,45 @@ const SweetEntries = () => {
 
           <div id="nav-items">
             <div>
-              <Link to="/sweet">Home</Link>
+              <NavLink
+                to="/sweet"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+                end
+              >
+                Home
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/about">About</Link>
+              <NavLink
+                to="/sweet/about"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                About
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/entries">Blog</Link>
+              <NavLink
+                to="/sweet/entries"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                Blog
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/books">Books</Link>
+              <NavLink
+                to="/sweet/books"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                Books
+              </NavLink>
             </div>
             <div>
-              <Link to="/sweet/contact">Contact</Link>
+              <NavLink
+                to="/sweet/contact"
+                className={({ isActive }) => (isActive ? "active" : "inactive")}
+              >
+                Contact
+              </NavLink>
             </div>
             <div>
               <i className="fa fa-instagram"></i>
@@ -63,9 +89,57 @@ const SweetEntries = () => {
               <div id="closeButtonContainer">
                 <i className="fa fa-times fa-2x" onClick={handleNavClick}></i>
               </div>
-              <a>Login</a>
-              <a>Sign Up</a>
-              <a>Contact</a>
+              <div>
+                <NavLink
+                  to="/sweet"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                  end
+                >
+                  Home
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/about"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  About
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/entries"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  Blog
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/books"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  Books
+                </NavLink>
+              </div>
+              <div>
+                <NavLink
+                  to="/sweet/contact"
+                  className={({ isActive }) =>
+                    isActive ? "active" : "inactive"
+                  }
+                >
+                  Contact
+                </NavLink>
+              </div>
             </div>
           ) : null}
         </div>
@@ -196,12 +270,14 @@ const SweetEntries = () => {
 
       <div id="footer-section">
         <div id="footer-container">
-          <div>Footer Stuff</div>
-          <div>Footer Stuff</div>
-          <div>Footer Stuff</div>
-          <div>Footer Stuff</div>
-          <div>Footer Stuff</div>
-          <div>Footer Stuff</div>
+          <div>Copyright &copy; 2023, Anatomy of Art</div>
+          <div>
+            <i className="fa fa-instagram"></i>
+            <i className="fa fa-pinterest"></i>
+            <i className="fa fa-facebook"></i>
+            <i className="fa fa-youtube"></i>
+            <i className="fa fa-rss"></i>
+          </div>
         </div>
       </div>
     </div>

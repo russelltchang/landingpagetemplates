@@ -1,30 +1,48 @@
 #sweet {
   background-color: $sweet_bg_1;
   font-family: "Heebo", sans-serif;
+  a {
+    text-decoration: none;
+    color: black;
+  }
   #title-section {
     padding-top: 50px;
     padding-bottom: 50px;
+    @include for-mobile {
+      padding-top: 200px;
+    }
     #title-container {
       @extend %container;
       text-align: center;
+      @include for-mobile {
+        padding-bottom: 70px;
+        border-bottom: $sweet_border;
+      }
     }
     h1 {
       font-family: "Playfair Display", serif;
       font-size: 8rem;
       margin: 0;
+      @include for-mobile {
+        font-size: 5rem;
+      }
     }
     h2 {
       margin: 0;
       font-size: 3rem;
       font-weight: lighter;
+      @include for-mobile {
+        font-size: 2rem;
+      }
     }
   }
 
   #nav-section {
     background-color: rgba(184, 144, 144, 0);
     width: 100%;
-    @include for-big-desktop-up {
-      height: 80px;
+    @include for-mobile {
+      position: absolute;
+      top: 0;
     }
     #nav-container {
       @extend %space-between;
@@ -32,12 +50,20 @@
       height: 60px;
       border-top: $sweet_border;
       border-bottom: $sweet_border;
+      @include for-mobile {
+        border: none;
+        height: auto;
+      }
+      .active {
+        background-color: $sweet_bg_2;
+      }
       #nav-items {
         @extend %space-between;
         width: 80%;
         height: 100%;
         margin: 0 auto;
         list-style: none;
+        font-weight: bolder;
         @include for-mobile {
           display: none;
         }
@@ -46,7 +72,10 @@
           flex-grow: 100;
           height: 100%;
           a {
+            @extend %flex;
             cursor: pointer;
+            width: 100%;
+            height: 100%;
             &:focus {
               outline: 0;
               border: none;
@@ -64,9 +93,10 @@
             cursor: pointer;
             margin-left: 1.5rem;
             font-size: 1.3rem;
+            opacity: 0.5;
             transition: 0.3s;
             &:hover {
-              color: $sweet_1;
+              opacity: 1;
             }
           }
         }
@@ -76,6 +106,10 @@
         display: none;
         @include for-mobile {
           display: block;
+          margin-left: auto;
+          font-size: 3rem;
+          padding-top: 3rem;
+          padding-bottom: 3rem;
         }
       }
       #sidenav {
@@ -85,14 +119,25 @@
         top: 0;
         right: 0;
         z-index: 1;
-        background-color: $sweet_bg_1;
+        background-color: $sweet_bg_2;
+        @include for-mobile {
+          display: block;
+        }
         #closeButtonContainer {
           @extend %container;
           @extend %flex;
           height: 70px;
+          @include for-mobile {
+            height: auto;
+          }
         }
         i {
           margin-left: auto;
+          @include for-mobile {
+            font-size: 4rem;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+          }
         }
         a {
           clear: both;
@@ -100,9 +145,10 @@
           align-items: left;
           margin-bottom: 20px;
           padding: 10px;
-        }
-        @include for-mobile {
-          display: block;
+          @include for-mobile {
+            font-size: 2rem;
+            padding-left: 5rem;
+          }
         }
       }
     }
@@ -111,26 +157,51 @@
   #main-section {
     @extend %container;
     overflow: auto;
+    h2 {
+      font-family: "Playfair Display", serif;
+    }
     #blog-section {
       padding-top: 30px;
-      padding-bottom: 30px;
-      width: 60%;
+      padding-bottom: 100px;
+      width: 63%;
       float: left;
       border-right: $sweet_border;
+      @include for-mobile {
+        float: none;
+        width: 100%;
+        font-size: 2rem;
+        border: none;
+      }
       #blog-container {
         width: 90%;
+        @include for-mobile {
+          width: 100%;
+        }
       }
       .blog-entry {
         margin-bottom: 50px;
+        @include for-mobile {
+          margin-bottom: 100px;
+        }
         .blog-image {
           width: 100%;
+          border: $sweet_border;
         }
         .blog-footer {
           @extend %space-between;
+          @include for-mobile {
+            div:nth-of-type(2) {
+              display: none;
+            }
+          }
+          div:nth-of-type(2) {
+            opacity: 0.5;
+          }
           a {
+            opacity: 0.5;
             transition: 0.3s;
             &:hover {
-              color: $sweet_1;
+              opacity: 1;
             }
           }
           .fa {
@@ -144,7 +215,7 @@
         a {
           @extend %flex;
           padding: 0.5rem 2rem 0.5rem 2rem;
-          background-color: $sweet_1;
+          background-color: black;
           color: white;
           cursor: pointer;
         }
@@ -158,6 +229,11 @@
       padding-bottom: 30px;
       width: 30%;
       float: right;
+      @include for-mobile {
+        float: none;
+        font-size: 2rem;
+        width: 100%;
+      }
       #side-container {
         margin: 0 auto;
         width: 100%;
@@ -176,6 +252,21 @@
             width: 100%;
             height: 40px;
             margin-bottom: 10px;
+            border: $sweet_border;
+            &:focus {
+              outline: none;
+            }
+            @include for-mobile {
+              font-size: 2rem;
+              height: 80px;
+            }
+          }
+          input[type="submit"] {
+            cursor: pointer;
+            @include for-mobile {
+              font-size: 2rem;
+              height: 80px;
+            }
           }
           form {
             border: $sweet_border;
@@ -184,6 +275,9 @@
           }
           .book:nth-of-type(1) {
             margin-bottom: 50px;
+            @include for-mobile {
+              margin-bottom: 100px;
+            }
           }
           .instagram-row {
             @extend %space-between;
@@ -204,7 +298,13 @@
             width: 100%;
             padding: 1rem;
             font-size: 1.3rem;
+            @include for-mobile {
+              font-size: 2rem;
+            }
           }
+        }
+        section:nth-last-of-type(1) {
+          border-bottom: none;
         }
       }
     }
@@ -215,6 +315,10 @@
     margin: 0 auto;
     width: 60%;
     max-width: $max-section-width;
+    @include for-mobile {
+      width: 90%;
+      font-size: 2rem;
+    }
     div {
       width: 100%;
     }
@@ -226,13 +330,19 @@
 
   #entry-section {
     @extend %section-padding;
-    @extend %container;
+    margin: 0 auto;
+    width: 70%;
+    max-width: $max-section-width;
+    @include for-mobile {
+      width: 90%;
+      font-size: 2rem;
+    }
     img {
       width: 100%;
     }
     blockquote {
       padding-left: 1rem;
-      border-left: 5px solid $sweet_1;
+      border-left: 5px solid rgb(64, 74, 167);
       font-size: 2rem;
       font-weight: bolder;
     }
@@ -243,13 +353,32 @@
     margin: 0 auto;
     width: 70%;
     max-width: $max-section-width;
+    @include for-mobile {
+      width: 90%;
+    }
     .entries-row {
       @extend %space-between;
       margin-bottom: 100px;
+      @include for-mobile {
+        display: block;
+      }
       .blog-entry {
         width: 45%;
-        img {
+        @include for-mobile {
           width: 100%;
+          margin-bottom: 100px;
+          font-size: 2rem;
+        }
+        img {
+          border: $sweet_border;
+          width: 100%;
+        }
+        span {
+          transition: 0.3s;
+          opacity: 0.5;
+          &:hover {
+            opacity: 1;
+          }
         }
       }
     }
@@ -260,13 +389,25 @@
     margin: 0 auto;
     width: 70%;
     max-width: $max-section-width;
+    @include for-mobile {
+      width: 90%;
+    }
     .books-row {
       @extend %space-between;
       margin-bottom: 100px;
+      @include for-mobile {
+        display: block;
+      }
       .book {
         width: 45%;
+        @include for-mobile {
+          width: 100%;
+          margin-bottom: 100px;
+          font-size: 2rem;
+        }
       }
       img {
+        border: $sweet_border;
         width: 100%;
       }
     }
@@ -274,43 +415,96 @@
 
   #contact-section {
     @extend %section-padding;
-    @extend %container;
+    margin: 0 auto;
+    width: 60%;
+    max-width: $max-section-width;
+    @include for-mobile {
+      width: 90%;
+    }
+    h1 {
+      text-align: center;
+    }
     input[type="text"],
     input[type="email"] {
       width: 48%;
       height: 40px;
+      padding-left: 1rem;
+      border: $sweet_border;
+      outline: none;
+      @include for-mobile {
+        width: 100%;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        height: auto;
+        padding: 1rem;
+      }
     }
     input[type="email"] {
       float: right;
     }
     input[type="submit"] {
       width: 100%;
-      height: 40px;
+      height: 50px;
+      cursor: pointer;
+      @include for-mobile {
+        font-size: 1.5rem;
+        height: auto;
+        padding: 1rem;
+      }
     }
     textarea {
       width: 100%;
       height: 200px;
       margin-top: 20px;
       margin-bottom: 20px;
+      padding: 1rem;
+      border: $sweet_border;
+      outline: none;
+      @include for-mobile {
+        font-size: 1.5rem;
+        margin-top: 0;
+      }
     }
   }
 
   #footer-section {
     height: 100px;
-    line-height: 1.5rem;
-    background-color: $sweet_bg_1;
     @extend %flex;
     @include for-mobile {
+      padding-bottom: 30px;
       height: auto;
-      padding-top: 70px;
-      text-align: center;
+      font-size: 1.5rem;
     }
     #footer-container {
       @extend %space-between;
       @extend %container;
-      height: 50%;
+      height: 100%;
+      border-top: $sweet_border;
       @include for-mobile {
         display: block;
+      }
+      div {
+        @include for-mobile {
+          margin-top: 20px;
+        }
+      }
+      div:nth-of-type(1) {
+        opacity: 0.5;
+      }
+      .fa {
+        cursor: pointer;
+        opacity: 0.5;
+        margin-left: 1.5rem;
+        font-size: 1.3rem;
+        transition: 0.3s;
+        &:hover {
+          opacity: 1;
+        }
+        @include for-mobile {
+          font-size: 1.5rem;
+          margin-right: 1.5rem;
+          margin-left: 0;
+        }
       }
     }
   }

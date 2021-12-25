@@ -1,0 +1,28 @@
+#books-section {
+  @extend %section-padding;
+  margin: 0 auto;
+  width: 70%;
+  max-width: $max-section-width;
+  @include for-mobile {
+    width: 90%;
+  }
+  .books-row {
+    @extend %space-between;
+    margin-bottom: 100px;
+    @include for-mobile {
+      display: block;
+    }
+    .book {
+      width: 45%;
+      @include for-mobile {
+        width: 100%;
+        margin-bottom: 100px;
+        font-size: 2rem;
+      }
+    }
+    img {
+      border: $sweet_border;
+      width: 100%;
+    }
+  }
+}
