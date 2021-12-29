@@ -5,7 +5,9 @@ import ResultModal from "../components/Modal";
 //layout
 import Navbar from "./Navbar";
 import Landing from "./Landing";
+import Privacy from "./Privacy";
 import License from "./License";
+import Refund from "./Refund";
 //themes
 import Ocean from "../themes/Ocean";
 import Tundra from "../themes/Tundra";
@@ -78,6 +80,21 @@ const App = () => {
           />
 
           <Route
+            path="/privacy"
+            element={
+              <>
+                <Navbar
+                  handleOpen={handleOpen}
+                  handlePaid={handlePaid}
+                  handleError={handleError}
+                  handleClose={handleClose}
+                />
+                <Privacy />
+              </>
+            }
+          />
+
+          <Route
             path="/license"
             element={
               <>
@@ -88,6 +105,21 @@ const App = () => {
                   handleClose={handleClose}
                 />
                 <License />
+              </>
+            }
+          />
+
+          <Route
+            path="/refund"
+            element={
+              <>
+                <Navbar
+                  handleOpen={handleOpen}
+                  handlePaid={handlePaid}
+                  handleError={handleError}
+                  handleClose={handleClose}
+                />
+                <Refund />
               </>
             }
           />

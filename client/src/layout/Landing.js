@@ -2,8 +2,9 @@ import React from "react";
 import { Link } from "react-router-dom";
 //components
 import PaypalButton from "../components/PaypalButton";
+//layout
+import Footer from "./Footer";
 //images
-import logo from "/client/public/app/logo.png";
 import themeFlux from "/client/public/app/themeFlux.png";
 import themeOcean from "/client/public/app/themeOcean.png";
 import themeTundra from "/client/public/app/themeTundra.png";
@@ -188,20 +189,7 @@ const Landing = (props) => {
           </div>
         </div>
       </div>
-      <div id="footer">
-        <div className="footerRows">
-          <div className="footerRow">
-            <div>
-              <img className="logo" src={logo} loading="lazy"></img>
-            </div>
-            <div>
-              <a>About</a>
-              <Link to="/license">License</Link>
-              <a href="mailto:sleekpages@protonmail.com">Contact</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Footer />
     </div>
   );
 };
