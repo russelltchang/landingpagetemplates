@@ -1,0 +1,12 @@
+#CTA-section {
+  padding-bottom: 70px;
+  #CTA-container {
+    @extend %container;
+    @extend %space-between;
+    background: linear-gradient(to right, $primary_1, $primary_2);
+    padding: 4rem;
+    h1 {
+      color: white;
+    }
+  }
+}

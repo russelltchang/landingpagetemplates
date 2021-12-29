@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 //components
 import PaypalButton from "../components/PaypalButton";
 //layout
+import CTA from "./CTA";
 import Footer from "./Footer";
 //images
 import themeFlux from "/client/public/app/themeFlux.png";
@@ -189,6 +190,7 @@ const Landing = (props) => {
           </div>
         </div>
       </div>
+      <CTA />
       <Footer />
     </div>
   );

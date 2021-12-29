@@ -33,7 +33,19 @@ const Footer = () => {
         </div>
         <div className="footer-column">
           <h4>Socials</h4>
-          <div className="footerLink">Twitter</div>
+          <div className="footerLink">
+            <a href="https://twitter.com/Pagepick1" target="_blank">
+              Twitter
+            </a>
+          </div>
+          <div className="footerLink">
+            <a
+              href="https://www.indiehackers.com/product/pagepick"
+              target="_blank"
+            >
+              Indie Hackers
+            </a>
+          </div>
         </div>
       </div>
     </div>
