@@ -118,4 +118,38 @@
       }
     }
   }
+
+  #CTA-section {
+    padding-bottom: 70px;
+    #CTA-container {
+      @extend %container;
+      @extend %space-between;
+      background: linear-gradient(to right, $primary_1, $primary_2);
+      padding: 4rem;
+      h1 {
+        color: white;
+      }
+      div:nth-of-type(2) {
+        position: relative;
+      }
+      #paypalButtonContainer {
+        opacity: 0;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50%; /* this works to an extent, has minwidth that can't be undone */
+      }
+      #buyButton {
+        @extend %flex;
+        width: 150px; /* eyeballed to make same width as paypal button */
+        height: 50px;
+        background: linear-gradient(to top right, orange 0%, yellow 100%);
+        cursor: pointer;
+        font-weight: bolder;
+        span {
+          color: black;
+        }
+      }
+    }
+  }
 }

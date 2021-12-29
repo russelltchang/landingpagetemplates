@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 //components
 import PaypalButton from "../components/PaypalButton";
 //layout
-import CTA from "./CTA";
 import Footer from "./Footer";
 //images
 import themeFlux from "/client/public/app/themeFlux.png";
@@ -190,7 +189,28 @@ const Landing = (props) => {
           </div>
         </div>
       </div>
-      <CTA />
+      <div id="CTA-section">
+        <div id="CTA-container">
+          <div>
+            <h1>Are you ready to launch a website today?</h1>
+          </div>
+          <div>
+            <div id="paypalButtonContainer">
+              <PaypalButton
+                cta={true}
+                theme="All"
+                handleOpen={props.handleOpen}
+                handlePaid={props.handlePaid}
+                handleError={props.handleError}
+                handleClose={props.handleClose}
+              />
+            </div>
+            <a id="buyButton">
+              <span>Buy All - $50</span>
+            </a>
+          </div>
+        </div>
+      </div>
       <Footer />
     </div>
   );
