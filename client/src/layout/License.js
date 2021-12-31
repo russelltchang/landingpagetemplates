@@ -3,7 +3,7 @@ import Footer from "./Footer";
 
 const License = () => {
   return (
-    <>
+    <div className="footer-item">
       <div id="license-section">
         <div id="license-container">
           <h1>License</h1>
@@ -58,7 +58,7 @@ const License = () => {
         </div>
       </div>
       <Footer />
-    </>
+    </div>
   );
 };
 

@@ -192,7 +192,9 @@ const Landing = (props) => {
       <div id="CTA-section">
         <div id="CTA-container">
           <div>
-            <h1>Are you ready to launch a website today?</h1>
+            <h1>
+              Get all the templates now for <s>$116</s> $50
+            </h1>
           </div>
           <div>
             <div id="paypalButtonContainer">
@@ -206,7 +208,7 @@ const Landing = (props) => {
               />
             </div>
             <a id="buyButton">
-              <span>Buy All - $50</span>
+              <span>Buy All</span>
             </a>
           </div>
         </div>

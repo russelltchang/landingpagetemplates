@@ -1,9 +1,13 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Footer from "./Footer";
 
 const Refund = () => {
+  useEffect(() => {
+    document.documentElement.scrollTo(0, 0);
+  }, []);
+
   return (
-    <>
+    <div className="footer-item">
       <div id="refund-section">
         <div id="refund-container">
           <h1>Refund</h1>
@@ -38,7 +42,7 @@ const Refund = () => {
         </div>
       </div>
       <Footer />
-    </>
+    </div>
   );
 };
 

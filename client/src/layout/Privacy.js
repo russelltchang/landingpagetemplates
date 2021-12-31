@@ -3,7 +3,7 @@ import Footer from "./Footer";
 
 const Privacy = () => {
   return (
-    <>
+    <div className="footer-item">
       <div id="privacy-section">
         <div id="privacy-container">
           <h1>Privacy Policy</h1>
@@ -65,7 +65,7 @@ const Privacy = () => {
         </div>
       </div>
       <Footer />
-    </>
+    </div>
   );
 };
 

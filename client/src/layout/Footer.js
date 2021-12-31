@@ -30,6 +30,9 @@ const Footer = () => {
           <div className="footerLink">
             <a href="mailto:sleekpages@protonmail.com">Contact</a>
           </div>
+          <div className="footerLink">
+            <Link to="/documentation">Documentation</Link>
+          </div>
         </div>
         <div className="footer-column">
           <h4>Socials</h4>

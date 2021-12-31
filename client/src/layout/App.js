@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 //components
 import ResultModal from "../components/Modal";
+// import ScrollToTop from "../components/ScrollToTop";
 //layout
 import Navbar from "./Navbar";
 import Landing from "./Landing";
 import Privacy from "./Privacy";
 import License from "./License";
 import Refund from "./Refund";
+import Documentation from "./Documentation";
 //themes
 import Ocean from "../themes/Ocean";
 import Tundra from "../themes/Tundra";
@@ -52,6 +54,7 @@ const App = () => {
 
   return (
     <Router>
+      {/* <ScrollToTop /> */}
       <Routes>
         <Route
           path="/"
@@ -120,6 +123,21 @@ const App = () => {
                   handleClose={handleClose}
                 />
                 <Refund />
+              </>
+            }
+          />
+
+          <Route
+            path="/documentation"
+            element={
+              <>
+                <Navbar
+                  handleOpen={handleOpen}
+                  handlePaid={handlePaid}
+                  handleError={handleError}
+                  handleClose={handleClose}
+                />
+                <Documentation />
               </>
             }
           />
