@@ -14,9 +14,9 @@ const Footer = () => {
           <p id="copyright">Copyright &#169; 2022</p>
         </div>
         <div className="footer-column">
-          <h4>Company</h4>
+          <h4>Navigation</h4>
           <div className="footerLink">
-            <Link to="/privacy">Privacy</Link>
+            <Link to="/privacy">Privacy Policy</Link>
           </div>
           <div className="footerLink">
             <Link to="/license">License</Link>
