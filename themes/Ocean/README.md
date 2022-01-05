@@ -1,7 +1,15 @@
-# 1) cd into the directory from the command line
+# Intro
 
-# 2) Type "npm i" to install dependencies
+Welcome! This file contains information that you may use as a reference after your purchase. <p><br></p>
 
-# 3) Type "npm run start" during development
+# Documentation
 
-# 4) Type "npm run build" during production to bundle code
+Read the [documentation](https://sleekpages.com/documentation) on how to get your landing page up and running.<p><br></p>
+
+# License
+
+Read the [licensing agreement](https://sleekpages.com/license) that comes with your purchase.<p><br></p>
+
+# Support
+
+Email [sleekpages@protonmail.com](mailto:sleekpages@protonmail.com).

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 //components
 import PaypalButton from "../components/PaypalButton";
@@ -17,7 +17,10 @@ const Landing = (props) => {
         <div id="hero-container">
           <div id="heroText">
             <h1>React landing page templates</h1>
-            <h2>Convert more users and save hours on building a website</h2>
+            <h2>
+              Save hours building a landing page with beautiful, custom
+              templates
+            </h2>
           </div>
         </div>
       </div>
@@ -30,15 +33,13 @@ const Landing = (props) => {
                 <Link className="demoButton" to="/demo/ocean" target="_blank">
                   Demo
                 </Link>
-                <div id="paypalButtons">
-                  <PaypalButton
-                    theme="Ocean"
-                    handleOpen={props.handleOpen}
-                    handlePaid={props.handlePaid}
-                    handleError={props.handleError}
-                    handleClose={props.handleClose}
-                  />
-                </div>
+                <PaypalButton
+                  theme="Ocean"
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
+                />
               </div>
             </div>
             <div className="themeInfo">
@@ -51,15 +52,13 @@ const Landing = (props) => {
               <Link className="demoButton" to="/demo/ocean" target="_blank">
                 View Demo
               </Link>
-              <div id="paypalButtons">
-                <PaypalButton
-                  theme="Ocean"
-                  handleOpen={props.handleOpen}
-                  handlePaid={props.handlePaid}
-                  handleError={props.handleError}
-                  handleClose={props.handleClose}
-                />
-              </div>
+              <PaypalButton
+                theme="Ocean"
+                handleOpen={props.handleOpen}
+                handlePaid={props.handlePaid}
+                handleError={props.handleError}
+                handleClose={props.handleClose}
+              />
             </div>
           </div>
 
@@ -74,15 +73,13 @@ const Landing = (props) => {
                 <Link className="demoButton" to="/demo/tundra" target="_blank">
                   Demo
                 </Link>
-                <div id="paypalButtons">
-                  <PaypalButton
-                    theme="Tundra"
-                    handleOpen={props.handleOpen}
-                    handlePaid={props.handlePaid}
-                    handleError={props.handleError}
-                    handleClose={props.handleClose}
-                  />
-                </div>
+                <PaypalButton
+                  theme="Tundra"
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
+                />
               </div>
             </div>
             <div className="themeInfo">
@@ -95,15 +92,13 @@ const Landing = (props) => {
               <Link className="demoButton" to="/demo/tundra" target="_blank">
                 View Demo
               </Link>
-              <div id="paypalButtons">
-                <PaypalButton
-                  theme="Tundra"
-                  handleOpen={props.handleOpen}
-                  handlePaid={props.handlePaid}
-                  handleError={props.handleError}
-                  handleClose={props.handleClose}
-                />
-              </div>
+              <PaypalButton
+                theme="Tundra"
+                handleOpen={props.handleOpen}
+                handlePaid={props.handlePaid}
+                handleError={props.handleError}
+                handleClose={props.handleClose}
+              />
             </div>
           </div>
 
@@ -114,15 +109,13 @@ const Landing = (props) => {
                 <Link className="demoButton" to="/demo/flux" target="_blank">
                   Demo
                 </Link>
-                <div id="paypalButtons">
-                  <PaypalButton
-                    theme="Flux"
-                    handleOpen={props.handleOpen}
-                    handlePaid={props.handlePaid}
-                    handleError={props.handleError}
-                    handleClose={props.handleClose}
-                  />
-                </div>
+                <PaypalButton
+                  theme="Flux"
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
+                />
               </div>
             </div>
             <div className="themeInfo">
@@ -135,15 +128,13 @@ const Landing = (props) => {
               <Link className="demoButton" to="/demo/flux" target="_blank">
                 View Demo
               </Link>
-              <div id="paypalButtons">
-                <PaypalButton
-                  theme="Flux"
-                  handleOpen={props.handleOpen}
-                  handlePaid={props.handlePaid}
-                  handleError={props.handleError}
-                  handleClose={props.handleClose}
-                />
-              </div>
+              <PaypalButton
+                theme="Flux"
+                handleOpen={props.handleOpen}
+                handlePaid={props.handlePaid}
+                handleError={props.handleError}
+                handleClose={props.handleClose}
+              />
             </div>
           </div>
         </div>
@@ -155,15 +146,13 @@ const Landing = (props) => {
                 <Link className="demoButton" to="/demo/sweet" target="_blank">
                   Demo
                 </Link>
-                <div id="paypalButtons">
-                  <PaypalButton
-                    theme="Sweet"
-                    handleOpen={props.handleOpen}
-                    handlePaid={props.handlePaid}
-                    handleError={props.handleError}
-                    handleClose={props.handleClose}
-                  />
-                </div>
+                <PaypalButton
+                  theme="Sweet"
+                  handleOpen={props.handleOpen}
+                  handlePaid={props.handlePaid}
+                  handleError={props.handleError}
+                  handleClose={props.handleClose}
+                />
               </div>
             </div>
             <div className="themeInfo">
@@ -176,15 +165,13 @@ const Landing = (props) => {
               <Link className="demoButton" to="/demo/sweet" target="_blank">
                 View Demo
               </Link>
-              <div id="paypalButtons">
-                <PaypalButton
-                  theme="Sweet"
-                  handleOpen={props.handleOpen}
-                  handlePaid={props.handlePaid}
-                  handleError={props.handleError}
-                  handleClose={props.handleClose}
-                />
-              </div>
+              <PaypalButton
+                theme="Sweet"
+                handleOpen={props.handleOpen}
+                handlePaid={props.handlePaid}
+                handleError={props.handleError}
+                handleClose={props.handleClose}
+              />
             </div>
           </div>
         </div>
