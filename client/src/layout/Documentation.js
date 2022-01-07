@@ -63,8 +63,7 @@ const Documentation = () => {
             </li>
             <li>
               <p>
-                <b>layouts: </b>Holds page sections that make up the layout of
-                the template
+                <b>layouts: </b>Holds page sections
               </p>
             </li>
             <li>
