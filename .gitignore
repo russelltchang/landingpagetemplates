@@ -8,6 +8,4 @@
 # misc
 .DS_Store
 .vscode
-.env
 .babelrc
-nodemon.json
