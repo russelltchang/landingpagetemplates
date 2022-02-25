@@ -1,0 +1,19 @@
+#entry-section {
+  @extend %section-padding;
+  margin: 0 auto;
+  width: 70%;
+  max-width: $max-section-width;
+  @include for-mobile {
+    width: 90%;
+    font-size: 2rem;
+  }
+  img {
+    width: 100%;
+  }
+  blockquote {
+    padding-left: 1rem;
+    border-left: 5px solid rgb(64, 74, 167);
+    font-size: 2rem;
+    font-weight: bolder;
+  }
+}

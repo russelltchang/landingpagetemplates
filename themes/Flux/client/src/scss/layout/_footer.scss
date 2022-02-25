@@ -1,0 +1,91 @@
+#footer-section {
+  height: 400px;
+  line-height: 1.5rem;
+  background-color: $flux_bg_1;
+  color: $flux_text_1;
+  @extend %flex;
+  @include for-mobile {
+    height: auto;
+    padding-top: 70px;
+    text-align: center;
+  }
+  #footer-container {
+    @extend %flex;
+    @extend %container;
+    height: 50%;
+    @include for-mobile {
+      display: block;
+    }
+    .footerColumn {
+      height: 100%;
+      h3 {
+        margin-top: 0;
+        margin-bottom: 30px;
+      }
+      div {
+        margin-bottom: 15px;
+      }
+      .footerLink {
+        cursor: pointer;
+      }
+      @include for-mobile {
+        margin-bottom: 80px;
+      }
+    }
+    #footerColumn1,
+    #footerColumn4 {
+      width: 30%;
+      @include for-mobile {
+        width: 100%;
+      }
+    }
+    #footerColumn2,
+    #footerColumn3 {
+      width: 20%;
+      @include for-mobile {
+        width: 100%;
+      }
+    }
+    .description {
+      width: 80%;
+      @include for-mobile {
+        margin: 0 auto;
+      }
+    }
+    .logo {
+      height: 30px;
+      width: 30px;
+    }
+    .socials {
+      @include for-mobile {
+        display: flex;
+        justify-content: space-between;
+        width: 80%;
+        margin: 0 auto;
+      }
+      .fa {
+        margin-right: 30px;
+        cursor: pointer;
+        @include for-mobile {
+          margin-right: 0;
+        }
+      }
+    }
+
+    form {
+      margin-top: 30px;
+    }
+    input {
+      width: 80%;
+      padding-left: 10px;
+    }
+    button {
+      width: 20%;
+    }
+    input,
+    button {
+      height: 40px;
+      vertical-align: middle;
+    }
+  }
+}

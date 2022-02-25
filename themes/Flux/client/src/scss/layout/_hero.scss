@@ -1,0 +1,53 @@
+#hero-section {
+  @extend %bg-rules;
+  padding-top: 150px;
+  background-image: url("/client/public/bgHero.png");
+  @include for-mobile {
+    background-image: url("/client/public/bgHero_mobile.png");
+    padding-bottom: 50px;
+  }
+  @include for-big-desktop-up {
+    background-image: url("/client/public/bgHero_large.png");
+  }
+  #hero-container {
+    @extend %container;
+    text-align: center;
+    @include for-mobile {
+      display: block;
+      height: auto;
+    }
+  }
+
+  #heroTextContainer {
+    margin: 0 auto;
+    width: 60%;
+    @include for-mobile {
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      color: $flux_text_1;
+      @include for-mobile {
+        margin: 0;
+      }
+    }
+    h2 {
+      font-weight: lighter;
+      color: $flux_text_2;
+    }
+  }
+
+  #heroImageContainer {
+    @extend %flex;
+    @include for-mobile {
+      margin-top: 40px;
+      width: 100%;
+    }
+    #heroImage {
+      width: 80%;
+      height: auto;
+      border-radius: 8px;
+    }
+  }
+}

@@ -1,0 +1,82 @@
+#features-section {
+  padding-top: 50px;
+  #features-container {
+    @extend %container;
+    #featuresHeader,
+    #featuresSubheader {
+      text-align: center;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      @include for-mobile {
+        width: 100%;
+      }
+    }
+    #featuresSubheader {
+      color: $ocean_grey_1;
+      margin-bottom: 50px;
+    }
+    .feature {
+      @extend %space-between;
+      margin-bottom: 80px;
+      @include for-mobile {
+        flex-direction: column;
+        margin-bottom: 70px;
+      }
+      .left,
+      .right {
+        width: 50%;
+        height: auto;
+        @include for-mobile {
+          width: 100%;
+        }
+      }
+
+      .left .featureText {
+        margin-right: auto;
+      }
+      .right .featureText {
+        margin-left: auto;
+        @include for-mobile {
+          margin-left: 0;
+          margin-right: auto;
+        }
+      }
+      .featureImageContainer {
+        height: auto;
+        position: relative;
+        @include for-mobile {
+          order: 1;
+        }
+        .featureImage {
+          height: auto;
+          width: 100%;
+        }
+      }
+
+      .featureTextContainer {
+        @include for-mobile {
+          order: 2;
+        }
+        .featureText {
+          width: 90%;
+          h3 {
+            color: $ocean_grey_1;
+            line-height: 150%;
+            font-weight: normal;
+          }
+        }
+      }
+
+      .ctaButton {
+        padding: 15px;
+        font-size: 1.1rem;
+        border-radius: 6px;
+        color: white;
+        background: linear-gradient(to top right, $ocean_1 0%, $ocean_2 100%);
+        border-style: none;
+        cursor: pointer;
+      }
+    }
+  }
+}

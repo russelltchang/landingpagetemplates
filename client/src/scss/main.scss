@@ -6,8 +6,26 @@
 //base
 @import "base/base";
 
+//layout
+@import "layout/navbar";
+@import "layout/landing";
+@import "layout/privacy";
+@import "layout/license";
+@import "layout/refund";
+@import "layout/documentation";
+@import "layout/footer";
+
+//components
+@import "components/loading";
+@import "components/modal";
+
+//themes
+@import "themes/ocean";
+@import "themes/flux";
+@import "themes/tundra";
+@import "themes/sweet";
+
 //fonts
-@import url("https://fonts.googleapis.com/css?family=Coiny|Pacifico|Europa");
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Heebo&display=swap");

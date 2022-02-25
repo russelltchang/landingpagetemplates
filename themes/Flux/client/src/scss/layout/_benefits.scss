@@ -1,0 +1,40 @@
+#benefits-section {
+  .benefitRow:first-of-type {
+    margin-bottom: 70px;
+  }
+  #benefits-container {
+    @extend %section-padding;
+    @extend %container;
+    .benefitRow {
+      @extend %flex;
+      @include for-mobile {
+        display: block;
+        margin-bottom: 0;
+      }
+    }
+    .benefit {
+      width: 90%;
+      margin: 0 auto;
+      text-align: center;
+      @include for-mobile {
+        margin-bottom: 50px;
+        width: 100%;
+      }
+    }
+    .fa {
+      color: $flux_1;
+      background: $flux_bg_2;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .benefitTitle {
+      color: $flux_text_1;
+    }
+    .benefitContent {
+      margin: 0;
+      font-weight: normal;
+      line-height: 150%;
+      color: $flux_text_2;
+    }
+  }
+}
