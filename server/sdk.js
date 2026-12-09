@@ -13,12 +13,17 @@ function client() {
 function environment() {
   let clientId = process.env.CLIENT_ID;
   let clientSecret = process.env.CLIENT_SECRET;
-  let environment =
-    process.env.NODE_ENV === "production"
-      ? new checkoutNodeJssdk.core.LiveEnvironment(clientId, clientSecret)
-      : new checkoutNodeJssdk.core.SandboxEnvironment(clientId, clientSecret);
-  return environment;
-}
+//   let environment =
+//     process.env.NODE_ENV === "production"
+//       ? new checkoutNodeJssdk.core.LiveEnvironment(clientId, clientSecret)
+//       : new checkoutNodeJssdk.core.SandboxEnvironment(clientId, clientSecret);
+//   return environment;
+// }
+
+let environment = new checkoutNodeJssdk.core.SandboxEnvironment(
+  clientId,
+  clientSecret
+);
 
 async function prettyPrint(jsonData, pre = "") {
   let pretty = "";

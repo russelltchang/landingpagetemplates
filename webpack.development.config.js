@@ -53,10 +53,10 @@ module.exports = {
     }),
     new webpack.DefinePlugin({
       "process.env.SANDBOX_CLIENT_ID": JSON.stringify(
-        "AcVJ3KGyQ1i4-97WzCm5hYeatQNdVU-EI5vXZknedNeng7uOZYALKp7hgQfLXdxm40-1DWHrCACvQLEE"
+        "AdLaR-h4SsEJsZwAQIcRNfAf_4cXXbpBDT0ljiJLWm5kIzbnNZjQkJpnVTWGuVI2SbH3Dj7YZQUkzSoc"
       ),
       "process.env.PROD_CLIENT_ID": JSON.stringify(
-        "ARagnAO5N3pLgg5zyMNjb_5uw8msJX21Yt0JAkfQh5EDpuaShp5YW4gdrxavVbvsQJbikoZM53uRS11W"
+        "AdLaR-h4SsEJsZwAQIcRNfAf_4cXXbpBDT0ljiJLWm5kIzbnNZjQkJpnVTWGuVI2SbH3Dj7YZQUkzSoc"
       ),
     }),
   ],
@@ -66,3 +66,4 @@ module.exports = {
     "react/lib/ReactContext": true,
   },
 };
+
